@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اتقان - المحفظة</title>
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/wallet.css">
+    <link rel="stylesheet" href="css/Projects.css">
+    <script src="js/wallet.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- الشريط العلوي -->
+    <nav class="top-navbar">
+        <div class="logo">
+            <img src="../../img/etqan-logo.png" alt="شعار اتقان">
+            <h1>اتقان</h1>
+        </div>
+        
+        <div class="navbar-menu">
+            <a href="index.html">لوحة التحكم</a>
+            <a href="Projects.html">المشاريع</a>
+            <a href="wallet.html" class="active">المحفظة</a>
+            <a href="Profile.html">الملف الشخصي</a>
+            
+            <button class="theme-toggle" id="themeToggle">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- المحتوى الرئيسي -->
+    <div class="main-content">
+        <div class="page-header">
+            <h2>المحفظة المالية</h2>
+            <p>إدارة أموالك ومتابعة المعاملات المالية</p>
+        </div>
+
+        <!-- نظرة عامة على الرصيد -->
+        <div class="wallet-overview">
+            <div class="balance-card">
+                <div class="balance-info">
+                    <h3>الرصيد المتاح</h3>
+                    <div class="balance-amount">247,500 <span>دينار</span></div>
+                    <p>آخر تحديث: اليوم 10:30 ص</p>
+                </div>
+                <div class="balance-actions">
+                    <button class="btn btn-primary" id="withdrawBtn">
+                        <i class="fas fa-money-bill-wave"></i> سحب أموال
+                    </button>
+                    <button class="btn btn-outline" id="transferBtn">
+                        <i class="fas fa-exchange-alt"></i> تحويل
+                    </button>
+                </div>
+            </div>
+
+            <div class="wallet-stats">
+                <div class="wallet-stat">
+                    <div class="stat-icon income">
+                        <i class="fas fa-arrow-down"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span>الإيرادات هذا الشهر</span>
+                        <strong>85,000 دينار</strong>
+                    </div>
+                </div>
+                <div class="wallet-stat">
+                    <div class="stat-icon expense">
+                        <i class="fas fa-arrow-up"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span>المصروفات هذا الشهر</span>
+                        <strong>23,500 دينار</strong>
+                    </div>
+                </div>
+                <div class="wallet-stat">
+                    <div class="stat-icon pending">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span>المبالغ المعلقة</span>
+                        <strong>42,000 دينار</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- إحصائيات سريعة -->
+        <div class="stats-cards">
+            <div class="stat-card">
+                <i class="fas fa-wallet"></i>
+                <h3>إجمالي الإيرادات</h3>
+                <div class="value">1,245,800 دينار</div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-receipt"></i>
+                <h3>الفواتير المسددة</h3>
+                <div class="value">87</div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-hourglass-half"></i>
+                <h3>في انتظار السداد</h3>
+                <div class="value">12</div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-chart-line"></i>
+                <h3>متوسط الدخل الشهري</h3>
+                <div class="value">62,290 دينار</div>
+            </div>
+        </div>
+
+        <div class="content-sections">
+            <!-- المعاملات الحديثة -->
+            <div class="section">
+                <div class="section-header">
+                    <h3>آخر المعاملات</h3>
+                    <a href="#" id="viewAllTransactions">عرض الكل</a>
+                </div>
+                <div class="transactions-list">
+                    <!-- معاملة 1 -->
+                    <div class="transaction-item income">
+                        <div class="transaction-icon">
+                            <i class="fas fa-building"></i>
+                        </div>
+                        <div class="transaction-details">
+                            <h4>دفعة مشروع فيلا الروضة</h4>
+                            <p>من: أحمد محمد</p>
+                            <span class="transaction-date">15/10/2023 - 10:30 ص</span>
+                        </div>
+                        <div class="transaction-amount">
+                            <span class="amount">+45,000 دينار</span>
+                            <span class="status completed">مكتمل</span>
+                        </div>
+                    </div>
+
+                    <!-- معاملة 2 -->
+                    <div class="transaction-item expense">
+                        <div class="transaction-icon">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <div class="transaction-details">
+                            <h4>شراء مواد بناء</h4>
+                            <p>لمشروع مركز تجاري</p>
+                            <span class="transaction-date">14/10/2023 - 02:15 م</span>
+                        </div>
+                        <div class="transaction-amount">
+                            <span class="amount">-12,500 دينار</span>
+                            <span class="status completed">مكتمل</span>
+                        </div>
+                    </div>
+
+                    <!-- معاملة 3 -->
+                    <div class="transaction-item pending">
+                        <div class="transaction-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="transaction-details">
+                            <h4>دفعة أجور عمال</h4>
+                            <p>رواتب أسبوعية</p>
+                            <span class="transaction-date">13/10/2023 - 09:00 ص</span>
+                        </div>
+                        <div class="transaction-amount">
+                            <span class="amount">-8,000 دينار</span>
+                            <span class="status pending">قيد المعالجة</span>
+                        </div>
+                    </div>
+
+                    <!-- معاملة 4 -->
+                    <div class="transaction-item income">
+                        <div class="transaction-icon">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <div class="transaction-details">
+                            <h4>دفعة مشروع توسعة مسجد</h4>
+                            <p>من: لجنة المسجد</p>
+                            <span class="transaction-date">12/10/2023 - 11:45 ص</span>
+                        </div>
+                        <div class="transaction-amount">
+                            <span class="amount">+25,000 دينار</span>
+                            <span class="status completed">مكتمل</span>
+                        </div>
+                    </div>
+
+                    <!-- معاملة 5 -->
+                    <div class="transaction-item expense">
+                        <div class="transaction-icon">
+                            <i class="fas fa-truck"></i>
+                        </div>
+                        <div class="transaction-details">
+                            <h4>تكاليف شحن معدات</h4>
+                            <p>نقل معدات إلى موقع المشروع</p>
+                            <span class="transaction-date">10/10/2023 - 03:20 م</span>
+                        </div>
+                        <div class="transaction-amount">
+                            <span class="amount">-3,200 دينار</span>
+                            <span class="status completed">مكتمل</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- الفواتير القادمة -->
+            <div class="section">
+                <div class="section-header">
+                    <h3>الفواتير القادمة</h3>
+                    <a href="#" id="viewAllInvoices">عرض الكل</a>
+                </div>
+                <div class="invoices-list">
+                    <!-- فاتورة 1 -->
+                    <div class="invoice-item">
+                        <div class="invoice-header">
+                            <h4>فاتورة مشروع فيلا الروضة</h4>
+                            <span class="invoice-amount">30,000 دينار</span>
+                        </div>
+                        <div class="invoice-details">
+                            <p>المرحلة الثالثة - التشطيبات النهائية</p>
+                            <div class="invoice-meta">
+                                <span><i class="fas fa-calendar"></i> تاريخ الاستحقاق: 25/10/2023</span>
+                                <span class="status pending">في الانتظار</span>
+                            </div>
+                        </div>
+                        <div class="invoice-actions">
+                            <button class="btn btn-outline btn-sm">تفاصيل</button>
+                            <button class="btn btn-primary btn-sm">إرسال تذكير</button>
+                        </div>
+                    </div>
+
+                    <!-- فاتورة 2 -->
+                    <div class="invoice-item">
+                        <div class="invoice-header">
+                            <h4>فاتورة مشروع مركز تجاري</h4>
+                            <span class="invoice-amount">75,000 دينار</span>
+                        </div>
+                        <div class="invoice-details">
+                            <p>المرحلة الثانية - الهيكل الإنشائي</p>
+                            <div class="invoice-meta">
+                                <span><i class="fas fa-calendar"></i> تاريخ الاستحقاق: 28/10/2023</span>
+                                <span class="status pending">في الانتظار</span>
+                            </div>
+                        </div>
+                        <div class="invoice-actions">
+                            <button class="btn btn-outline btn-sm">تفاصيل</button>
+                            <button class="btn btn-primary btn-sm">إرسال تذكير</button>
+                        </div>
+                    </div>
+
+                    <!-- فاتورة 3 -->
+                    <div class="invoice-item">
+                        <div class="invoice-header">
+                            <h4>فاتورة مشروع توسعة مسجد</h4>
+                            <span class="invoice-amount">15,000 دينار</span>
+                        </div>
+                        <div class="invoice-details">
+                            <p>المرحلة النهائية - التشطيبات</p>
+                            <div class="invoice-meta">
+                                <span><i class="fas fa-calendar"></i> تاريخ الاستحقاق: 30/10/2023</span>
+                                <span class="status pending">في الانتظار</span>
+                            </div>
+                        </div>
+                        <div class="invoice-actions">
+                            <button class="btn btn-outline btn-sm">تفاصيل</button>
+                            <button class="btn btn-primary btn-sm">إرسال تذكير</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- طرق السحب -->
+        <div class="section">
+            <div class="section-header">
+                <h3>طرق السحب المتاحة</h3>
+                <button class="btn btn-outline" id="addWithdrawalMethod">
+                    <i class="fas fa-plus"></i> إضافة طريقة جديدة
+                </button>
+            </div>
+            <div class="withdrawal-methods">
+                <div class="method-card active">
+                    <div class="method-header">
+                        <div class="method-icon">
+                            <i class="fas fa-university"></i>
+                        </div>
+                        <div class="method-info">
+                            <h4>البنك الأهلي</h4>
+                            <p>حساب توفير</p>
+                        </div>
+                        <div class="method-actions">
+                            <button class="btn-icon" title="تعديل">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="method-details">
+                        <p>**** **** **** 4512</p>
+                        <span class="badge active">مفعل</span>
+                    </div>
+                </div>
+
+                <div class="method-card">
+                    <div class="method-header">
+                        <div class="method-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <div class="method-info">
+                            <h4>STC Pay</h4>
+                            <p>محفظة إلكترونية</p>
+                        </div>
+                        <div class="method-actions">
+                            <button class="btn-icon" title="تعديل">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="method-details">
+                        <p>05** *** 1234</p>
+                        <span class="badge">غير مفعل</span>
+                    </div>
+                </div>
+
+                <div class="method-card">
+                    <div class="method-header">
+                        <div class="method-icon">
+                            <i class="fas fa-credit-card"></i>
+                        </div>
+                        <div class="method-info">
+                            <h4>بطاقة ائتمان</h4>
+                            <p>بطاقة مدى</p>
+                        </div>
+                        <div class="method-actions">
+                            <button class="btn-icon" title="تعديل">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="method-details">
+                        <p>**** **** **** 7845</p>
+                        <span class="badge">غير مفعل</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نموذج سحب الأموال -->
+    <div id="withdrawModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>سحب الأموال</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="withdrawForm">
+                    <div class="form-group">
+                        <label for="withdrawAmount">المبلغ المطلوب سحبه (دينار)</label>
+                        <input type="number" id="withdrawAmount" min="100" max="247500" required>
+                        <small>الحد الأدنى للسحب: 100 دينار | الحد الأقصى: 247,500 دينار</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="withdrawMethod">طريقة السحب</label>
+                        <select id="withdrawMethod" required>
+                            <option value="">اختر طريقة السحب</option>
+                            <option value="bank">البنك الأهلي - ****4512</option>
+                            <option value="stc">STC Pay - 05** *** 1234</option>
+                        </select>
+                    </div>
+                    
+                    <div class="withdraw-summary">
+                        <div class="summary-item">
+                            <span>المبلغ المطلوب:</span>
+                            <span id="requestedAmount">0 دينار</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>رسوم المعاملة:</span>
+                            <span id="transactionFee">0 دينار</span>
+                        </div>
+                        <div class="summary-item total">
+                            <span>المبلغ الإجمالي:</span>
+                            <span id="totalAmount">0 دينار</span>
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-outline" id="cancelWithdraw">إلغاء</button>
+                        <button type="submit" class="btn btn-primary">تأكيد السحب</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- نموذج إضافة طريقة سحب -->
+    <div id="addMethodModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>إضافة طريقة سحب جديدة</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="addMethodForm">
+                    <div class="form-group">
+                        <label for="methodType">نوع الطريقة</label>
+                        <select id="methodType" required>
+                            <option value="">اختر نوع الطريقة</option>
+                            <option value="bank">حساب بنكي</option>
+                            <option value="wallet">محفظة إلكترونية</option>
+                            <option value="card">بطاقة ائتمان</option>
+                        </select>
+                    </div>
+                    
+                    <div id="bankFields" class="method-fields">
+                        <div class="form-group">
+                            <label for="bankName">اسم البنك</label>
+                            <input type="text" id="bankName">
+                        </div>
+                        <div class="form-group">
+                            <label for="accountNumber">رقم الحساب</label>
+                            <input type="text" id="accountNumber">
+                        </div>
+                        <div class="form-group">
+                            <label for="iban">رقم الآيبان</label>
+                            <input type="text" id="iban">
+                        </div>
+                    </div>
+                    
+                    <div id="walletFields" class="method-fields" style="display: none;">
+                        <div class="form-group">
+                            <label for="walletProvider">مزود الخدمة</label>
+                            <select id="walletProvider">
+                                <option value="stc">STC Pay</option>
+                                <option value="mada">مدى</option>
+                                <option value="apple">Apple Pay</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="walletNumber">رقم المحفظة</label>
+                            <input type="text" id="walletNumber">
+                        </div>
+                    </div>
+                    
+                    <div id="cardFields" class="method-fields" style="display: none;">
+                        <div class="form-group">
+                            <label for="cardNumber">رقم البطاقة</label>
+                            <input type="text" id="cardNumber">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="expiryDate">تاريخ الانتهاء</label>
+                                <input type="text" id="expiryDate" placeholder="MM/YY">
+                            </div>
+                            <div class="form-group">
+                                <label for="cvv">CVV</label>
+                                <input type="text" id="cvv" maxlength="3">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-outline" id="cancelAddMethod">إلغاء</button>
+                        <button type="submit" class="btn btn-primary">إضافة الطريقة</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة الإشعارات -->
+    <div id="notification" class="notification" style="display: none;">
+        <span id="notificationText"></span>
+        <button id="closeNotification">&times;</button>
+    </div>
+</body>
+</html>

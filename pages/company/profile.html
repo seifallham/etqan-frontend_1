@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الملف الشخصي - إتقان</title>
+    
+    <!-- Company-specific CSS -->
+    <link rel="stylesheet" href="css/company.css">
+    <link rel="stylesheet" href="css/company-responsive.css">
+    
+    <style>
+        /* تنسيقات إضافية خاصة بصفحة الملف الشخصي */
+        .profile-header {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius-lg);
+            padding: var(--spacing-xl);
+            margin-bottom: var(--spacing-xl);
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-lg);
+        }
+        
+        .profile-avatar {
+            position: relative;
+        }
+        
+        .avatar-image {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--primary-color);
+        }
+        
+        .avatar-edit {
+            position: absolute;
+            bottom: 5px;
+            left: 5px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: 2px solid var(--card-bg);
+        }
+        
+        .profile-info {
+            flex: 1;
+        }
+        
+        .profile-name {
+            font-size: var(--font-size-2xl);
+            font-weight: 700;
+            margin-bottom: var(--spacing-xs);
+        }
+        
+        .profile-role {
+            font-size: var(--font-size-lg);
+            color: var(--text-secondary);
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .profile-stats {
+            display: flex;
+            gap: var(--spacing-lg);
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: var(--font-size-lg);
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+        
+        .stat-label {
+            font-size: var(--font-size-sm);
+            color: var(--text-secondary);
+        }
+        
+        .profile-actions {
+            display: flex;
+            gap: var(--spacing-md);
+        }
+        
+        .profile-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-xl);
+            margin-bottom: var(--spacing-xl);
+        }
+        
+        @media (max-width: 1024px) {
+            .profile-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .profile-card {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius-lg);
+            padding: var(--spacing-xl);
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-lg);
+            padding-bottom: var(--spacing-md);
+            border-bottom: 1px solid var(--border-light);
+        }
+        
+        .card-title {
+            font-size: var(--font-size-lg);
+            font-weight: 600;
+        }
+        
+        .card-actions {
+            display: flex;
+            gap: var(--spacing-sm);
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-md);
+        }
+        
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .form-group {
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: var(--spacing-sm);
+            font-weight: 600;
+            color: var(--text-color);
+        }
+        
+        .form-input, .form-select, .form-textarea {
+            width: 100%;
+            padding: var(--spacing-md);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-size: var(--font-size-sm);
+        }
+        
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+        
+        .form-textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        
+        .full-width {
+            grid-column: 1 / -1;
+        }
+        
+        .settings-list {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-md);
+        }
+        
+        .setting-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--spacing-md);
+            border-radius: var(--border-radius);
+            background-color: var(--bg-secondary);
+            transition: background-color 0.3s ease;
+        }
+        
+        .setting-item:hover {
+            background-color: var(--bg-color);
+        }
+        
+        .setting-info {
+            flex: 1;
+        }
+        
+        .setting-title {
+            font-weight: 600;
+            margin-bottom: var(--spacing-xs);
+        }
+        
+        .setting-description {
+            font-size: var(--font-size-sm);
+            color: var(--text-secondary);
+        }
+        
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+        
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 24px;
+        }
+        
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        
+        input:checked + .toggle-slider {
+            background-color: var(--primary-color);
+        }
+        
+        input:checked + .toggle-slider:before {
+            transform: translateX(26px);
+        }
+        
+        .team-members {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: var(--spacing-md);
+        }
+        
+        .team-member {
+            background-color: var(--bg-secondary);
+            border-radius: var(--border-radius);
+            padding: var(--spacing-md);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .team-member:hover {
+            transform: translateY(-5px);
+        }
+        
+        .member-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto var(--spacing-md);
+            border: 2px solid var(--primary-color);
+        }
+        
+        .member-name {
+            font-weight: 600;
+            margin-bottom: var(--spacing-xs);
+        }
+        
+        .member-role {
+            font-size: var(--font-size-sm);
+            color: var(--text-secondary);
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .member-actions {
+            display: flex;
+            justify-content: center;
+            gap: var(--spacing-sm);
+        }
+        
+        .security-sessions {
+            margin-top: var(--spacing-lg);
+        }
+        
+        .session-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--spacing-md);
+            border-radius: var(--border-radius);
+            background-color: var(--bg-secondary);
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .session-info {
+            flex: 1;
+        }
+        
+        .session-device {
+            font-weight: 600;
+            margin-bottom: var(--spacing-xs);
+        }
+        
+        .session-details {
+            font-size: var(--font-size-sm);
+            color: var(--text-secondary);
+        }
+        
+        .session-current {
+            background-color: rgba(34, 197, 94, 0.1);
+            border: 1px solid var(--success-color);
+        }
+        
+        .session-actions {
+            display: flex;
+            gap: var(--spacing-sm);
+        }
+        
+        .activity-list {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-md);
+        }
+        
+        .activity-item {
+            display: flex;
+            gap: var(--spacing-md);
+            padding: var(--spacing-md);
+            border-radius: var(--border-radius);
+            background-color: var(--bg-secondary);
+        }
+        
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        
+        .activity-info {
+            flex: 1;
+        }
+        
+        .activity-title {
+            font-weight: 600;
+            margin-bottom: var(--spacing-xs);
+        }
+        
+        .activity-description {
+            font-size: var(--font-size-sm);
+            color: var(--text-secondary);
+            margin-bottom: var(--spacing-xs);
+        }
+        
+        .activity-time {
+            font-size: var(--font-size-xs);
+            color: var(--text-secondary);
+        }
+        
+        .profile-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-xl);
+            padding-top: var(--spacing-xl);
+            border-top: 1px solid var(--border-light);
+        }
+        
+        @media (max-width: 768px) {
+            .profile-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .profile-stats {
+                justify-content: center;
+            }
+            
+            .profile-actions {
+                justify-content: center;
+            }
+            
+            .profile-footer {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="company-header">
+        <div class="header-container">
+            <div class="logo">
+                <a href="index.html" class="logo-link">
+                    <img src="../../img/etqan-logo.png" alt="شعار إتقان">
+                    <span class="logo-text">إتقان</span>
+                </a>
+            </div>
+            
+            <nav class="company-nav">
+                <ul class="nav-list">
+                    <li><a href="index.html">الرئيسية</a></li>
+                    <li><a href="orders.html">الطلبات</a></li>
+                    <li><a href="services.html">الخدمات</a></li>
+                    <li><a href="employees.html">الموظفين</a></li>
+                    <li><a href="reports.html">التقارير</a></li>
+                    <li><a href="wallet.html">المحفظة</a></li>
+                    <li><a href="profile.html" class="active">الملف الشخصي</a></li>
+                </ul>
+            </nav>
+            
+            <div class="user-actions">
+                <!-- زر الإشعارات -->
+                <div class="notification-wrapper">
+                    <button class="notification-btn" id="notificationBtn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                        </svg>
+                        <span class="notification-badge">3</span>
+                    </button>
+                </div>
+                
+                <!-- زر الوضع الليلي -->
+                <button class="dark-mode-toggle" id="darkModeToggle">
+                    <span class="dark-mode-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                    </span>
+                    <span class="light-mode-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <line x1="12" y1="1" x2="12" y2="3"></line>
+                            <line x1="12" y1="21" x2="12" y2="23"></line>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                            <line x1="1" y1="12" x2="3" y2="12"></line>
+                            <line x1="21" y1="12" x2="23" y2="12"></line>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                        </svg>
+                    </span>
+                </button>
+                
+                <!-- معلومات المستخدم -->
+                <div class="user-info">
+                    <div class="user-details">
+                        <span class="user-name">شركة التقنية المتطورة</span>
+                        <span class="user-role">حساب شركة</span>
+                    </div>
+                    <div class="user-avatar">
+                        <img src="../../img/default-avatar.png" alt="صورة المستخدم">
+                    </div>
+                </div>
+                
+                <!-- قائمة المستخدم -->
+                <div class="user-menu-wrapper">
+                    <button class="user-menu-toggle" id="userMenuToggle">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="mobile-menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="company-dashboard">
+        <div class="dashboard-container">
+            <!-- Page Header -->
+            <section class="welcome-section">
+                <div class="welcome-content">
+                    <h1>الملف الشخصي</h1>
+                    <p>إدارة معلومات حسابك وإعدادات الشركة</p>
+                </div>
+                <div class="welcome-actions">
+                    <button class="btn btn-primary" id="saveProfileBtn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                            <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                            <polyline points="7 3 7 8 15 8"></polyline>
+                        </svg>
+                        حفظ التغييرات
+                    </button>
+                    <button class="btn btn-secondary">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        تصدير البيانات
+                    </button>
+                </div>
+            </section>
+            
+            <!-- Profile Header -->
+            <section class="profile-header">
+                <div class="profile-avatar">
+                    <img src="../../img/default-avatar.png" alt="صورة الملف الشخصي" class="avatar-image">
+                    <div class="avatar-edit" id="editAvatarBtn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                        </svg>
+                    </div>
+                </div>
+                
+                <div class="profile-info">
+                    <h1 class="profile-name">شركة التقنية المتطورة</h1>
+                    <p class="profile-role">حساب شركة</p>
+                    
+                    <div class="profile-stats">
+                        <div class="stat-item">
+                            <div class="stat-value">156</div>
+                            <div class="stat-label">الطلبات</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">89</div>
+                            <div class="stat-label">العملاء</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">12</div>
+                            <div class="stat-label">الخدمات</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">4.8</div>
+                            <div class="stat-label">التقييم</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="profile-actions">
+                    <button class="btn btn-primary">مشاركة الملف</button>
+                    <button class="btn btn-secondary">معاينة الملف</button>
+                </div>
+            </section>
+            
+            <!-- Profile Content -->
+            <section class="profile-content">
+                <!-- Personal Information -->
+                <div class="profile-card">
+                    <div class="card-header">
+                        <h2 class="card-title">المعلومات الشخصية</h2>
+                        <div class="card-actions">
+                            <button class="btn btn-secondary btn-sm">تعديل</button>
+                        </div>
+                    </div>
+                    
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">الاسم الأول</label>
+                            <input type="text" class="form-input" value="أحمد">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">اسم العائلة</label>
+                            <input type="text" class="form-input" value="المالكي">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">البريد الإلكتروني</label>
+                            <input type="email" class="form-input" value="ahmed@techcompany.com">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">رقم الهاتف</label>
+                            <input type="tel" class="form-input" value="+966 50 123 4567">
+                        </div>
+                        
+                        <div class="form-group full-width">
+                            <label class="form-label">العنوان</label>
+                            <input type="text" class="form-input" value="الرياض، حي العليا، شارع الملك فهد">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">المدينة</label>
+                            <input type="text" class="form-input" value="الرياض">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">البلد</label>
+                            <select class="form-select">
+                                <option value="sa">المملكة العربية السعودية</option>
+                                <option value="ae">الإمارات العربية المتحدة</option>
+                                <option value="kw">الكويت</option>
+                                <option value="qa">قطر</option>
+                                <option value="bh">البحرين</option>
+                                <option value="om">عمان</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Company Information -->
+                <div class="profile-card">
+                    <div class="card-header">
+                        <h2 class="card-title">معلومات الشركة</h2>
+                        <div class="card-actions">
+                            <button class="btn btn-secondary btn-sm">تعديل</button>
+                        </div>
+                    </div>
+                    
+                    <div class="form-grid">
+                        <div class="form-group full-width">
+                            <label class="form-label">اسم الشركة</label>
+                            <input type="text" class="form-input" value="شركة التقنية المتطورة">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">رقم السجل التجاري</label>
+                            <input type="text" class="form-input" value="1010567890">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">رقم الضريبي</label>
+                            <input type="text" class="form-input" value="300123456789123">
+                        </div>
+                        
+                        <div class="form-group full-width">
+                            <label class="form-label">وصف الشركة</label>
+                            <textarea class="form-textarea">شركة رائدة في مجال تطوير البرمجيات وتقديم الحلول التقنية المتكاملة للشركات والمؤسسات. نحن نقدم خدمات متكاملة تشمل تطوير الويب، تطبيقات الجوال، التسويق الإلكتروني، واستشارات تقنية.</textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">سنة التأسيس</label>
+                            <input type="number" class="form-input" value="2018">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">عدد الموظفين</label>
+                            <select class="form-select">
+                                <option value="1-10">1-10</option>
+                                <option value="11-50" selected>11-50</option>
+                                <option value="51-200">51-200</option>
+                                <option value="201-500">201-500</option>
+                                <option value="501+">501+</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Security Settings -->
+                <div class="profile-card">
+                    <div class="card-header">
+                        <h2 class="card-title">الأمان والخصوصية</h2>
+                        <div class="card-actions">
+                            <button class="btn btn-secondary btn-sm">تعديل</button>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-list">
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <div class="setting-title">المصادقة الثنائية</div>
+                                <div class="setting-description">تفعيل المصادقة الثنائية لحماية حسابك</div>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <div class="setting-title">تسجيلات الدخول النشطة</div>
+                                <div class="setting-description">إشعار عند تسجيل دخول من جهاز جديد</div>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <div class="setting-title">البريد الإلكتروني للتحديثات</div>
+                                <div class="setting-description">استلام تحديثات المنتج والعروض الخاصة</div>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <div class="setting-title">البيانات التحليلية</div>
+                                <div class="setting-description">المساهمة في تحسين الخدمة من خلال مشاركة بيانات الاستخدام</div>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="security-sessions">
+                        <h3 style="margin-bottom: var(--spacing-md);">جلسات نشطة</h3>
+                        
+                        <div class="session-item session-current">
+                            <div class="session-info">
+                                <div class="session-device">جهاز الكمبيوتر الحالي</div>
+                                <div class="session-details">Chrome على Windows • الرياض، السعودية</div>
+                            </div>
+                            <div class="session-actions">
+                                <button class="btn btn-secondary btn-sm">تسجيل خروج</button>
+                            </div>
+                        </div>
+                        
+                        <div class="session-item">
+                            <div class="session-info">
+                                <div class="session-device">iPhone 13 Pro</div>
+                                <div class="session-details">Safari على iOS • جدة، السعودية</div>
+                            </div>
+                            <div class="session-actions">
+                                <button class="btn btn-secondary btn-sm">تسجيل خروج</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Team Members -->
+                <div class="profile-card">
+                    <div class="card-header">
+                        <h2 class="card-title">أعضاء الفريق</h2>
+                        <div class="card-actions">
+                            <button class="btn btn-primary btn-sm">إضافة عضو</button>
+                        </div>
+                    </div>
+                    
+                    <div class="team-members">
+                        <div class="team-member">
+                            <img src="../../img/default-avatar.png" alt="عضو الفريق" class="member-avatar">
+                            <div class="member-name">سارة أحمد</div>
+                            <div class="member-role">مدير المشاريع</div>
+                            <div class="member-actions">
+                                <button class="btn btn-secondary btn-sm">تعديل</button>
+                                <button class="btn btn-secondary btn-sm">إزالة</button>
+                            </div>
+                        </div>
+                        
+                        <div class="team-member">
+                            <img src="../../img/default-avatar.png" alt="عضو الفريق" class="member-avatar">
+                            <div class="member-name">محمد الخالد</div>
+                            <div class="member-role">مطور ويب</div>
+                            <div class="member-actions">
+                                <button class="btn btn-secondary btn-sm">تعديل</button>
+                                <button class="btn btn-secondary btn-sm">إزالة</button>
+                            </div>
+                        </div>
+                        
+                        <div class="team-member">
+                            <img src="../../img/default-avatar.png" alt="عضو الفريق" class="member-avatar">
+                            <div class="member-name">نورة السعد</div>
+                            <div class="member-role">مصممة جرافيك</div>
+                            <div class="member-actions">
+                                <button class="btn btn-secondary btn-sm">تعديل</button>
+                                <button class="btn btn-secondary btn-sm">إزالة</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Recent Activity -->
+                <div class="profile-card">
+                    <div class="card-header">
+                        <h2 class="card-title">النشاط الحديث</h2>
+                        <div class="card-actions">
+                            <button class="btn btn-secondary btn-sm">عرض الكل</button>
+                        </div>
+                    </div>
+                    
+                    <div class="activity-list">
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                                </svg>
+                            </div>
+                            <div class="activity-info">
+                                <div class="activity-title">تم تحديث معلومات الشركة</div>
+                                <div class="activity-description">تم تحديث وصف الشركة ومعلومات الاتصال</div>
+                                <div class="activity-time">منذ ساعتين</div>
+                            </div>
+                        </div>
+                        
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                </svg>
+                            </div>
+                            <div class="activity-info">
+                                <div class="activity-title">تم تغيير كلمة المرور</div>
+                                <div class="activity-description">تم تحديث كلمة مرور حساب الشركة بنجاح</div>
+                                <div class="activity-time">منذ 3 أيام</div>
+                            </div>
+                        </div>
+                        
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                                </svg>
+                            </div>
+                            <div class="activity-info">
+                                <div class="activity-title">تم إضافة عضو جديد للفريق</div>
+                                <div class="activity-description">تمت إضافة نورة السعد كعضو جديد في الفريق</div>
+                                <div class="activity-time">منذ 5 أيام</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Notification Settings -->
+                <div class="profile-card">
+                    <div class="card-header">
+                        <h2 class="card-title">إعدادات الإشعارات</h2>
+                        <div class="card-actions">
+                            <button class="btn btn-secondary btn-sm">تعديل</button>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-list">
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <div class="setting-title">إشعارات البريد الإلكتروني</div>
+                                <div class="setting-description">استلام إشعارات عبر البريد الإلكتروني</div>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <div class="setting-title">إشعارات الطلبات الجديدة</div>
+                                <div class="setting-description">إشعار عند استلام طلبات جديدة</div>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <div class="setting-title">إشعارات تحديثات الطلبات</div>
+                                <div class="setting-description">إشعار عند تحديث حالة الطلبات</div>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <div class="setting-title">إشعارات الدفع</div>
+                                <div class="setting-description">إشعار عند استلام دفعات جديدة</div>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <div class="setting-title">إشعارات التسويقية</div>
+                                <div class="setting-description">استلام عروض وتحديثات تسويقية</div>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Profile Footer Actions -->
+            <section class="profile-footer">
+                <button class="btn btn-secondary" id="resetChangesBtn">إعادة تعيين التغييرات</button>
+                <button class="btn btn-primary" id="saveAllChangesBtn">حفظ جميع التغييرات</button>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="company-footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="../../img/etqan-logo.png" alt="شعار إتقان">
+                        <span class="footer-logo-text">إتقان</span>
+                    </div>
+                    <p>منصة إتقان تهدف إلى ربط الشركات بمقدمي الخدمات بكل كفاءة واحترافية</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                                <rect x="2" y="9" width="4" height="12"></rect>
+                                <circle cx="4" cy="4" r="2"></circle>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>روابط سريعة</h3>
+                    <ul>
+                        <li><a href="../../index.html">الصفحة الرئيسية</a></li>
+                        <li><a href="#">عن إتقان</a></li>
+                        <li><a href="#">الأسعار</a></li>
+                        <li><a href="#">المدونة</a></li>
+                        <li><a href="#">الشروط والأحكام</a></li>
+                        <li><a href="#">سياسة الخصوصية</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>الخدمات</h3>
+                    <ul>
+                        <li><a href="#">تطوير الويب</a></li>
+                        <li><a href="#">تطبيقات الجوال</a></li>
+                        <li><a href="#">التسويق الإلكتروني</a></li>
+                        <li><a href="#">استشارات تقنية</a></li>
+                        <li><a href="#">تصميم الجرافيك</a></li>
+                        <li><a href="#">خدمات السحابة</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>اتصل بنا</h3>
+                    <ul class="contact-info">
+                        <li>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                            الرياض، المملكة العربية السعودية
+                        </li>
+                        <li>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                <polyline points="22,6 12,13 2,6"></polyline>
+                            </svg>
+                            info@etqan.com
+                        </li>
+                        <li>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                            </svg>
+                            0123456789
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+             <p>جميع الحقوق محفوظة &copy; إتقان 2025</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Files -->
+    <script src="js/company.js"></script>
+    
+    <script>
+        // JavaScript خاص بصفحة الملف الشخصي
+        document.addEventListener('DOMContentLoaded', function() {
+            // إدارة حفظ الملف الشخصي
+            const saveProfileBtn = document.getElementById('saveProfileBtn');
+            const saveAllChangesBtn = document.getElementById('saveAllChangesBtn');
+            const resetChangesBtn = document.getElementById('resetChangesBtn');
+            
+            if (saveProfileBtn) {
+                saveProfileBtn.addEventListener('click', function() {
+                    // محاكاة حفظ البيانات
+                    console.log('تم حفظ التغييرات في الملف الشخصي');
+                    
+                    // إظهار رسالة نجاح
+                    alert('تم حفظ التغييرات بنجاح');
+                });
+            }
+            
+            if (saveAllChangesBtn) {
+                saveAllChangesBtn.addEventListener('click', function() {
+                    // محاكاة حفظ جميع البيانات
+                    console.log('تم حفظ جميع التغييرات');
+                    
+                    // إظهار رسالة نجاح
+                    alert('تم حفظ جميع التغييرات بنجاح');
+                });
+            }
+            
+            if (resetChangesBtn) {
+                resetChangesBtn.addEventListener('click', function() {
+                    // محاكاة إعادة تعيين البيانات
+                    console.log('تم إعادة تعيين التغييرات');
+                    
+                    // إظهار رسالة تأكيد
+                    if (confirm('هل أنت متأكد من إعادة تعيين جميع التغييرات؟')) {
+                        // إعادة تحميل الصفحة لمحاكاة إعادة التعيين
+                        location.reload();
+                    }
+                });
+            }
+            
+            // إدارة تحرير الصورة الشخصية
+            const editAvatarBtn = document.getElementById('editAvatarBtn');
+            
+            if (editAvatarBtn) {
+                editAvatarBtn.addEventListener('click', function() {
+                    // محاكاة تحرير الصورة الشخصية
+                    console.log('فتح محرر الصورة الشخصية');
+                    
+                    // في التطبيق الحقيقي، سيتم فتح نافذة لتحميل صورة جديدة
+                    alert('سيتم فتح نافذة لتحميل صورة شخصية جديدة');
+                });
+            }
+            
+            // إدارة مفاتيح التبديل
+            const toggleSwitches = document.querySelectorAll('.toggle-switch input');
+            
+            toggleSwitches.forEach(toggle => {
+                toggle.addEventListener('change', function() {
+                    const settingName = this.closest('.setting-item').querySelector('.setting-title').textContent;
+                    const isEnabled = this.checked;
+                    
+                    console.log(`تم ${isEnabled ? 'تفعيل' : 'تعطيل'} ${settingName}`);
+                    
+                    // محاكاة حفظ الإعدادات
+                    // في التطبيق الحقيقي، سيتم إرسال طلب AJAX لحفظ الإعدادات
+                });
+            });
+            
+            // إدارة جلسات تسجيل الدخول
+            const logoutButtons = document.querySelectorAll('.session-actions .btn');
+            
+            logoutButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const sessionDevice = this.closest('.session-item').querySelector('.session-device').textContent;
+                    
+                    if (confirm(`هل تريد تسجيل الخروج من ${sessionDevice}؟`)) {
+                        // محاكاة تسجيل الخروج من الجلسة
+                        console.log(`تم تسجيل الخروج من ${sessionDevice}`);
+                        
+                        // إزالة العنصر من القائمة
+                        this.closest('.session-item').remove();
+                        
+                        // إظهار رسالة نجاح
+                        alert(`تم تسجيل الخروج من ${sessionDevice} بنجاح`);
+                    }
+                });
+            });
+            
+            // إدارة أعضاء الفريق
+            const teamMemberActions = document.querySelectorAll('.member-actions .btn');
+            
+            teamMemberActions.forEach(button => {
+                button.addEventListener('click', function() {
+                    const memberName = this.closest('.team-member').querySelector('.member-name').textContent;
+                    const action = this.textContent.trim();
+                    
+                    if (action === 'تعديل') {
+                        // محاكاة تحرير عضو الفريق
+                        console.log(`تحرير عضو الفريق: ${memberName}`);
+                        alert(`سيتم فتح نافذة لتحرير معلومات ${memberName}`);
+                    } else if (action === 'إزالة') {
+                        // محاكاة إزالة عضو الفريق
+                        if (confirm(`هل أنت متأكد من إزالة ${memberName} من الفريق؟`)) {
+                            console.log(`إزالة عضو الفريق: ${memberName}`);
+                            this.closest('.team-member').remove();
+                            alert(`تم إزالة ${memberName} من الفريق بنجاح`);
+                        }
+                    }
+                });
+            });
+            
+            // محاكاة تحديث الإحصائيات في الوقت الفعلي
+            function updateProfileStats() {
+                // في التطبيق الحقيقي، سيتم جلب البيانات من API
+                const stats = [
+                    { selector: '.stat-item:nth-child(1) .stat-value', value: '156' },
+                    { selector: '.stat-item:nth-child(2) .stat-value', value: '89' },
+                    { selector: '.stat-item:nth-child(3) .stat-value', value: '12' },
+                    { selector: '.stat-item:nth-child(4) .stat-value', value: '4.8' }
+                ];
+                
+                stats.forEach(stat => {
+                    const element = document.querySelector(stat.selector);
+                    if (element) {
+                        // إضافة تأثير التحديث
+                        element.style.transform = 'scale(1.1)';
+                        setTimeout(() => {
+                            element.textContent = stat.value;
+                            element.style.transform = 'scale(1)';
+                        }, 300);
+                    }
+                });
+            }
+            
+            // تحديث الإحصائيات كل 30 ثانية (محاكاة)
+            setInterval(updateProfileStats, 30000);
+            
+            // إضافة تأثيرات تفاعلية للحقول
+            const formInputs = document.querySelectorAll('.form-input, .form-select, .form-textarea');
+            
+            formInputs.forEach(input => {
+                input.addEventListener('focus', function() {
+                    this.parentElement.classList.add('focused');
+                });
+                
+                input.addEventListener('blur', function() {
+                    this.parentElement.classList.remove('focused');
+                });
+            });
+        });
+    </script>
+</body>
+</html>

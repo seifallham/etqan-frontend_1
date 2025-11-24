@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اتقان - إدارة المشاريع</title>
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/projects.css">
+    <script src="js/projects.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- الشريط العلوي -->
+    <nav class="top-navbar">
+        <div class="logo">
+            <img src="../../img/etqan-logo.png" alt="شعار اتقان">
+            <h1>اتقان</h1>
+        </div>
+        
+        <div class="navbar-menu">
+            <a href="index.html">لوحة التحكم</a>
+            <a href="Projects.html" class="active">المشاريع</a>
+            <a href="wallet.html">المحفظة</a>
+            <a href="Profile.html">الملف الشخصي</a>
+            
+            <button class="theme-toggle" id="themeToggle">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- المحتوى الرئيسي -->
+    <div class="main-content">
+        <div class="page-header">
+            <h2>إدارة المشاريع</h2>
+            <p>عرض وإدارة جميع مشاريعك في مكان واحد</p>
+        </div>
+
+        <!-- إحصائيات سريعة -->
+        <div class="stats-cards">
+            <div class="stat-card">
+                <i class="fas fa-project-diagram"></i>
+                <h3>إجمالي المشاريع</h3>
+                <div class="value">36</div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-tasks"></i>
+                <h3>المشاريع النشطة</h3>
+                <div class="value">12</div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-check-circle"></i>
+                <h3>المشاريع المكتملة</h3>
+                <div class="value">18</div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-pause-circle"></i>
+                <h3>المشاريع المعلقة</h3>
+                <div class="value">6</div>
+            </div>
+        </div>
+
+        <!-- أدوات التحكم والبحث -->
+        <div class="controls-section">
+            <div class="search-filter-container">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="projectSearch" placeholder="ابحث عن مشروع...">
+                </div>
+                
+                <div class="filter-controls">
+                    <select id="statusFilter">
+                        <option value="all">جميع الحالات</option>
+                        <option value="active">نشط</option>
+                        <option value="completed">مكتمل</option>
+                        <option value="pending">معلق</option>
+                        <option value="planning">في التخطيط</option>
+                    </select>
+                    
+                    <select id="sortBy">
+                        <option value="newest">الأحدث</option>
+                        <option value="oldest">الأقدم</option>
+                        <option value="name">حسب الاسم</option>
+                        <option value="budget">حسب الميزانية</option>
+                    </select>
+                    
+                    <button class="btn btn-primary" id="addProjectBtn">
+                        <i class="fas fa-plus"></i> إضافة مشروع جديد
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- شبكة المشاريع -->
+        <div class="projects-container">
+            <div class="projects-header">
+                <h3>قائمة المشاريع</h3>
+                <div class="view-options">
+                    <button class="view-option active" data-view="grid">
+                        <i class="fas fa-th"></i>
+                    </button>
+                    <button class="view-option" data-view="list">
+                        <i class="fas fa-list"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="projects-grid" id="projectsView">
+                <!-- المشروع 1 -->
+                <div class="project-card" data-status="active" data-budget="850000">
+                    <div class="project-card-header">
+                        <div class="project-image">
+                            <img src="../../img/etqan-logo.png" alt="مشروع فيلا">
+                            <div class="project-overlay">
+                                <button class="btn-icon" title="تعديل">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="btn-icon" title="حذف">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="project-badge active">نشط</div>
+                    </div>
+                    
+                    <div class="project-card-body">
+                        <h4>بناء فيلا - حي الروضة</h4>
+                        <p class="project-description">بناء فيلا سكنية بمساحة 400 م² تتكون من دورين مع تشطيب فاخر</p>
+                        
+                        <div class="project-meta">
+                            <div class="meta-item">
+                                <i class="fas fa-user"></i>
+                                <span>أحمد محمد</span>
+                            </div>
+                            <div class="meta-item">
+                                <i class="fas fa-calendar"></i>
+                                <span>15/10/2023</span>
+                            </div>
+                            <div class="meta-item">
+                                <i class="fas fa-money-bill-wave"></i>
+                                <span>850,000 دينار</span>
+                            </div>
+                        </div>
+                        
+                        <div class="project-progress">
+                            <div class="progress-info">
+                                <span>التقدم</span>
+                                <span>65%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 65%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="project-actions">
+                            <button class="btn btn-outline">
+                                <i class="fas fa-eye"></i> عرض التفاصيل
+                            </button>
+                            <button class="btn btn-primary">
+                                <i class="fas fa-tasks"></i> المهام
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- المشروع 2 -->
+                <div class="project-card" data-status="pending" data-budget="1200000">
+                    <div class="project-card-header">
+                        <div class="project-image">
+                            <img src="../../img/etqan-logo.png" alt="تطوير تجاري">
+                            <div class="project-overlay">
+                                <button class="btn-icon" title="تعديل">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="btn-icon" title="حذف">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="project-badge pending">معلق</div>
+                    </div>
+                    
+                    <div class="project-card-body">
+                        <h4>تطوير مركز تجاري</h4>
+                        <p class="project-description">تطوير مركز تجاري بمساحة 1200 م² في شمال الرياض مع مواقف سيارات</p>
+                        
+                        <div class="project-meta">
+                            <div class="meta-item">
+                                <i class="fas fa-user"></i>
+                                <span>شركة التقنية</span>
+                            </div>
+                            <div class="meta-item">
+                                <i class="fas fa-calendar"></i>
+                                <span>12/10/2023</span>
+                            </div>
+                            <div class="meta-item">
+                                <i class="fas fa-money-bill-wave"></i>
+                                <span>1,200,000 دينار</span>
+                            </div>
+                        </div>
+                        
+                        <div class="project-progress">
+                            <div class="progress-info">
+                                <span>التقدم</span>
+                                <span>30%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 30%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="project-actions">
+                            <button class="btn btn-outline">
+                                <i class="fas fa-eye"></i> عرض التفاصيل
+                            </button>
+                            <button class="btn btn-primary">
+                                <i class="fas fa-tasks"></i> المهام
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- المشروع 3 -->
+                <div class="project-card" data-status="active" data-budget="550000">
+                    <div class="project-card-header">
+                        <div class="project-image">
+                            <img src="../../img/etqan-logo.png" alt="توسعة مسجد">
+                            <div class="project-overlay">
+                                <button class="btn-icon" title="تعديل">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="btn-icon" title="حذف">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="project-badge active">نشط</div>
+                    </div>
+                    
+                    <div class="project-card-body">
+                        <h4>توسعة مسجد الحي</h4>
+                        <p class="project-description">توسعة مسجد الحي لاستيعاب 500 مصلي مع تحسين المرافق</p>
+                        
+                        <div class="project-meta">
+                            <div class="meta-item">
+                                <i class="fas fa-user"></i>
+                                <span>لجنة المسجد</span>
+                            </div>
+                            <div class="meta-item">
+                                <i class="fas fa-calendar"></i>
+                                <span>08/10/2023</span>
+                            </div>
+                            <div class="meta-item">
+                                <i class="fas fa-money-bill-wave"></i>
+                                <span>550,000 دينار</span>
+                            </div>
+                        </div>
+                        
+                        <div class="project-progress">
+                            <div class="progress-info">
+                                <span>التقدم</span>
+                                <span>80%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 80%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="project-actions">
+                            <button class="btn btn-outline">
+                                <i class="fas fa-eye"></i> عرض التفاصيل
+                            </button>
+                            <button class="btn btn-primary">
+                                <i class="fas fa-tasks"></i> المهام
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- المشروع 4 -->
+                <div class="project-card" data-status="completed" data-budget="320000">
+                    <div class="project-card-header">
+                        <div class="project-image">
+                            <img src="../../img/etqan-logo.png" alt="تجديد شقة">
+                            <div class="project-overlay">
+                                <button class="btn-icon" title="تعديل">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="btn-icon" title="حذف">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="project-badge completed">مكتمل</div>
+                    </div>
+                    
+                    <div class="project-card-body">
+                        <h4>تجديد شقة سكنية</h4>
+                        <p class="project-description">تجديد شقة سكنية بمساحة 150 م² مع تركيب أرضيات ورخام</p>
+                        
+                        <div class="project-meta">
+                            <div class="meta-item">
+                                <i class="fas fa-user"></i>
+                                <span>سالم الجهني</span>
+                            </div>
+                            <div class="meta-item">
+                                <i class="fas fa-calendar"></i>
+                                <span>02/10/2023</span>
+                            </div>
+                            <div class="meta-item">
+                                <i class="fas fa-money-bill-wave"></i>
+                                <span>320,000 دينار</span>
+                            </div>
+                        </div>
+                        
+                        <div class="project-progress">
+                            <div class="progress-info">
+                                <span>التقدم</span>
+                                <span>100%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 100%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="project-actions">
+                            <button class="btn btn-outline">
+                                <i class="fas fa-eye"></i> عرض التفاصيل
+                            </button>
+                            <button class="btn btn-primary">
+                                <i class="fas fa-tasks"></i> المهام
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- المشروع 5 -->
+                <div class="project-card" data-status="planning" data-budget="750000">
+                    <div class="project-card-header">
+                        <div class="project-image">
+                            <img src="../../img/etqan-logo.png" alt="بناء عمارة">
+                            <div class="project-overlay">
+                                <button class="btn-icon" title="تعديل">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="btn-icon" title="حذف">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="project-badge planning">في التخطيط</div>
+                    </div>
+                    
+                    <div class="project-card-body">
+                        <h4>بناء عمارة سكنية</h4>
+                        <p class="project-description">بناء عمارة سكنية مكونة من 6 شقق بمساحة إجمالية 800 م²</p>
+                        
+                        <div class="project-meta">
+                            <div class="meta-item">
+                                <i class="fas fa-user"></i>
+                                <span>مؤسسة النهضة</span>
+                            </div>
+                            <div class="meta-item">
+                                <i class="fas fa-calendar"></i>
+                                <span>28/09/2023</span>
+                            </div>
+                            <div class="meta-item">
+                                <i class="fas fa-money-bill-wave"></i>
+                                <span>750,000 دينار</span>
+                            </div>
+                        </div>
+                        
+                        <div class="project-progress">
+                            <div class="progress-info">
+                                <span>التقدم</span>
+                                <span>15%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 15%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="project-actions">
+                            <button class="btn btn-outline">
+                                <i class="fas fa-eye"></i> عرض التفاصيل
+                            </button>
+                            <button class="btn btn-primary">
+                                <i class="fas fa-tasks"></i> المهام
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- المشروع 6 -->
+                <div class="project-card" data-status="completed" data-budget="420000">
+                    <div class="project-card-header">
+                        <div class="project-image">
+                            <img src="../../img/etqan-logo.png" alt="تصميم حديقة">
+                            <div class="project-overlay">
+                                <button class="btn-icon" title="تعديل">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="btn-icon" title="حذف">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="project-badge completed">مكتمل</div>
+                    </div>
+                    
+                    <div class="project-card-body">
+                        <h4>تصميم وتنفيذ حديقة</h4>
+                        <p class="project-description">تصميم وتنفيذ حديقة منزلية بمساحة 300 م² مع نظام ري</p>
+                        
+                        <div class="project-meta">
+                            <div class="meta-item">
+                                <i class="fas fa-user"></i>
+                                <span>فهد العتيبي</span>
+                            </div>
+                            <div class="meta-item">
+                                <i class="fas fa-calendar"></i>
+                                <span>20/09/2023</span>
+                            </div>
+                            <div class="meta-item">
+                                <i class="fas fa-money-bill-wave"></i>
+                                <span>420,000 دينار</span>
+                            </div>
+                        </div>
+                        
+                        <div class="project-progress">
+                            <div class="progress-info">
+                                <span>التقدم</span>
+                                <span>100%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 100%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="project-actions">
+                            <button class="btn btn-outline">
+                                <i class="fas fa-eye"></i> عرض التفاصيل
+                            </button>
+                            <button class="btn btn-primary">
+                                <i class="fas fa-tasks"></i> المهام
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- ترقيم الصفحات -->
+            <div class="pagination">
+                <button class="page-btn disabled">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+                <button class="page-btn active">1</button>
+                <button class="page-btn">2</button>
+                <button class="page-btn">3</button>
+                <button class="page-btn">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نموذج إضافة مشروع جديد -->
+    <div id="projectModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>إضافة مشروع جديد</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="projectForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="projectName">اسم المشروع</label>
+                            <input type="text" id="projectName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="projectClient">اسم العميل</label>
+                            <input type="text" id="projectClient" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="projectDescription">وصف المشروع</label>
+                        <textarea id="projectDescription" rows="3"></textarea>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="projectBudget">الميزانية (دينار)</label>
+                            <input type="number" id="projectBudget" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="projectStartDate">تاريخ البدء</label>
+                            <input type="date" id="projectStartDate" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="projectDuration">المدة المتوقعة (أيام)</label>
+                            <input type="number" id="projectDuration" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="projectStatus">حالة المشروع</label>
+                            <select id="projectStatus">
+                                <option value="planning">في التخطيط</option>
+                                <option value="active">نشط</option>
+                                <option value="pending">معلق</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-outline" id="cancelProject">إلغاء</button>
+                        <button type="submit" class="btn btn-primary">إضافة المشروع</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة الإشعارات -->
+    <div id="notification" class="notification" style="display: none;">
+        <span id="notificationText"></span>
+        <button id="closeNotification">&times;</button>
+    </div>
+</body>
+</html>

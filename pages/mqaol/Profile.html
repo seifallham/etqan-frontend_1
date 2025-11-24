@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اتقان - الملف الشخصي</title>
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/profile.css">
+    <script src="js/profile.js" defer></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- الشريط العلوي -->
+    <nav class="top-navbar">
+        <div class="logo">
+            <img src="../../img/etqan-logo.png" alt="شعار اتقان">
+            <h1>اتقان</h1>
+        </div>
+        
+        <div class="navbar-menu">
+            <a href="index.html">لوحة التحكم</a>
+            <a href="Projects.html">المشاريع</a>
+            <a href="wallet.html">المحفظة</a>
+            <a href="profile.html" class="active">الملف الشخصي</a>
+            
+            <button class="theme-toggle" id="themeToggle">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- المحتوى الرئيسي -->
+    <div class="main-content">
+        <div class="page-header">
+            <h2>الملف الشخصي</h2>
+            <p>إدارة معلومات حسابك وإعداداتك الشخصية</p>
+        </div>
+
+        <div class="profile-container">
+            <!-- الشريط الجانبي -->
+            <div class="profile-sidebar">
+                <div class="profile-card">
+                    <div class="profile-image">
+                        <img src="../../img/etqan-logo.png" alt="الصورة الشخصية">
+                        <button class="edit-avatar" id="editAvatarBtn">
+                            <i class="fas fa-camera"></i>
+                        </button>
+                    </div>
+                    <div class="profile-info">
+                        <h3>محمد أحمد العتيبي</h3>
+                        <p>مقاول إنشاءات</p>
+                        <div class="profile-rating">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <span>4.5 (28 تقييم)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <nav class="profile-nav">
+                    <a href="#personal-info" class="nav-item active" data-tab="personal-info">
+                        <i class="fas fa-user"></i>
+                        <span>المعلومات الشخصية</span>
+                    </a>
+                    <a href="#professional-info" class="nav-item" data-tab="professional-info">
+                        <i class="fas fa-briefcase"></i>
+                        <span>المعلومات المهنية</span>
+                    </a>
+                    <a href="#security" class="nav-item" data-tab="security">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>الأمان</span>
+                    </a>
+                    <a href="#notifications" class="nav-item" data-tab="notifications">
+                        <i class="fas fa-bell"></i>
+                        <span>الإشعارات</span>
+                    </a>
+                    <a href="#preferences" class="nav-item" data-tab="preferences">
+                        <i class="fas fa-cog"></i>
+                        <span>التفضيلات</span>
+                    </a>
+                </nav>
+
+                <div class="logout-section">
+                    <!-- <button class="btn btn-danger btn-block" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt"></i>
+                        تسجيل الخروج
+                    </button> -->
+                </div>
+            </div>
+
+            <!-- المحتوى الرئيسي -->
+            <div class="profile-content">
+                <!-- تبويب المعلومات الشخصية -->
+                <div class="tab-content active" id="personal-info">
+                    <div class="tab-header">
+                        <h3>المعلومات الشخصية</h3>
+                        <p>إدارة معلوماتك الشخصية وتفاصيل التواصل</p>
+                    </div>
+
+                    <form class="profile-form" id="personalInfoForm">
+                        <div class="form-section">
+                            <h4>المعلومات الأساسية</h4>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="firstName">الاسم الأول</label>
+                                    <input type="text" id="firstName" value="محمد" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="lastName">اسم العائلة</label>
+                                    <input type="text" id="lastName" value="العتيبي" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="email">البريد الإلكتروني</label>
+                                    <input type="email" id="email" value="m.otaibi@example.com" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="phone">رقم الجوال</label>
+                                    <input type="tel" id="phone" value="+962501234567" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="nationalId">رقم الهوية</label>
+                                    <input type="text" id="nationalId" value="1234567890" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="birthDate">تاريخ الميلاد</label>
+                                    <input type="date" id="birthDate" value="1985-05-15" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h4>العنوان</h4>
+                            <div class="form-group">
+                                <label for="address">العنوان التفصيلي</label>
+                                <input type="text" id="address" value="حي العليا، شارع الملك فهد، عمان" required>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="city">المدينة</label>
+                                    <input type="text" id="city" value="عمان" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="postalCode">الرمز البريدي</label>
+                                    <input type="text" id="postalCode" value="12345" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="reset" class="btn btn-outline">إلغاء التغييرات</button>
+                            <button type="submit" class="btn btn-primary">حفظ التغييرات</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- تبويب المعلومات المهنية -->
+                <div class="tab-content" id="professional-info">
+                    <div class="tab-header">
+                        <h3>المعلومات المهنية</h3>
+                        <p>إدارة معلوماتك المهنية وتخصصاتك</p>
+                    </div>
+
+                    <form class="profile-form" id="professionalInfoForm">
+                        <div class="form-section">
+                            <h4>التخصص والمهارات</h4>
+                            <div class="form-group">
+                                <label for="profession">المهنة</label>
+                                <input type="text" id="profession" value="مقاول إنشاءات" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="specialties">التخصصات</label>
+                                <div class="tags-input">
+                                    <div class="tags-container">
+                                        <span class="tag">بناء الفلل <i class="fas fa-times"></i></span>
+                                        <span class="tag">التشطيبات <i class="fas fa-times"></i></span>
+                                        <span class="tag">الترميم <i class="fas fa-times"></i></span>
+                                    </div>
+                                    <input type="text" id="specialtiesInput" placeholder="أضف تخصص جديد...">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="experience">سنوات الخبرة</label>
+                                <select id="experience" required>
+                                    <option value="1">أقل من سنة</option>
+                                    <option value="2">سنة - سنتين</option>
+                                    <option value="5" selected>3 - 5 سنوات</option>
+                                    <option value="10">5 - 10 سنوات</option>
+                                    <option value="15">أكثر من 10 سنوات</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h4>التراخيص والشهادات</h4>
+                            <div class="form-group">
+                                <label for="licenseNumber">رقم الرخصة المهنية</label>
+                                <input type="text" id="licenseNumber" value="CN-2020-12345" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="licenseFile">رفع الرخصة المهنية</label>
+                                <div class="file-upload">
+                                    <input type="file" id="licenseFile" accept=".pdf,.jpg,.png">
+                                    <label for="licenseFile" class="file-label">
+                                        <i class="fas fa-cloud-upload-alt"></i>
+                                        <span>رفع ملف الرخصة</span>
+                                    </label>
+                                </div>
+                                <small>المسموح به: PDF, JPG, PNG (الحد الأقصى 5MB)</small>
+                            </div>
+
+                            <div class="certificates-list">
+                                <h5>الشهادات المرفوعة</h5>
+                                <div class="certificate-item">
+                                    <i class="fas fa-file-pdf"></i>
+                                    <div class="certificate-info">
+                                        <span>الرخصة المهنية.pdf</span>
+                                        <small>تم الرفع في 15/08/2023</small>
+                                    </div>
+                                    <button class="btn-icon" title="حذف">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h4>نبذة عني</h4>
+                            <div class="form-group">
+                                <label for="bio">نبذة شخصية</label>
+                                <textarea id="bio" rows="4" placeholder="اكتب نبذة عن نفسك وخبراتك...">مقاول إنشاءات محترف مع أكثر من 8 سنوات من الخبرة في مجال البناء والتشييد. متخصص في بناء الفلل والمنازل السكنية مع الالتزام بأعلى معايير الجودة والسلامة.</textarea>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="reset" class="btn btn-outline">إلغاء التغييرات</button>
+                            <button type="submit" class="btn btn-primary">حفظ التغييرات</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- تبويب الأمان -->
+                <div class="tab-content" id="security">
+                    <div class="tab-header">
+                        <h3>الأمان</h3>
+                        <p>إدارة كلمة المرور وإعدادات الأمان</p>
+                    </div>
+
+                    <form class="profile-form" id="securityForm">
+                        <div class="form-section">
+                            <h4>تغيير كلمة المرور</h4>
+                            <div class="form-group">
+                                <label for="currentPassword">كلمة المرور الحالية</label>
+                                <input type="password" id="currentPassword" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="newPassword">كلمة المرور الجديدة</label>
+                                <input type="password" id="newPassword" required>
+                                <div class="password-strength">
+                                    <div class="strength-bar"></div>
+                                    <span class="strength-text">قوة كلمة المرور</span>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="confirmPassword">تأكيد كلمة المرور الجديدة</label>
+                                <input type="password" id="confirmPassword" required>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h4>المصادقة الثنائية</h4>
+                            <div class="two-factor-auth">
+                                <div class="auth-info">
+                                    <i class="fas fa-mobile-alt"></i>
+                                    <div>
+                                        <h5>المصادقة الثنائية</h5>
+                                        <p>إضافة طبقة أمان إضافية لحسابك</p>
+                                    </div>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="twoFactorToggle">
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h4>جلسات التسجيل</h4>
+                            <div class="sessions-list">
+                                <div class="session-item current">
+                                    <i class="fas fa-desktop"></i>
+                                    <div class="session-info">
+                                        <strong>هذه الجلسة</strong>
+                                        <span>متصفح Chrome على Windows</span>
+                                        <small>بدأت منذ 2 ساعة - عنوان IP: 192.168.1.100</small>
+                                    </div>
+                                    <span class="session-status active">نشطة</span>
+                                </div>
+                                
+                                <div class="session-item">
+                                    <i class="fas fa-mobile-alt"></i>
+                                    <div class="session-info">
+                                        <strong>جلسة سابقة</strong>
+                                        <span>هاتف Samsung Galaxy</span>
+                                        <small>منذ 3 أيام - عنوان IP: 192.168.1.50</small>
+                                    </div>
+                                    <button class="btn btn-outline btn-sm">إنهاء الجلسة</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">تحديث إعدادات الأمان</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- تبويب الإشعارات -->
+                <div class="tab-content" id="notifications">
+                    <div class="tab-header">
+                        <h3>الإشعارات</h3>
+                        <p>إدارة تفضيلات الإشعارات والتنبيهات</p>
+                    </div>
+
+                    <form class="profile-form" id="notificationsForm">
+                        <div class="form-section">
+                            <h4>إشعارات البريد الإلكتروني</h4>
+                            <div class="notification-setting">
+                                <div class="setting-info">
+                                    <h5>الإشعارات العامة</h5>
+                                    <p>تلقي تحديثات حول النظام والعروض الخاصة</p>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="generalNotifications" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+
+                            <div class="notification-setting">
+                                <div class="setting-info">
+                                    <h5>إشعارات المشاريع</h5>
+                                    <p>تلقي تحديثات حول مشاريعك وعروض جديدة</p>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="projectNotifications" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+
+                            <div class="notification-setting">
+                                <div class="setting-info">
+                                    <h5>إشعارات الدفع</h5>
+                                    <p>تنبيهات حول المدفوعات والفواتير</p>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="paymentNotifications" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h4>إشعارات التطبيق</h4>
+                            <div class="notification-setting">
+                                <div class="setting-info">
+                                    <h5>إشعارات الدفعوش</h5>
+                                    <p>تلقي إشعارات مباشرة على جهازك</p>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="pushNotifications" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+
+                            <div class="notification-setting">
+                                <div class="setting-info">
+                                    <h5>أصوات التنبيه</h5>
+                                    <p>تشغيل أصوات للإشعارات المهمة</p>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="soundNotifications">
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h4>تواتر الإشعارات</h4>
+                            <div class="form-group">
+                                <label for="notificationFrequency">معدل إرسال الإشعارات</label>
+                                <select id="notificationFrequency">
+                                    <option value="immediate">فوري</option>
+                                    <option value="hourly" selected>كل ساعة</option>
+                                    <option value="daily">يومي</option>
+                                    <option value="weekly">أسبوعي</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">حفظ التفضيلات</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- تبويب التفضيلات -->
+                <div class="tab-content" id="preferences">
+                    <div class="tab-header">
+                        <h3>التفضيلات</h3>
+                        <p>تخصيص تجربتك في النظام</p>
+                    </div>
+
+                    <form class="profile-form" id="preferencesForm">
+                        <div class="form-section">
+                            <h4>الإعدادات العامة</h4>
+                            <div class="form-group">
+                                <label for="language">اللغة</label>
+                                <select id="language">
+                                    <option value="ar" selected>العربية</option>
+                                    <option value="en">English</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="timezone">المنطقة الزمنية</label>
+                                <select id="timezone">
+                                    <option value="+3" selected>توقيت عمان (UTC+3)</option>
+                                    <option value="+4">توقيت دبي (UTC+4)</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="dateFormat">تنسيق التاريخ</label>
+                                <select id="dateFormat">
+                                    <option value="dd/mm/yyyy" selected>يوم/شهر/سنة</option>
+                                    <option value="mm/dd/yyyy">شهر/يوم/سنة</option>
+                                    <option value="yyyy-mm-dd">سنة-شهر-يوم</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h4>المظهر</h4>
+                            <div class="theme-preferences">
+                                <div class="theme-option">
+                                    <div class="theme-preview light-theme">
+                                        <div class="preview-header"></div>
+                                        <div class="preview-content"></div>
+                                    </div>
+                                    <span>الوضع الفاتح</span>
+                                    <input type="radio" name="theme" value="light" id="themeLight">
+                                </div>
+                                
+                                <div class="theme-option">
+                                    <div class="theme-preview dark-theme">
+                                        <div class="preview-header"></div>
+                                        <div class="preview-content"></div>
+                                    </div>
+                                    <span>الوضع الداكن</span>
+                                    <input type="radio" name="theme" value="dark" id="themeDark">
+                                </div>
+                                
+                                <div class="theme-option">
+                                    <div class="theme-preview auto-theme">
+                                        <div class="preview-header"></div>
+                                        <div class="preview-content"></div>
+                                    </div>
+                                    <span>تلقائي</span>
+                                    <input type="radio" name="theme" value="auto" id="themeAuto" checked>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h4>خصوصية البيانات</h4>
+                            <div class="privacy-setting">
+                                <div class="setting-info">
+                                    <h5>ملف التعريف العام</h5>
+                                    <p>السماح للعملاء برؤية ملفك الشخصي وتقييماتك</p>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="profileVisibility" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+
+                            <div class="privacy-setting">
+                                <div class="setting-info">
+                                    <h5>مشاركة بيانات الاتصال</h5>
+                                    <p>السماح للعملاء برؤية معلومات الاتصال الخاصة بك</p>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="contactSharing">
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="dataRetention">فترة احتفاظ البيانات</label>
+                                <select id="dataRetention">
+                                    <option value="1">سنة واحدة</option>
+                                    <option value="3" selected>3 سنوات</option>
+                                    <option value="5">5 سنوات</option>
+                                    <option value="forever">إلى الأبد</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">حفظ التفضيلات</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نموذج تسجيل الخروج -->
+    <div id="logoutModal" class="modal">
+        <div class="modal-body">
+            <div class="logout-confirmation">
+                <i class="fas fa-sign-out-alt"></i>
+                <h4>هل أنت متأكد من تسجيل الخروج؟</h4>
+                <p>سيتم إغلاق جلسة العمل الحالية وتوجيهك إلى صفحة تسجيل الدخول.</p>
+                
+                <div class="logout-actions">
+                    <button class="btn btn-danger" id="confirmLogout">نعم، تسجيل الخروج</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة الإشعارات -->
+    <div id="notification" class="notification" style="display: none;">
+        <span id="notificationText"></span>
+        <button id="closeNotification">&times;</button>
+    </div>
+</body>
+</html>

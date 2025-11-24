@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة الطلبات - إتقان</title>
+    
+    <!-- Company-specific CSS -->
+    <link rel="stylesheet" href="css/company.css">
+    <link rel="stylesheet" href="css/company-responsive.css">
+    
+    <style>
+        /* تنسيقات إضافية خاصة بصفحة الطلبات */
+        .orders-filters {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius-lg);
+            padding: var(--spacing-lg);
+            margin-bottom: var(--spacing-xl);
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+        
+        .filter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--spacing-md);
+        }
+        
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-sm);
+        }
+        
+        .filter-label {
+            font-size: var(--font-size-sm);
+            font-weight: 600;
+            color: var(--text-color);
+        }
+        
+        .filter-select, .filter-input {
+            padding: var(--spacing-sm);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-size: var(--font-size-sm);
+        }
+        
+        .filter-actions {
+            display: flex;
+            gap: var(--spacing-sm);
+            align-items: flex-end;
+        }
+        
+        .btn-filter {
+            padding: var(--spacing-sm) var(--spacing-md);
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-size: var(--font-size-sm);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-filter:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        .btn-filter.secondary {
+            background-color: var(--bg-secondary);
+            color: var(--text-color);
+        }
+        
+        .orders-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-xl);
+        }
+        
+        .summary-card {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius-lg);
+            padding: var(--spacing-lg);
+            text-align: center;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            transition: transform 0.3s ease;
+        }
+        
+        .summary-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .summary-card.total {
+            border-top: 4px solid var(--primary-color);
+        }
+        
+        .summary-card.pending {
+            border-top: 4px solid var(--warning-color);
+        }
+        
+        .summary-card.in-progress {
+            border-top: 4px solid var(--info-color);
+        }
+        
+        .summary-card.completed {
+            border-top: 4px solid var(--success-color);
+        }
+        
+        .summary-value {
+            font-size: var(--font-size-2xl);
+            font-weight: 700;
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .summary-label {
+            font-size: var(--font-size-sm);
+            color: var(--text-secondary);
+        }
+        
+        .orders-table-container {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+        
+        .table-actions {
+            padding: var(--spacing-lg);
+            border-bottom: 1px solid var(--border-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .search-box {
+            position: relative;
+            width: 300px;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: var(--spacing-sm) var(--spacing-md) var(--spacing-sm) 40px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-size: var(--font-size-sm);
+        }
+        
+        .search-icon {
+            position: absolute;
+            right: var(--spacing-md);
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+        }
+        
+        .bulk-actions {
+            display: flex;
+            gap: var(--spacing-sm);
+            align-items: center;
+        }
+        
+        .table-footer {
+            padding: var(--spacing-lg);
+            border-top: 1px solid var(--border-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .pagination {
+            display: flex;
+            gap: var(--spacing-xs);
+        }
+        
+        .pagination-btn {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .pagination-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+        
+        .pagination-btn:hover:not(.active) {
+            background-color: var(--bg-secondary);
+        }
+        
+        .table-info {
+            font-size: var(--font-size-sm);
+            color: var(--text-secondary);
+        }
+        
+        .status-badge.cancelled {
+            background-color: rgba(239, 68, 68, 0.1);
+            color: #dc2626;
+        }
+        
+        .action-dropdown {
+            position: relative;
+        }
+        
+        .action-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-lg);
+            z-index: 10;
+            min-width: 150px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+        }
+        
+        .action-menu.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        .action-menu-item {
+            display: block;
+            width: 100%;
+            padding: var(--spacing-sm) var(--spacing-md);
+            text-align: right;
+            background: none;
+            border: none;
+            color: var(--text-color);
+            cursor: pointer;
+            font-size: var(--font-size-sm);
+            transition: background-color 0.2s ease;
+        }
+        
+        .action-menu-item:hover {
+            background-color: var(--bg-secondary);
+        }
+        
+        .action-menu-item.view {
+            color: var(--primary-color);
+        }
+        
+        .action-menu-item.edit {
+            color: var(--info-color);
+        }
+        
+        .action-menu-item.cancel {
+            color: var(--error-color);
+        }
+        
+        .priority-high {
+            color: var(--error-color);
+            font-weight: 600;
+        }
+        
+        .priority-medium {
+            color: var(--warning-color);
+            font-weight: 600;
+        }
+        
+        .priority-low {
+            color: var(--success-color);
+            font-weight: 600;
+        }
+        
+        .order-details-modal {
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .order-details-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .modal-content {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius-xl);
+            width: 90%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .modal-header {
+            padding: var(--spacing-xl);
+            border-bottom: 1px solid var(--border-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-title {
+            font-size: var(--font-size-xl);
+            font-weight: 600;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: var(--font-size-xl);
+            cursor: pointer;
+            color: var(--text-secondary);
+            transition: color 0.3s ease;
+        }
+        
+        .close-modal:hover {
+            color: var(--error-color);
+        }
+        
+        .modal-body {
+            padding: var(--spacing-xl);
+        }
+        
+        .order-details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-xl);
+        }
+        
+        .detail-section {
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .detail-section h3 {
+            font-size: var(--font-size-lg);
+            margin-bottom: var(--spacing-md);
+            color: var(--text-color);
+            font-weight: 600;
+        }
+        
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: var(--spacing-sm);
+            padding-bottom: var(--spacing-sm);
+            border-bottom: 1px solid var(--border-light);
+        }
+        
+        .detail-label {
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+        
+        .detail-value {
+            color: var(--text-color);
+            font-weight: 600;
+        }
+        
+        .timeline {
+            position: relative;
+            padding-right: var(--spacing-lg);
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background-color: var(--border-color);
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: var(--spacing-lg);
+            padding-bottom: var(--spacing-lg);
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            right: -7px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            border: 2px solid var(--card-bg);
+        }
+        
+        .timeline-item.completed::before {
+            background-color: var(--success-color);
+        }
+        
+        .timeline-item.current::before {
+            background-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.3);
+        }
+        
+        .timeline-item.pending::before {
+            background-color: var(--warning-color);
+        }
+        
+        .timeline-content {
+            background-color: var(--bg-secondary);
+            border-radius: var(--border-radius);
+            padding: var(--spacing-md);
+        }
+        
+        .timeline-title {
+            font-weight: 600;
+            margin-bottom: var(--spacing-xs);
+        }
+        
+        .timeline-date {
+            font-size: var(--font-size-xs);
+            color: var(--text-secondary);
+        }
+        
+        .modal-footer {
+            padding: var(--spacing-xl);
+            border-top: 1px solid var(--border-light);
+            display: flex;
+            justify-content: flex-end;
+            gap: var(--spacing-md);
+        }
+        
+        @media (max-width: 768px) {
+            .order-details-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .filter-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .table-actions {
+                flex-direction: column;
+                gap: var(--spacing-md);
+                align-items: stretch;
+            }
+            
+            .search-box {
+                width: 100%;
+            }
+            
+            .table-footer {
+                flex-direction: column;
+                gap: var(--spacing-md);
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="company-header">
+        <div class="header-container">
+            <div class="logo">
+                <a href="index.html" class="logo-link">
+                    <img src="../../img/etqan-logo.png" alt="شعار إتقان">
+                    <span class="logo-text">إتقان</span>
+                </a>
+            </div>
+            
+            <nav class="company-nav">
+                <ul class="nav-list">
+                    <li><a href="index.html">الرئيسية</a></li>
+                    <li><a href="orders.html" class="active">الطلبات</a></li>
+                    <li><a href="services.html">الخدمات</a></li>
+                    <li><a href="employees.html">الموظفين</a></li>
+                    <li><a href="reports.html">التقارير</a></li>
+                    <li><a href="wallet.html">المحفظة</a></li>
+                    <li><a href="profile.html">الملف الشخصي</a></li>
+                </ul>
+            </nav>
+            
+            <div class="user-actions">
+                <!-- زر الإشعارات -->
+                <div class="notification-wrapper">
+                    <button class="notification-btn" id="notificationBtn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                        </svg>
+                        <span class="notification-badge">3</span>
+                    </button>
+                </div>
+                
+                <!-- زر الوضع الليلي -->
+                <button class="dark-mode-toggle" id="darkModeToggle">
+                    <span class="dark-mode-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                    </span>
+                    <span class="light-mode-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <line x1="12" y1="1" x2="12" y2="3"></line>
+                            <line x1="12" y1="21" x2="12" y2="23"></line>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                            <line x1="1" y1="12" x2="3" y2="12"></line>
+                            <line x1="21" y1="12" x2="23" y2="12"></line>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                        </svg>
+                    </span>
+                </button>
+                
+                <!-- معلومات المستخدم -->
+                <div class="user-info">
+                    <div class="user-details">
+                        <span class="user-name">شركة التقنية المتطورة</span>
+                        <span class="user-role">حساب شركة</span>
+                    </div>
+                    <div class="user-avatar">
+                        <img src="../../img/default-avatar.png" alt="صورة المستخدم">
+                    </div>
+                </div>
+                
+                <!-- قائمة المستخدم -->
+                <div class="user-menu-wrapper">
+                    <button class="user-menu-toggle" id="userMenuToggle">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="mobile-menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="company-dashboard">
+        <div class="dashboard-container">
+            <!-- Page Header -->
+            <section class="welcome-section">
+                <div class="welcome-content">
+                    <h1>إدارة الطلبات</h1>
+                    <p>عرض وإدارة جميع طلبات الشركة في مكان واحد</p>
+                </div>
+                <div class="welcome-actions">
+                    <button class="btn btn-primary" id="newOrderBtn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                        </svg>
+                        طلب جديد
+                    </button>
+                    <button class="btn btn-secondary">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        تصدير البيانات
+                    </button>
+                </div>
+            </section>
+            
+            <!-- Orders Summary -->
+            <section class="orders-summary">
+                <div class="summary-card total">
+                    <div class="summary-value">156</div>
+                    <div class="summary-label">إجمالي الطلبات</div>
+                </div>
+                <div class="summary-card pending">
+                    <div class="summary-value">24</div>
+                    <div class="summary-label">طلبات قيد الانتظار</div>
+                </div>
+                <div class="summary-card in-progress">
+                    <div class="summary-value">15</div>
+                    <div class="summary-label">طلبات قيد التنفيذ</div>
+                </div>
+                <div class="summary-card completed">
+                    <div class="summary-value">117</div>
+                    <div class="summary-label">طلبات مكتملة</div>
+                </div>
+            </section>
+            
+            <!-- Filters Section -->
+            <section class="orders-filters">
+                <div class="filter-grid">
+                    <div class="filter-group">
+                        <label class="filter-label">حالة الطلب</label>
+                        <select class="filter-select" id="statusFilter">
+                            <option value="">جميع الحالات</option>
+                            <option value="pending">قيد الانتظار</option>
+                            <option value="in-progress">قيد التنفيذ</option>
+                            <option value="completed">مكتمل</option>
+                            <option value="cancelled">ملغي</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label class="filter-label">نوع الخدمة</label>
+                        <select class="filter-select" id="serviceFilter">
+                            <option value="">جميع الخدمات</option>
+                            <option value="web">تطوير ويب</option>
+                            <option value="mobile">تطبيقات جوال</option>
+                            <option value="design">تصميم جرافيك</option>
+                            <option value="marketing">تسويق إلكتروني</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label class="filter-label">تاريخ الطلب</label>
+                        <select class="filter-select" id="dateFilter">
+                            <option value="">جميع التواريخ</option>
+                            <option value="today">اليوم</option>
+                            <option value="week">آخر أسبوع</option>
+                            <option value="month">آخر شهر</option>
+                            <option value="quarter">آخر ربع سنة</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label class="filter-label">الأولوية</label>
+                        <select class="filter-select" id="priorityFilter">
+                            <option value="">جميع المستويات</option>
+                            <option value="high">عالية</option>
+                            <option value="medium">متوسطة</option>
+                            <option value="low">منخفضة</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-actions">
+                        <button class="btn-filter" id="applyFilters">تطبيق الفلاتر</button>
+                        <button class="btn-filter secondary" id="resetFilters">إعادة تعيين</button>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Orders Table -->
+            <section class="orders-table-container">
+                <div class="table-actions">
+                    <div class="search-box">
+                        <input type="text" class="search-input" placeholder="ابحث في الطلبات...">
+                        <span class="search-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
+                        </span>
+                    </div>
+                    
+                    <div class="bulk-actions">
+                        <select class="filter-select">
+                            <option value="">إجراء جماعي</option>
+                            <option value="change-status">تغيير الحالة</option>
+                            <option value="assign">تعيين لموظف</option>
+                            <option value="export">تصدير المحدد</option>
+                        </select>
+                        <button class="btn-filter">تطبيق</button>
+                    </div>
+                </div>
+                
+                <div class="orders-table">
+                    <div class="table-header">
+                        <div class="table-cell">
+                            <input type="checkbox" id="selectAll">
+                        </div>
+                        <div class="table-cell">رقم الطلب</div>
+                        <div class="table-cell">العميل</div>
+                        <div class="table-cell">الخدمة</div>
+                        <div class="table-cell">القيمة</div>
+                        <div class="table-cell">الأولوية</div>
+                        <div class="table-cell">الحالة</div>
+                        <div class="table-cell">تاريخ الطلب</div>
+                        <div class="table-cell">الإجراءات</div>
+                    </div>
+                    
+                    <!-- Order Row 1 -->
+                    <div class="table-row">
+                        <div class="table-cell">
+                            <input type="checkbox" class="order-checkbox">
+                        </div>
+                        <div class="table-cell">#ORD-2023-0156</div>
+                        <div class="table-cell">
+                            <div class="customer-info">
+                                <div class="customer-avatar">
+                                    <img src="../../img/default-avatar.png" alt="صورة العميل">
+                                </div>
+                                <span>أحمد محمد</span>
+                            </div>
+                        </div>
+                        <div class="table-cell">تصميم موقع إلكتروني</div>
+                        <div class="table-cell">5,000 دينار</div>
+                        <div class="table-cell">
+                            <span class="priority-high">عالية</span>
+                        </div>
+                        <div class="table-cell">
+                            <span class="status-badge pending">قيد الانتظار</span>
+                        </div>
+                        <div class="table-cell">15 مارس 2023</div>
+                        <div class="table-cell">
+                            <div class="action-dropdown">
+                                <button class="action-btn view" data-order="ORD-2023-0156">عرض</button>
+                                <div class="action-menu">
+                                    <button class="action-menu-item view">عرض التفاصيل</button>
+                                    <button class="action-menu-item edit">تعديل الطلب</button>
+                                    <button class="action-menu-item cancel">إلغاء الطلب</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Order Row 2 -->
+                    <div class="table-row">
+                        <div class="table-cell">
+                            <input type="checkbox" class="order-checkbox">
+                        </div>
+                        <div class="table-cell">#ORD-2023-0155</div>
+                        <div class="table-cell">
+                            <div class="customer-info">
+                                <div class="customer-avatar">
+                                    <img src="../../img/default-avatar.png" alt="صورة العميل">
+                                </div>
+                                <span>سارة عبدالله</span>
+                            </div>
+                        </div>
+                        <div class="table-cell">تطبيق جوال</div>
+                        <div class="table-cell">12,000 دينار</div>
+                        <div class="table-cell">
+                            <span class="priority-medium">متوسطة</span>
+                        </div>
+                        <div class="table-cell">
+                            <span class="status-badge in-progress">قيد التنفيذ</span>
+                        </div>
+                        <div class="table-cell">12 مارس 2023</div>
+                        <div class="table-cell">
+                            <div class="action-dropdown">
+                                <button class="action-btn view" data-order="ORD-2023-0155">عرض</button>
+                                <div class="action-menu">
+                                    <button class="action-menu-item view">عرض التفاصيل</button>
+                                    <button class="action-menu-item edit">تعديل الطلب</button>
+                                    <button class="action-menu-item cancel">إلغاء الطلب</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Order Row 3 -->
+                    <div class="table-row">
+                        <div class="table-cell">
+                            <input type="checkbox" class="order-checkbox">
+                        </div>
+                        <div class="table-cell">#ORD-2023-0154</div>
+                        <div class="table-cell">
+                            <div class="customer-info">
+                                <div class="customer-avatar">
+                                    <img src="../../img/default-avatar.png" alt="صورة العميل">
+                                </div>
+                                <span>خالد السعدي</span>
+                            </div>
+                        </div>
+                        <div class="table-cell">صيانة نظام</div>
+                        <div class="table-cell">2,500 دينار</div>
+                        <div class="table-cell">
+                            <span class="priority-low">منخفضة</span>
+                        </div>
+                        <div class="table-cell">
+                            <span class="status-badge completed">مكتمل</span>
+                        </div>
+                        <div class="table-cell">10 مارس 2023</div>
+                        <div class="table-cell">
+                            <div class="action-dropdown">
+                                <button class="action-btn view" data-order="ORD-2023-0154">عرض</button>
+                                <div class="action-menu">
+                                    <button class="action-menu-item view">عرض التفاصيل</button>
+                                    <button class="action-menu-item edit">تعديل الطلب</button>
+                                    <button class="action-menu-item cancel">إلغاء الطلب</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Order Row 4 -->
+                    <div class="table-row">
+                        <div class="table-cell">
+                            <input type="checkbox" class="order-checkbox">
+                        </div>
+                        <div class="table-cell">#ORD-2023-0153</div>
+                        <div class="table-cell">
+                            <div class="customer-info">
+                                <div class="customer-avatar">
+                                    <img src="../../img/default-avatar.png" alt="صورة العميل">
+                                </div>
+                                <span>نورة القحطاني</span>
+                            </div>
+                        </div>
+                        <div class="table-cell">استشارة تقنية</div>
+                        <div class="table-cell">1,200 دينار</div>
+                        <div class="table-cell">
+                            <span class="priority-medium">متوسطة</span>
+                        </div>
+                        <div class="table-cell">
+                            <span class="status-badge completed">مكتمل</span>
+                        </div>
+                        <div class="table-cell">8 مارس 2023</div>
+                        <div class="table-cell">
+                            <div class="action-dropdown">
+                                <button class="action-btn view" data-order="ORD-2023-0153">عرض</button>
+                                <div class="action-menu">
+                                    <button class="action-menu-item view">عرض التفاصيل</button>
+                                    <button class="action-menu-item edit">تعديل الطلب</button>
+                                    <button class="action-menu-item cancel">إلغاء الطلب</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Order Row 5 -->
+                    <div class="table-row">
+                        <div class="table-cell">
+                            <input type="checkbox" class="order-checkbox">
+                        </div>
+                        <div class="table-cell">#ORD-2023-0152</div>
+                        <div class="table-cell">
+                            <div class="customer-info">
+                                <div class="customer-avatar">
+                                    <img src="../../img/default-avatar.png" alt="صورة العميل">
+                                </div>
+                                <span>محمد الشهري</span>
+                            </div>
+                        </div>
+                        <div class="table-cell">تصميم شعار</div>
+                        <div class="table-cell">800 دينار</div>
+                        <div class="table-cell">
+                            <span class="priority-low">منخفضة</span>
+                        </div>
+                        <div class="table-cell">
+                            <span class="status-badge cancelled">ملغي</span>
+                        </div>
+                        <div class="table-cell">5 مارس 2023</div>
+                        <div class="table-cell">
+                            <div class="action-dropdown">
+                                <button class="action-btn view" data-order="ORD-2023-0152">عرض</button>
+                                <div class="action-menu">
+                                    <button class="action-menu-item view">عرض التفاصيل</button>
+                                    <button class="action-menu-item edit">تعديل الطلب</button>
+                                    <button class="action-menu-item cancel">إلغاء الطلب</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="table-footer">
+                    <div class="table-info">
+                        عرض 1-5 من 156 طلب
+                    </div>
+                    
+                    <div class="pagination">
+                        <button class="pagination-btn">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="15 18 9 12 15 6"></polyline>
+                            </svg>
+                        </button>
+                        <button class="pagination-btn active">1</button>
+                        <button class="pagination-btn">2</button>
+                        <button class="pagination-btn">3</button>
+                        <button class="pagination-btn">4</button>
+                        <button class="pagination-btn">5</button>
+                        <button class="pagination-btn">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="9 18 15 12 9 6"></polyline>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Order Details Modal -->
+    <div class="order-details-modal" id="orderDetailsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">تفاصيل الطلب #ORD-2023-0156</h2>
+                <button class="close-modal" id="closeModal">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            
+            <div class="modal-body">
+                <div class="order-details-grid">
+                    <div class="detail-section">
+                        <h3>معلومات الطلب</h3>
+                        <div class="detail-item">
+                            <span class="detail-label">رقم الطلب:</span>
+                            <span class="detail-value">#ORD-2023-0156</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">تاريخ الطلب:</span>
+                            <span class="detail-value">15 مارس 2023</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">حالة الطلب:</span>
+                            <span class="detail-value">
+                                <span class="status-badge pending">قيد الانتظار</span>
+                            </span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">الأولوية:</span>
+                            <span class="detail-value priority-high">عالية</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">القيمة:</span>
+                            <span class="detail-value">5,000 دينار</span>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-section">
+                        <h3>معلومات العميل</h3>
+                        <div class="detail-item">
+                            <span class="detail-label">الاسم:</span>
+                            <span class="detail-value">أحمد محمد</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">البريد الإلكتروني:</span>
+                            <span class="detail-value">ahmed@example.com</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">الهاتف:</span>
+                            <span class="detail-value">+966 50 123 4567</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">الشركة:</span>
+                            <span class="detail-value">شركة النور للتجارة</span>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-section">
+                        <h3>تفاصيل الخدمة</h3>
+                        <div class="detail-item">
+                            <span class="detail-label">نوع الخدمة:</span>
+                            <span class="detail-value">تصميم موقع إلكتروني</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">الوصف:</span>
+                            <span class="detail-value">تصميم موقع إلكتروني متكامل مع نظام إدارة المحتوى</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">المدة المتوقعة:</span>
+                            <span class="detail-value">30 يوم</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">الموظف المسؤول:</span>
+                            <span class="detail-value">سلمى الحربي</span>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-section">
+                        <h3>متابعة الطلب</h3>
+                        <div class="timeline">
+                            <div class="timeline-item completed">
+                                <div class="timeline-content">
+                                    <div class="timeline-title">تم استلام الطلب</div>
+                                    <div class="timeline-date">15 مارس 2023 - 10:30 ص</div>
+                                </div>
+                            </div>
+                            <div class="timeline-item completed">
+                                <div class="timeline-content">
+                                    <div class="timeline-title">تم مراجعة المتطلبات</div>
+                                    <div class="timeline-date">16 مارس 2023 - 02:15 م</div>
+                                </div>
+                            </div>
+                            <div class="timeline-item current">
+                                <div class="timeline-content">
+                                    <div class="timeline-title">قيد التنفيذ</div>
+                                    <div class="timeline-date">18 مارس 2023 - 09:00 ص</div>
+                                </div>
+                            </div>
+                            <div class="timeline-item pending">
+                                <div class="timeline-content">
+                                    <div class="timeline-title">مراجعة العميل</div>
+                                    <div class="timeline-date">متوقع: 25 مارس 2023</div>
+                                </div>
+                            </div>
+                            <div class="timeline-item pending">
+                                <div class="timeline-content">
+                                    <div class="timeline-title">التسليم النهائي</div>
+                                    <div class="timeline-date">متوقع: 30 مارس 2023</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="closeModalBtn">إغلاق</button>
+                <button class="btn btn-primary">تحديث الحالة</button>
+                <button class="btn btn-primary">طباعة التفاصيل</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Section -->
+    <footer class="company-footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="../../img/etqan-logo.png" alt="شعار إتقان">
+                        <span class="footer-logo-text">إتقان</span>
+                    </div>
+                    <p>منصة إتقان تهدف إلى ربط الشركات بمقدمي الخدمات بكل كفاءة واحترافية</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                                <rect x="2" y="9" width="4" height="12"></rect>
+                                <circle cx="4" cy="4" r="2"></circle>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>روابط سريعة</h3>
+                    <ul>
+                        <li><a href="../../index.html">الصفحة الرئيسية</a></li>
+                        <li><a href="#">عن إتقان</a></li>
+                        <li><a href="#">الأسعار</a></li>
+                        <li><a href="#">المدونة</a></li>
+                        <li><a href="#">الشروط والأحكام</a></li>
+                        <li><a href="#">سياسة الخصوصية</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>الخدمات</h3>
+                    <ul>
+                        <li><a href="#">تطوير الويب</a></li>
+                        <li><a href="#">تطبيقات الجوال</a></li>
+                        <li><a href="#">التسويق الإلكتروني</a></li>
+                        <li><a href="#">استشارات تقنية</a></li>
+                        <li><a href="#">تصميم الجرافيك</a></li>
+                        <li><a href="#">خدمات السحابة</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>اتصل بنا</h3>
+                    <ul class="contact-info">
+                        <li>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                            الرياض، المملكة العربية السعودية
+                        </li>
+                        <li>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                <polyline points="22,6 12,13 2,6"></polyline>
+                            </svg>
+                            info@etqan.com
+                        </li>
+                        <li>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                            </svg>
+                            0123456789
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+               <p>جميع الحقوق محفوظة &copy; إتقان 2025</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Files -->
+    <script src="js/company.js"></script>
+    
+    <script>
+        // JavaScript خاص بصفحة الطلبات
+        document.addEventListener('DOMContentLoaded', function() {
+            // إدارة الفلاتر
+            const applyFiltersBtn = document.getElementById('applyFilters');
+            const resetFiltersBtn = document.getElementById('resetFilters');
+            
+            if (applyFiltersBtn) {
+                applyFiltersBtn.addEventListener('click', function() {
+                    const statusFilter = document.getElementById('statusFilter').value;
+                    const serviceFilter = document.getElementById('serviceFilter').value;
+                    const dateFilter = document.getElementById('dateFilter').value;
+                    const priorityFilter = document.getElementById('priorityFilter').value;
+                    
+                    // محاكاة تطبيق الفلاتر
+                    console.log('تطبيق الفلاتر:', {
+                        status: statusFilter,
+                        service: serviceFilter,
+                        date: dateFilter,
+                        priority: priorityFilter
+                    });
+                    
+                    // إظهار رسالة نجاح
+                    alert('تم تطبيق الفلاتر بنجاح');
+                });
+            }
+            
+            if (resetFiltersBtn) {
+                resetFiltersBtn.addEventListener('click', function() {
+                    document.getElementById('statusFilter').value = '';
+                    document.getElementById('serviceFilter').value = '';
+                    document.getElementById('dateFilter').value = '';
+                    document.getElementById('priorityFilter').value = '';
+                    
+                    // إظهار رسالة نجاح
+                    alert('تم إعادة تعيين الفلاتر');
+                });
+            }
+            
+            // إدارة تحديد الكل
+            const selectAllCheckbox = document.getElementById('selectAll');
+            const orderCheckboxes = document.querySelectorAll('.order-checkbox');
+            
+            if (selectAllCheckbox) {
+                selectAllCheckbox.addEventListener('change', function() {
+                    orderCheckboxes.forEach(checkbox => {
+                        checkbox.checked = selectAllCheckbox.checked;
+                    });
+                });
+            }
+            
+            // إدارة القوائم المنسدلة للإجراءات
+            const actionButtons = document.querySelectorAll('.action-btn.view');
+            
+            actionButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const actionMenu = this.nextElementSibling;
+                    
+                    // إغلاق جميع القوائم المنسدلة الأخرى
+                    document.querySelectorAll('.action-menu').forEach(menu => {
+                        if (menu !== actionMenu) {
+                            menu.classList.remove('active');
+                        }
+                    });
+                    
+                    // تبديل القائمة الحالية
+                    actionMenu.classList.toggle('active');
+                });
+            });
+            
+            // إغلاق القوائم المنسدلة عند النقر خارجها
+            document.addEventListener('click', function() {
+                document.querySelectorAll('.action-menu').forEach(menu => {
+                    menu.classList.remove('active');
+                });
+            });
+            
+            // إدارة نموذج تفاصيل الطلب
+            const orderDetailsModal = document.getElementById('orderDetailsModal');
+            const closeModalBtn = document.getElementById('closeModal');
+            const closeModalBtn2 = document.getElementById('closeModalBtn');
+            const viewOrderButtons = document.querySelectorAll('.action-menu-item.view');
+            
+            // فتح نموذج تفاصيل الطلب
+            viewOrderButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    orderDetailsModal.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                });
+            });
+            
+            // إغلاق نموذج تفاصيل الطلب
+            function closeOrderModal() {
+                orderDetailsModal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+            
+            if (closeModalBtn) {
+                closeModalBtn.addEventListener('click', closeOrderModal);
+            }
+            
+            if (closeModalBtn2) {
+                closeModalBtn2.addEventListener('click', closeOrderModal);
+            }
+            
+            // إغلاق النموذج عند النقر خارج المحتوى
+            orderDetailsModal.addEventListener('click', function(e) {
+                if (e.target === orderDetailsModal) {
+                    closeOrderModal();
+                }
+            });
+            
+            // زر إنشاء طلب جديد
+            const newOrderBtn = document.getElementById('newOrderBtn');
+            
+            if (newOrderBtn) {
+                newOrderBtn.addEventListener('click', function() {
+                    // في التطبيق الحقيقي، سيتم توجيه المستخدم إلى صفحة إنشاء طلب جديد
+                    alert('سيتم توجيهك إلى صفحة إنشاء طلب جديد');
+                    // window.location.href = 'new-order.html';
+                });
+            }
+            
+            // البحث في الطلبات
+            const searchInput = document.querySelector('.search-input');
+            
+            if (searchInput) {
+                searchInput.addEventListener('input', function() {
+                    const searchTerm = this.value.toLowerCase();
+                    const tableRows = document.querySelectorAll('.table-row');
+                    
+                    tableRows.forEach(row => {
+                        const rowText = row.textContent.toLowerCase();
+                        if (rowText.includes(searchTerm)) {
+                            row.style.display = '';
+                        } else {
+                            row.style.display = 'none';
+                        }
+                    });
+                });
+            }
+            
+            // إدارة ترقيم الصفحات
+            const paginationButtons = document.querySelectorAll('.pagination-btn');
+            
+            paginationButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    if (!this.querySelector('svg')) { // تجاهل أزرار السهم
+                        paginationButtons.forEach(btn => {
+                            btn.classList.remove('active');
+                        });
+                        this.classList.add('active');
+                        
+                        // محاكاة تغيير الصفحة
+                        console.log('الانتقال إلى الصفحة:', this.textContent);
+                    }
+                });
+            });
+            
+            // تحديث إحصائيات الطلبات في الوقت الفعلي (محاكاة)
+            function updateOrderStats() {
+                // في التطبيق الحقيقي، سيتم جلب البيانات من API
+                const stats = [
+                    { selector: '.summary-card.total .summary-value', value: '156' },
+                    { selector: '.summary-card.pending .summary-value', value: '24' },
+                    { selector: '.summary-card.in-progress .summary-value', value: '15' },
+                    { selector: '.summary-card.completed .summary-value', value: '117' }
+                ];
+                
+                stats.forEach(stat => {
+                    const element = document.querySelector(stat.selector);
+                    if (element) {
+                        // إضافة تأثير التحديث
+                        element.style.transform = 'scale(1.1)';
+                        setTimeout(() => {
+                            element.textContent = stat.value;
+                            element.style.transform = 'scale(1)';
+                        }, 300);
+                    }
+                });
+            }
+            
+            // تحديث الإحصائيات كل 30 ثانية (محاكاة)
+            setInterval(updateOrderStats, 30000);
+        });
+    </script>
+</body>
+</html>

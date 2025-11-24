@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الملف الشخصي - المورد - منصة إتقان</title>
+    
+    <!-- ربط ملفات CSS -->
+    <link rel="stylesheet" href="css/supplier.css">
+    <link rel="stylesheet" href="css/supplier-responsive.css">
+    
+    <!-- خطوط Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- أيقونات Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* تنسيقات إضافية خاصة بصفحة الملف الشخصي */
+        .profile-container {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 30px;
+        }
+        
+        .profile-sidebar {
+            background-color: #818181de;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+        
+        .profile-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #f0f5ff;
+            margin: 0 auto 15px;
+        }
+        
+        .profile-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .profile-role {
+            color: var(--gray-color);
+            margin-bottom: 15px;
+        }
+        
+        .profile-stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+            padding: 15px 0;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .stat {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+        
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--gray-color);
+        }
+        
+        .profile-menu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .profile-menu li {
+            margin-bottom: 8px;
+        }
+        
+        .profile-menu a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 15px;
+            border-radius: 8px;
+            color: var(--dark-color);
+            transition: var(--transition);
+        }
+        
+        .profile-menu a:hover,
+        .profile-menu a.active {
+            background-color: #f0f5ff;
+            color: var(--primary-color);
+        }
+        
+        .profile-content {
+            background-color: #818181de;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .form-section {
+            margin-bottom: 30px;
+        }
+        
+        .form-section h3 {
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f5ff;
+            color: var(--primary-color);
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            font-family: 'Tajawal', sans-serif;
+            transition: var(--transition);
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--primary-color);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(44, 90, 160, 0.1);
+        }
+        
+        .form-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+        
+        .avatar-upload {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .avatar-preview {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid #f0f5ff;
+        }
+        
+        .avatar-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .upload-controls {
+            flex: 1;
+        }
+        
+        .file-input {
+            display: none;
+        }
+        
+        .upload-btn {
+            display: inline-block;
+            padding: 10px 15px;
+            background-color: #f0f5ff;
+            color: var(--primary-color);
+            border-radius: 5px;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-bottom: 10px;
+        }
+        
+        .upload-btn:hover {
+            background-color: #e1e9ff;
+        }
+        
+        .security-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .security-item:last-child {
+            border-bottom: none;
+        }
+        
+        .security-info h4 {
+            margin-bottom: 5px;
+        }
+        
+        .security-info p {
+            color: var(--gray-color);
+            font-size: 0.9rem;
+        }
+        
+        .notification-category {
+            margin-bottom: 25px;
+        }
+        
+        .notification-category h4 {
+            margin-bottom: 15px;
+            color: var(--dark-color);
+        }
+        
+        .notification-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #f5f5f5;
+        }
+        
+        .notification-item:last-child {
+            border-bottom: none;
+        }
+        
+        .toggle-switch {
+            position: relative;
+            width: 50px;
+            height: 26px;
+        }
+        
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 34px;
+        }
+        
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        
+        input:checked + .toggle-slider {
+            background-color: var(--primary-color);
+        }
+        
+        input:checked + .toggle-slider:before {
+            transform: translateX(24px);
+        }
+        
+        .business-hours {
+            margin-top: 20px;
+        }
+        
+        .day-schedule {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #f5f5f5;
+        }
+        
+        .day-schedule:last-child {
+            border-bottom: none;
+        }
+        
+        .time-inputs {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        
+        .time-inputs input {
+            width: 120px;
+        }
+        
+        .closed-toggle {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        /* تنسيقات وضع الليل لصفحة الملف الشخصي */
+        body.dark-mode .profile-sidebar,
+        body.dark-mode .profile-content {
+            background-color: #1e1e1e;
+        }
+        
+        body.dark-mode .profile-stats {
+            border-top-color: #333;
+            border-bottom-color: #333;
+        }
+        
+        body.dark-mode .profile-menu a {
+            color: #e0e0e0;
+        }
+        
+        body.dark-mode .profile-menu a:hover,
+        body.dark-mode .profile-menu a.active {
+            background-color: #2d2d2d;
+            color: var(--primary-color);
+        }
+        
+        body.dark-mode .form-section h3 {
+            border-bottom-color: #333;
+        }
+        
+        body.dark-mode .form-group input,
+        body.dark-mode .form-group select,
+        body.dark-mode .form-group textarea {
+            background-color: #2d2d2d;
+            border-color: #444;
+            color: #e0e0e0;
+        }
+        
+        body.dark-mode .form-group input:focus,
+        body.dark-mode .form-group select:focus,
+        body.dark-mode .form-group textarea:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(44, 90, 160, 0.2);
+        }
+        
+        body.dark-mode .upload-btn {
+            background-color: #2d2d2d;
+            color: #e0e0e0;
+        }
+        
+        body.dark-mode .upload-btn:hover {
+            background-color: #3d3d3d;
+        }
+        
+        body.dark-mode .security-item {
+            border-bottom-color: #333;
+        }
+        
+        body.dark-mode .notification-item {
+            border-bottom-color: #333;
+        }
+        
+        body.dark-mode .form-actions {
+            border-top-color: #333;
+        }
+        
+        body.dark-mode .day-schedule {
+            border-bottom-color: #333;
+        }
+        
+        /* تنسيقات متجاوبة لصفحة الملف الشخصي */
+        @media (max-width: 991px) {
+            .profile-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .profile-sidebar {
+                position: static;
+            }
+        }
+        
+        @media (max-width: 767px) {
+            .profile-content {
+                padding: 20px;
+            }
+            
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .avatar-upload {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .security-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+        }
+        
+        @media (max-width: 575px) {
+            .profile-sidebar {
+                padding: 20px;
+            }
+            
+            .profile-content {
+                padding: 15px;
+            }
+            
+            .time-inputs {
+                flex-direction: column;
+                gap: 5px;
+            }
+            
+            .time-inputs input {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- شريط التنقل العلوي -->
+    <header class="supplier-header">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <a href="index.html" class="brand-link">
+                    <img src="../../img/etqan-logo.png" alt="شعار إتقان" class="logo">
+                    <span class="brand-text">إتقان</span>
+                </a>
+            </div>
+            
+            <ul class="nav-links">
+                <li><a href="index.html"><i class="fas fa-home"></i> الرئيسية</a></li>
+                <li><a href="orders.html"><i class="fas fa-clipboard-list"></i> الطلبات</a></li>
+                <li><a href="wallet.html"><i class="fas fa-wallet"></i> المحفظة</a></li>
+                <li><a href="profile.html" class="active"><i class="fas fa-user"></i> الملف الشخصي</a></li>
+            </ul>
+            
+            <div class="nav-actions">
+                <!-- زر وضع الليل -->
+                <button class="dark-mode-toggle" id="darkModeToggle" title="تبديل وضع الليل">
+                    <i class="fas fa-moon"></i>
+                    <i class="fas fa-sun"></i>
+                </button>
+                
+                <button class="notification-btn">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-count">3</span>
+                </button>
+                <div class="user-menu">
+                    <button class="user-btn">
+                        <img src="../../img/etqan-logo.png" alt="صورة المستخدم" class="user-avatar">
+                        <span>المورد أحمد</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="user-dropdown">
+                        <a href="profile.html"><i class="fas fa-user-edit"></i> تعديل الملف الشخصي</a>
+                        <a href="#"><i class="fas fa-cog"></i> الإعدادات</a>
+                        <a href="../login/login.html"><i class="fas fa-sign-out-alt"></i> تسجيل الخروج</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mobile-menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="supplier-main">
+        <div class="container">
+            <!-- عنوان الصفحة -->
+            <div class="page-header">
+                <h1>الملف الشخصي</h1>
+                <p>إدارة معلومات حسابك وإعدادات المنصة</p>
+            </div>
+            
+            <div class="profile-container">
+                <!-- الشريط الجانبي -->
+                <aside class="profile-sidebar">
+                    <div class="profile-header">
+                        <img src="../../img/etqan-logo.png" alt="صورة المورد" class="profile-avatar" id="profile-avatar">
+                        <h2 class="profile-name">أحمد محمد</h2>
+                        <p class="profile-role">مورد مواد بناء</p>
+                        <div class="rating">
+                            <i class="fas fa-star" style="color: #ffc107;"></i>
+                            <i class="fas fa-star" style="color: #ffc107;"></i>
+                            <i class="fas fa-star" style="color: #ffc107;"></i>
+                            <i class="fas fa-star" style="color: #ffc107;"></i>
+                            <i class="fas fa-star-half-alt" style="color: #ffc107;"></i>
+                            <span>4.5</span>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-stats">
+                        <div class="stat">
+                            <div class="stat-value">24</div>
+                            <div class="stat-label">الطلبات</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">18</div>
+                            <div class="stat-label">عملاء</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">96%</div>
+                            <div class="stat-label">رضا</div>
+                        </div>
+                    </div>
+                    
+                    <ul class="profile-menu">
+                        <li><a href="#personal" class="active" data-tab="personal"><i class="fas fa-user-circle"></i> المعلومات الشخصية</a></li>
+                        <li><a href="#business" data-tab="business"><i class="fas fa-building"></i> معلومات العمل</a></li>
+                        <li><a href="#security" data-tab="security"><i class="fas fa-shield-alt"></i> الأمان</a></li>
+                        <li><a href="#notifications" data-tab="notifications"><i class="fas fa-bell"></i> الإشعارات</a></li>
+                        <li><a href="#preferences" data-tab="preferences"><i class="fas fa-cog"></i> التفضيلات</a></li>
+                    </ul>
+                </aside>
+                
+                <!-- محتوى الملف الشخصي -->
+                <div class="profile-content">
+                    <!-- تبويب المعلومات الشخصية -->
+                    <div id="personal-tab" class="tab-content active">
+                        <h2>المعلومات الشخصية</h2>
+                        <p>قم بتحديث معلوماتك الشخصية وبيانات الاتصال</p>
+                        
+                        <div class="form-section">
+                            <h3>الصورة الشخصية</h3>
+                            <div class="avatar-upload">
+                                <div class="avatar-preview">
+                                    <img src="../../img/etqan-logo.png" alt="صورة المورد" id="avatar-preview">
+                                </div>
+                                <div class="upload-controls">
+                                    <input type="file" id="avatar-upload" class="file-input" accept="image/*">
+                                    <label for="avatar-upload" class="upload-btn">
+                                        <i class="fas fa-upload"></i> تغيير الصورة
+                                    </label>
+                                    <p class="help-text">الحجم الأقصى: 5MB. الأنواع المسموحة: JPG, PNG</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-section">
+                            <h3>المعلومات الأساسية</h3>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="first-name">الاسم الأول</label>
+                                    <input type="text" id="first-name" value="أحمد">
+                                </div>
+                                <div class="form-group">
+                                    <label for="last-name">اسم العائلة</label>
+                                    <input type="text" id="last-name" value="محمد">
+                                </div>
+                                <div class="form-group">
+                                    <label for="email">البريد الإلكتروني</label>
+                                    <input type="email" id="email" value="ahmed@example.com">
+                                </div>
+                                <div class="form-group">
+                                    <label for="phone">رقم الهاتف</label>
+                                    <input type="tel" id="phone" value="+966500123456">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-section">
+                            <h3>المعلومات الإضافية</h3>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="birthdate">تاريخ الميلاد</label>
+                                    <input type="date" id="birthdate" value="1985-05-15">
+                                </div>
+                                <div class="form-group">
+                                    <label for="gender">الجنس</label>
+                                    <select id="gender">
+                                        <option value="male" selected>ذكر</option>
+                                        <option value="female">أنثى</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="nationality">الجنسية</label>
+                                    <input type="text" id="nationality" value="سعودي">
+                                </div>
+                                <div class="form-group">
+                                    <label for="id-number">رقم الهوية</label>
+                                    <input type="text" id="id-number" value="1234567890">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button class="btn btn-outline" id="reset-personal">إلغاء</button>
+                            <button class="btn btn-primary" id="save-personal">حفظ التغييرات</button>
+                        </div>
+                    </div>
+                    
+                    <!-- تبويب معلومات العمل -->
+                    <div id="business-tab" class="tab-content">
+                        <h2>معلومات العمل</h2>
+                        <p>إدارة معلومات نشاطك التجاري وتفاصيل المتجر</p>
+                        
+                        <div class="form-section">
+                            <h3>المعلومات الأساسية</h3>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="business-name">اسم المتجر</label>
+                                    <input type="text" id="business-name" value="أحمد للمواد الإنشائية">
+                                </div>
+                                <div class="form-group">
+                                    <label for="business-type">نوع النشاط</label>
+                                    <select id="business-type">
+                                        <option value="construction" selected>مواد بناء</option>
+                                        <option value="finishing">مواد تشطيب</option>
+                                        <option value="tools">أدوات ومعدات</option>
+                                        <option value="other">أخرى</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="commercial-reg">السجل التجاري</label>
+                                    <input type="text" id="commercial-reg" value="1234567890">
+                                </div>
+                                <div class="form-group">
+                                    <label for="tax-number">الرقم الضريبي</label>
+                                    <input type="text" id="tax-number" value="300123456700003">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-section">
+                            <h3>معلومات الاتصال</h3>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="business-phone">هاتف المتجر</label>
+                                    <input type="tel" id="business-phone" value="+96611234567">
+                                </div>
+                                <div class="form-group">
+                                    <label for="business-email">بريد المتجر</label>
+                                    <input type="email" id="business-email" value="info@ahmed-store.com">
+                                </div>
+                                <div class="form-group">
+                                    <label for="website">الموقع الإلكتروني</label>
+                                    <input type="url" id="website" value="https://ahmed-store.com">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-section">
+                            <h3>العنوان</h3>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="country">الدولة</label>
+                                    <input type="text" id="country" value="المملكة العربية السعودية">
+                                </div>
+                                <div class="form-group">
+                                    <label for="city">المدينة</label>
+                                    <input type="text" id="city" value="الرياض">
+                                </div>
+                                <div class="form-group">
+                                    <label for="district">الحي</label>
+                                    <input type="text" id="district" value="النخيل">
+                                </div>
+                                <div class="form-group">
+                                    <label for="street">الشارع</label>
+                                    <input type="text" id="street" value="شارع الملك فهد">
+                                </div>
+                                <div class="form-group full-width">
+                                    <label for="address">العنوان التفصيلي</label>
+                                    <textarea id="address" rows="3">مبنى رقم 123، الطابق الأرضي، محل رقم 5</textarea>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-section">
+                            <h3>ساعات العمل</h3>
+                            <div class="business-hours">
+                                <div class="day-schedule">
+                                    <span>الأحد</span>
+                                    <div class="time-inputs">
+                                        <input type="time" value="08:00">
+                                        <span>إلى</span>
+                                        <input type="time" value="17:00">
+                                    </div>
+                                    <div class="closed-toggle">
+                                        <span>مغلق</span>
+                                        <label class="toggle-switch">
+                                            <input type="checkbox" checked>
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="day-schedule">
+                                    <span>الإثنين</span>
+                                    <div class="time-inputs">
+                                        <input type="time" value="08:00">
+                                        <span>إلى</span>
+                                        <input type="time" value="17:00">
+                                    </div>
+                                    <div class="closed-toggle">
+                                        <span>مغلق</span>
+                                        <label class="toggle-switch">
+                                            <input type="checkbox" checked>
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <!-- يمكن إضافة باقي الأيام بنفس الطريقة -->
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button class="btn btn-outline" id="reset-business">إلغاء</button>
+                            <button class="btn btn-primary" id="save-business">حفظ التغييرات</button>
+                        </div>
+                    </div>
+                    
+                    <!-- تبويب الأمان -->
+                    <div id="security-tab" class="tab-content">
+                        <h2>الأمان</h2>
+                        <p>إدارة إعدادات الأمان وكلمة المرور</p>
+                        
+                        <div class="form-section">
+                            <h3>كلمة المرور</h3>
+                            <div class="security-item">
+                                <div class="security-info">
+                                    <h4>كلمة المرور</h4>
+                                    <p>آخر تحديث: منذ 3 أشهر</p>
+                                </div>
+                                <button class="btn btn-outline" id="change-password">تغيير كلمة المرور</button>
+                            </div>
+                        </div>
+                        
+                        <div class="form-section">
+                            <h3>المصادقة الثنائية</h3>
+                            <div class="security-item">
+                                <div class="security-info">
+                                    <h4>المصادقة الثنائية</h4>
+                                    <p>طبقة أمان إضافية لحسابك</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="two-factor">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-section">
+                            <h3>جلسات التسجيل</h3>
+                            <div class="security-item">
+                                <div class="security-info">
+                                    <h4>جلسات نشطة</h4>
+                                    <p>3 جلسات نشطة حالياً</p>
+                                </div>
+                                <button class="btn btn-outline" id="view-sessions">عرض الجلسات</button>
+                            </div>
+                        </div>
+                        
+                        <div class="form-section">
+                            <h3>تأكيد الحساب</h3>
+                            <div class="security-item">
+                                <div class="security-info">
+                                    <h4>البريد الإلكتروني</h4>
+                                    <p>ahmed@example.com • مؤكد</p>
+                                </div>
+                                <button class="btn btn-outline" disabled>مؤكد</button>
+                            </div>
+                            <div class="security-item">
+                                <div class="security-info">
+                                    <h4>رقم الهاتف</h4>
+                                    <p>+966500123456 • مؤكد</p>
+                                </div>
+                                <button class="btn btn-outline" disabled>مؤكد</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- تبويب الإشعارات -->
+                    <div id="notifications-tab" class="tab-content">
+                        <h2>الإشعارات</h2>
+                        <p>التحكم في الإشعارات التي تستقبلها من المنصة</p>
+                        
+                        <div class="notification-category">
+                            <h4>إشعارات الطلبات</h4>
+                            <div class="notification-item">
+                                <div>
+                                    <strong>طلبات جديدة</strong>
+                                    <p>الإشعار عند استلام طلبات جديدة</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="notification-item">
+                                <div>
+                                    <strong>تحديثات الطلبات</strong>
+                                    <p>الإشعار عند تحديث حالة الطلب</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="notification-item">
+                                <div>
+                                    <strong>إلغاء الطلبات</strong>
+                                    <p>الإشعار عند إلغاء الطلبات</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="notification-category">
+                            <h4>إشعارات الدفع</h4>
+                            <div class="notification-item">
+                                <div>
+                                    <strong>المدفوعات المستلمة</strong>
+                                    <p>الإشعار عند استلام المدفوعات</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="notification-item">
+                                <div>
+                                    <strong>عمليات السحب</strong>
+                                    <p>الإشعار عند معالجة طلبات السحب</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="notification-category">
+                            <h4>إشعارات النظام</h4>
+                            <div class="notification-item">
+                                <div>
+                                    <strong>تحديثات المنصة</strong>
+                                    <p>الإشعار بالتحديثات والميزات الجديدة</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="notification-item">
+                                <div>
+                                    <strong>العروض والتخفيضات</strong>
+                                    <p>الإشعار بالعروض الخاصة والتخفيضات</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button class="btn btn-outline" id="reset-notifications">إعادة التعيين</button>
+                            <button class="btn btn-primary" id="save-notifications">حفظ التغييرات</button>
+                        </div>
+                    </div>
+                    
+                    <!-- تبويب التفضيلات -->
+                    <div id="preferences-tab" class="tab-content">
+                        <h2>التفضيلات</h2>
+                        <p>تخصيص تجربتك على المنصة حسب تفضيلاتك</p>
+                        
+                        <div class="form-section">
+                            <h3>اللغة والمنطقة</h3>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="language">اللغة</label>
+                                    <select id="language">
+                                        <option value="ar" selected>العربية</option>
+                                        <option value="en">English</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="timezone">المنطقة الزمنية</label>
+                                    <select id="timezone">
+                                        <option value="+3" selected>توقيت الرياض (UTC+3)</option>
+                                        <option value="+4">توقيت دبي (UTC+4)</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="currency">العملة</label>
+                                    <select id="currency">
+                                        <option value="JOD" selected>الأردن (دينار)</option>
+                                        <option value="USD">دولار أمريكي ($)</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-section">
+                            <h3>التخصيص</h3>
+                            <div class="notification-item">
+                                <div>
+                                    <strong>وضع الليل التلقائي</strong>
+                                    <p>تفعيل وضع الليل تلقائياً حسب توقيت النظام</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="auto-dark-mode">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="notification-item">
+                                <div>
+                                    <strong>التنبيهات الصوتية</strong>
+                                    <p>تشغيل أصوات التنبيه للإشعارات المهمة</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-section">
+                            <h3>خصوصية البيانات</h3>
+                            <div class="notification-item">
+                                <div>
+                                    <strong>مشاركة البيانات</strong>
+                                    <p>السماح بمشاركة بياناتك (مجهولة) لتحسين الخدمة</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="notification-item">
+                                <div>
+                                    <strong>الإعلانات المخصصة</strong>
+                                    <p>عرض إعلانات مخصصة بناءً على نشاطك</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button class="btn btn-outline" id="reset-preferences">إعادة التعيين</button>
+                            <button class="btn btn-primary" id="save-preferences">حفظ التغييرات</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- التذييل -->
+    <footer class="supplier-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <img src="../../img/etqan-logo.png" alt="شعار إتقان">
+                    <p>منصة إتقان توفر حلولاً متكاملة لربط الموردين مع العملاء في قطاع البناء والتشييد</p>
+                </div>
+                
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>روابط سريعة</h4>
+                        <ul>
+                            <li><a href="index.html">الرئيسية</a></li>
+                            <li><a href="orders.html">الطلبات</a></li>
+                            <li><a href="wallet.html">المحفظة</a></li>
+                            <li><a href="profile.html">الملف الشخصي</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h4>الدعم</h4>
+                        <ul>
+                            <li><a href="#">الأسئلة الشائعة</a></li>
+                            <li><a href="#">الشروط والأحكام</a></li>
+                            <li><a href="#">سياسة الخصوصية</a></li>
+                            <li><a href="#">اتصل بنا</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h4>تابعنا</h4>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>جميع الحقوق محفوظة &copy; 2025 منصة إتقان</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ربط ملفات JavaScript -->
+    <script src="js/supplier.js"></script>
+    <script src="js/profile.js"></script>
+</body>
+</html>

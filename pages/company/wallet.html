@@ -1,0 +1,1616 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المحفظة - إتقان</title>
+    
+    <!-- Company-specific CSS -->
+    <link rel="stylesheet" href="css/company.css">
+    <link rel="stylesheet" href="css/company-responsive.css">
+    
+    <style>
+        /* تنسيقات إضافية خاصة بصفحة المحفظة */
+        .wallet-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-xl);
+        }
+        
+        .summary-card {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius-lg);
+            padding: var(--spacing-lg);
+            text-align: center;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            transition: transform 0.3s ease;
+        }
+        
+        .summary-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .summary-card.balance {
+            border-top: 4px solid var(--primary-color);
+        }
+        
+        .summary-card.pending {
+            border-top: 4px solid var(--warning-color);
+        }
+        
+        .summary-card.earned {
+            border-top: 4px solid var(--success-color);
+        }
+        
+        .summary-card.withdrawn {
+            border-top: 4px solid var(--info-color);
+        }
+        
+        .summary-value {
+            font-size: var(--font-size-2xl);
+            font-weight: 700;
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .summary-label {
+            font-size: var(--font-size-sm);
+            color: var(--text-secondary);
+        }
+        
+        .wallet-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-xl);
+        }
+        
+        .action-card {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius-lg);
+            padding: var(--spacing-lg);
+            text-align: center;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .action-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .action-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto var(--spacing-md);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: rgba(37, 99, 235, 0.1);
+            color: var(--primary-color);
+        }
+        
+        .action-card.deposit .action-icon {
+            background-color: rgba(34, 197, 94, 0.1);
+            color: var(--success-color);
+        }
+        
+        .action-card.withdraw .action-icon {
+            background-color: rgba(239, 68, 68, 0.1);
+            color: var(--error-color);
+        }
+        
+        .action-card.transfer .action-icon {
+            background-color: rgba(168, 85, 247, 0.1);
+            color: #a855f7;
+        }
+        
+        .action-title {
+            font-size: var(--font-size-lg);
+            font-weight: 600;
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .action-description {
+            font-size: var(--font-size-sm);
+            color: var(--text-secondary);
+        }
+        
+        .transactions-filters {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius-lg);
+            padding: var(--spacing-lg);
+            margin-bottom: var(--spacing-xl);
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+        
+        .filter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--spacing-md);
+        }
+        
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-sm);
+        }
+        
+        .filter-label {
+            font-size: var(--font-size-sm);
+            font-weight: 600;
+            color: var(--text-color);
+        }
+        
+        .filter-select, .filter-input {
+            padding: var(--spacing-sm);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-size: var(--font-size-sm);
+        }
+        
+        .filter-actions {
+            display: flex;
+            gap: var(--spacing-sm);
+            align-items: flex-end;
+        }
+        
+        .btn-filter {
+            padding: var(--spacing-sm) var(--spacing-md);
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-size: var(--font-size-sm);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-filter:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        .btn-filter.secondary {
+            background-color: var(--bg-secondary);
+            color: var(--text-color);
+        }
+        
+        .transactions-table-container {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+        
+        .table-actions {
+            padding: var(--spacing-lg);
+            border-bottom: 1px solid var(--border-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .search-box {
+            position: relative;
+            width: 300px;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: var(--spacing-sm) var(--spacing-md) var(--spacing-sm) 40px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-size: var(--font-size-sm);
+        }
+        
+        .search-icon {
+            position: absolute;
+            right: var(--spacing-md);
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+        }
+        
+        .bulk-actions {
+            display: flex;
+            gap: var(--spacing-sm);
+            align-items: center;
+        }
+        
+        .table-footer {
+            padding: var(--spacing-lg);
+            border-top: 1px solid var(--border-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .pagination {
+            display: flex;
+            gap: var(--spacing-xs);
+        }
+        
+        .pagination-btn {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .pagination-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+        
+        .pagination-btn:hover:not(.active) {
+            background-color: var(--bg-secondary);
+        }
+        
+        .table-info {
+            font-size: var(--font-size-sm);
+            color: var(--text-secondary);
+        }
+        
+        .action-dropdown {
+            position: relative;
+        }
+        
+        .action-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-lg);
+            z-index: 10;
+            min-width: 150px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+        }
+        
+        .action-menu.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        .action-menu-item {
+            display: block;
+            width: 100%;
+            padding: var(--spacing-sm) var(--spacing-md);
+            text-align: right;
+            background: none;
+            border: none;
+            color: var(--text-color);
+            cursor: pointer;
+            font-size: var(--font-size-sm);
+            transition: background-color 0.2s ease;
+        }
+        
+        .action-menu-item:hover {
+            background-color: var(--bg-secondary);
+        }
+        
+        .action-menu-item.view {
+            color: var(--primary-color);
+        }
+        
+        .action-menu-item.download {
+            color: var(--info-color);
+        }
+        
+        .action-menu-item.report {
+            color: var(--success-color);
+        }
+        
+        .transaction-income {
+            color: var(--success-color);
+            font-weight: 600;
+        }
+        
+        .transaction-expense {
+            color: var(--error-color);
+            font-weight: 600;
+        }
+        
+        .payment-methods {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius-lg);
+            padding: var(--spacing-lg);
+            margin-bottom: var(--spacing-xl);
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+        
+        .payment-methods-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .payment-methods-title {
+            font-size: var(--font-size-lg);
+            font-weight: 600;
+        }
+        
+        .payment-methods-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: var(--spacing-md);
+        }
+        
+        .payment-method-card {
+            background-color: var(--bg-secondary);
+            border-radius: var(--border-radius);
+            padding: var(--spacing-md);
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+        
+        .payment-method-card:hover {
+            border-color: var(--primary-color);
+        }
+        
+        .payment-method-card.default {
+            border-color: var(--primary-color);
+            background-color: rgba(37, 99, 235, 0.05);
+        }
+        
+        .payment-method-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .payment-method-type {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+        
+        .payment-method-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--border-radius);
+            background-color: var(--bg-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .payment-method-name {
+            font-weight: 600;
+        }
+        
+        .default-badge {
+            background-color: var(--primary-color);
+            color: white;
+            padding: var(--spacing-xs) var(--spacing-sm);
+            border-radius: var(--border-radius);
+            font-size: var(--font-size-xs);
+        }
+        
+        .payment-method-details {
+            font-size: var(--font-size-sm);
+            color: var(--text-secondary);
+        }
+        
+        .payment-method-actions {
+            display: flex;
+            gap: var(--spacing-sm);
+            margin-top: var(--spacing-md);
+        }
+        
+        .transaction-details-modal, .add-funds-modal, .withdraw-modal {
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .transaction-details-modal.active, .add-funds-modal.active, .withdraw-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .modal-content {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius-xl);
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .modal-header {
+            padding: var(--spacing-xl);
+            border-bottom: 1px solid var(--border-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-title {
+            font-size: var(--font-size-xl);
+            font-weight: 600;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: var(--font-size-xl);
+            cursor: pointer;
+            color: var(--text-secondary);
+            transition: color 0.3s ease;
+        }
+        
+        .close-modal:hover {
+            color: var(--error-color);
+        }
+        
+        .modal-body {
+            padding: var(--spacing-xl);
+        }
+        
+        .transaction-details-grid, .form-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--spacing-lg);
+        }
+        
+        .detail-section {
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .detail-section h3 {
+            font-size: var(--font-size-lg);
+            margin-bottom: var(--spacing-md);
+            color: var(--text-color);
+            font-weight: 600;
+        }
+        
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: var(--spacing-sm);
+            padding-bottom: var(--spacing-sm);
+            border-bottom: 1px solid var(--border-light);
+        }
+        
+        .detail-label {
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+        
+        .detail-value {
+            color: var(--text-color);
+            font-weight: 600;
+        }
+        
+        .form-group {
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: var(--spacing-sm);
+            font-weight: 600;
+            color: var(--text-color);
+        }
+        
+        .form-input, .form-select {
+            width: 100%;
+            padding: var(--spacing-md);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-size: var(--font-size-sm);
+        }
+        
+        .form-input:focus, .form-select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+        
+        .amount-input {
+            font-size: var(--font-size-xl);
+            font-weight: 600;
+            text-align: center;
+        }
+        
+        .modal-footer {
+            padding: var(--spacing-xl);
+            border-top: 1px solid var(--border-light);
+            display: flex;
+            justify-content: flex-end;
+            gap: var(--spacing-md);
+        }
+        
+        @media (max-width: 768px) {
+            .filter-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .wallet-actions {
+                grid-template-columns: 1fr;
+            }
+            
+            .payment-methods-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .table-actions {
+                flex-direction: column;
+                gap: var(--spacing-md);
+                align-items: stretch;
+            }
+            
+            .search-box {
+                width: 100%;
+            }
+            
+            .table-footer {
+                flex-direction: column;
+                gap: var(--spacing-md);
+                align-items: center;
+            }
+            
+            .modal-footer {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="company-header">
+        <div class="header-container">
+            <div class="logo">
+                <a href="index.html" class="logo-link">
+                    <img src="../../img/etqan-logo.png" alt="شعار إتقان">
+                    <span class="logo-text">إتقان</span>
+                </a>
+            </div>
+            
+            <nav class="company-nav">
+                <ul class="nav-list">
+                    <li><a href="index.html">الرئيسية</a></li>
+                    <li><a href="orders.html">الطلبات</a></li>
+                    <li><a href="services.html">الخدمات</a></li>
+                    <li><a href="employees.html">الموظفين</a></li>
+                    <li><a href="reports.html">التقارير</a></li>
+                    <li><a href="wallet.html" class="active">المحفظة</a></li>
+                    <li><a href="profile.html">الملف الشخصي</a></li>
+                </ul>
+            </nav>
+            
+            <div class="user-actions">
+                <!-- زر الإشعارات -->
+                <div class="notification-wrapper">
+                    <button class="notification-btn" id="notificationBtn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                        </svg>
+                        <span class="notification-badge">3</span>
+                    </button>
+                </div>
+                
+                <!-- زر الوضع الليلي -->
+                <button class="dark-mode-toggle" id="darkModeToggle">
+                    <span class="dark-mode-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                    </span>
+                    <span class="light-mode-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <line x1="12" y1="1" x2="12" y2="3"></line>
+                            <line x1="12" y1="21" x2="12" y2="23"></line>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                            <line x1="1" y1="12" x2="3" y2="12"></line>
+                            <line x1="21" y1="12" x2="23" y2="12"></line>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                        </svg>
+                    </span>
+                </button>
+                
+                <!-- معلومات المستخدم -->
+                <div class="user-info">
+                    <div class="user-details">
+                        <span class="user-name">شركة التقنية المتطورة</span>
+                        <span class="user-role">حساب شركة</span>
+                    </div>
+                    <div class="user-avatar">
+                        <img src="../../img/default-avatar.png" alt="صورة المستخدم">
+                    </div>
+                </div>
+                
+                <!-- قائمة المستخدم -->
+                <div class="user-menu-wrapper">
+                    <button class="user-menu-toggle" id="userMenuToggle">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="mobile-menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="company-dashboard">
+        <div class="dashboard-container">
+            <!-- Page Header -->
+            <section class="welcome-section">
+                <div class="welcome-content">
+                    <h1>المحفظة المالية</h1>
+                    <p>إدارة أموالك وتحويلاتك بكل سهولة وأمان</p>
+                </div>
+                <div class="welcome-actions">
+                    <button class="btn btn-primary" id="addFundsBtn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                        </svg>
+                        إضافة رصيد
+                    </button>
+                    <button class="btn btn-secondary">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        كشف حساب
+                    </button>
+                </div>
+            </section>
+            
+            <!-- Wallet Summary -->
+            <section class="wallet-summary">
+                <div class="summary-card balance">
+                    <div class="summary-value">24,580 دينار</div>
+                    <div class="summary-label">الرصيد المتاح</div>
+                </div>
+                <div class="summary-card pending">
+                    <div class="summary-value">5,430 دينار</div>
+                    <div class="summary-label">معلّق</div>
+                </div>
+                <div class="summary-card earned">
+                    <div class="summary-value">156,800 دينار</div>
+                    <div class="summary-label">إجمالي الأرباح</div>
+                </div>
+                <div class="summary-card withdrawn">
+                    <div class="summary-value">132,220 دينار</div>
+                    <div class="summary-label">إجمالي المسحوبات</div>
+                </div>
+            </section>
+            
+            <!-- Wallet Actions -->
+            <section class="wallet-actions">
+                <div class="action-card deposit" id="depositAction">
+                    <div class="action-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="12" y1="19" x2="12" y2="5"></line>
+                            <polyline points="5 12 12 5 19 12"></polyline>
+                        </svg>
+                    </div>
+                    <div class="action-title">إضافة رصيد</div>
+                    <div class="action-description">إضافة أموال إلى محفظتك باستخدام وسائل الدفع المتاحة</div>
+                </div>
+                
+                <div class="action-card withdraw" id="withdrawAction">
+                    <div class="action-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <polyline points="19 12 12 19 5 12"></polyline>
+                        </svg>
+                    </div>
+                    <div class="action-title">سحب أموال</div>
+                    <div class="action-description">سحب أموال من محفظتك إلى حسابك البنكي</div>
+                </div>
+                
+                <div class="action-card transfer" id="transferAction">
+                    <div class="action-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="17 1 21 5 17 9"></polyline>
+                            <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+                            <polyline points="7 23 3 19 7 15"></polyline>
+                            <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+                        </svg>
+                    </div>
+                    <div class="action-title">تحويل أموال</div>
+                    <div class="action-description">تحويل أموال إلى حسابات أخرى داخل المنصة</div>
+                </div>
+            </section>
+            
+            <!-- Payment Methods -->
+            <section class="payment-methods">
+                <div class="payment-methods-header">
+                    <h2 class="payment-methods-title">وسائل الدفع</h2>
+                    <button class="btn btn-secondary">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                        </svg>
+                        إضافة وسيلة دفع
+                    </button>
+                </div>
+                
+                <div class="payment-methods-grid">
+                    <div class="payment-method-card default">
+                        <div class="payment-method-header">
+                            <div class="payment-method-type">
+                                <div class="payment-method-icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
+                                        <line x1="1" y1="10" x2="23" y2="10"></line>
+                                    </svg>
+                                </div>
+                                <div class="payment-method-name">بطاقة ائتمان</div>
+                            </div>
+                            <span class="default-badge">افتراضي</span>
+                        </div>
+                        <div class="payment-method-details">
+                            <div>**** **** **** 4242</div>
+                            <div>تنتهي في 04/2025</div>
+                        </div>
+                        <div class="payment-method-actions">
+                            <button class="btn btn-secondary btn-sm">تغيير</button>
+                            <button class="btn btn-secondary btn-sm">حذف</button>
+                        </div>
+                    </div>
+                    
+                    <div class="payment-method-card">
+                        <div class="payment-method-header">
+                            <div class="payment-method-type">
+                                <div class="payment-method-icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M21 12a9 9 0 0 1-9 9m9-9a9 9 0 0 0-9-9m9 9H3m9 9v-9m0-9v9"></path>
+                                    </svg>
+                                </div>
+                                <div class="payment-method-name">حساب بنكي</div>
+                            </div>
+                        </div>
+                        <div class="payment-method-details">
+                            <div>البنك الأهلي التجاري</div>
+                            <div>SA03 8000 0000 6080 1016 7519</div>
+                        </div>
+                        <div class="payment-method-actions">
+                            <button class="btn btn-secondary btn-sm">تعيين افتراضي</button>
+                            <button class="btn btn-secondary btn-sm">حذف</button>
+                        </div>
+                    </div>
+                    
+                    <div class="payment-method-card">
+                        <div class="payment-method-header">
+                            <div class="payment-method-type">
+                                <div class="payment-method-icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="12" cy="12" r="10"></circle>
+                                        <line x1="12" y1="8" x2="12" y2="16"></line>
+                                        <line x1="8" y1="12" x2="16" y2="12"></line>
+                                    </svg>
+                                </div>
+                                <div class="payment-method-name">محفظة إلكترونية</div>
+                            </div>
+                        </div>
+                        <div class="payment-method-details">
+                            <div>STC Pay</div>
+                            <div>05XX XXX XXXX</div>
+                        </div>
+                        <div class="payment-method-actions">
+                            <button class="btn btn-secondary btn-sm">تعيين افتراضي</button>
+                            <button class="btn btn-secondary btn-sm">حذف</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Filters Section -->
+            <section class="transactions-filters">
+                <div class="filter-grid">
+                    <div class="filter-group">
+                        <label class="filter-label">نوع المعاملة</label>
+                        <select class="filter-select" id="transactionTypeFilter">
+                            <option value="">جميع المعاملات</option>
+                            <option value="income">إيداع / أرباح</option>
+                            <option value="expense">سحب / مصروفات</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label class="filter-label">الفترة الزمنية</label>
+                        <select class="filter-select" id="periodFilter">
+                            <option value="">جميع الفترات</option>
+                            <option value="today">اليوم</option>
+                            <option value="week">آخر أسبوع</option>
+                            <option value="month">آخر شهر</option>
+                            <option value="quarter">آخر ربع سنة</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label class="filter-label">الحالة</label>
+                        <select class="filter-select" id="statusFilter">
+                            <option value="">جميع الحالات</option>
+                            <option value="completed">مكتمل</option>
+                            <option value="pending">قيد المعالجة</option>
+                            <option value="failed">فشل</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-actions">
+                        <button class="btn-filter" id="applyFilters">تطبيق الفلاتر</button>
+                        <button class="btn-filter secondary" id="resetFilters">إعادة تعيين</button>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Transactions Table -->
+            <section class="transactions-table-container">
+                <div class="table-actions">
+                    <div class="search-box">
+                        <input type="text" class="search-input" placeholder="ابحث في المعاملات...">
+                        <span class="search-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
+                        </span>
+                    </div>
+                    
+                    <div class="bulk-actions">
+                        <select class="filter-select">
+                            <option value="">إجراء جماعي</option>
+                            <option value="download">تحميل المحدد</option>
+                            <option value="export">تصدير البيانات</option>
+                        </select>
+                        <button class="btn-filter">تطبيق</button>
+                    </div>
+                </div>
+                
+                <div class="orders-table">
+                    <div class="table-header">
+                        <div class="table-cell">
+                            <input type="checkbox" id="selectAll">
+                        </div>
+                        <div class="table-cell">رقم المعاملة</div>
+                        <div class="table-cell">الوصف</div>
+                        <div class="table-cell">المبلغ</div>
+                        <div class="table-cell">التاريخ</div>
+                        <div class="table-cell">الحالة</div>
+                        <div class="table-cell">الإجراءات</div>
+                    </div>
+                    
+                    <!-- Transaction Row 1 -->
+                    <div class="table-row">
+                        <div class="table-cell">
+                            <input type="checkbox" class="transaction-checkbox">
+                        </div>
+                        <div class="table-cell">#TXN-2023-0456</div>
+                        <div class="table-cell">دفعة طلب #ORD-2023-0156</div>
+                        <div class="table-cell">
+                            <span class="transaction-income">+5,000 دينار</span>
+                        </div>
+                        <div class="table-cell">15 مارس 2023</div>
+                        <div class="table-cell">
+                            <span class="status-badge completed">مكتمل</span>
+                        </div>
+                        <div class="table-cell">
+                            <div class="action-dropdown">
+                                <button class="action-btn view" data-transaction="TXN-2023-0456">عرض</button>
+                                <div class="action-menu">
+                                    <button class="action-menu-item view">عرض التفاصيل</button>
+                                    <button class="action-menu-item download">تحميل الإيصال</button>
+                                    <button class="action-menu-item report">الإبلاغ عن مشكلة</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Transaction Row 2 -->
+                    <div class="table-row">
+                        <div class="table-cell">
+                            <input type="checkbox" class="transaction-checkbox">
+                        </div>
+                        <div class="table-cell">#TXN-2023-0455</div>
+                        <div class="table-cell">سحب إلى الحساب البنكي</div>
+                        <div class="table-cell">
+                            <span class="transaction-expense">-3,000 دينار</span>
+                        </div>
+                        <div class="table-cell">12 مارس 2023</div>
+                        <div class="table-cell">
+                            <span class="status-badge pending">قيد المعالجة</span>
+                        </div>
+                        <div class="table-cell">
+                            <div class="action-dropdown">
+                                <button class="action-btn view" data-transaction="TXN-2023-0455">عرض</button>
+                                <div class="action-menu">
+                                    <button class="action-menu-item view">عرض التفاصيل</button>
+                                    <button class="action-menu-item download">تحميل الإيصال</button>
+                                    <button class="action-menu-item report">الإبلاغ عن مشكلة</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Transaction Row 3 -->
+                    <div class="table-row">
+                        <div class="table-cell">
+                            <input type="checkbox" class="transaction-checkbox">
+                        </div>
+                        <div class="table-cell">#TXN-2023-0454</div>
+                        <div class="table-cell">دفعة طلب #ORD-2023-0154</div>
+                        <div class="table-cell">
+                            <span class="transaction-income">+2,500 دينار</span>
+                        </div>
+                        <div class="table-cell">10 مارس 2023</div>
+                        <div class="table-cell">
+                            <span class="status-badge completed">مكتمل</span>
+                        </div>
+                        <div class="table-cell">
+                            <div class="action-dropdown">
+                                <button class="action-btn view" data-transaction="TXN-2023-0454">عرض</button>
+                                <div class="action-menu">
+                                    <button class="action-menu-item view">عرض التفاصيل</button>
+                                    <button class="action-menu-item download">تحميل الإيصال</button>
+                                    <button class="action-menu-item report">الإبلاغ عن مشكلة</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Transaction Row 4 -->
+                    <div class="table-row">
+                        <div class="table-cell">
+                            <input type="checkbox" class="transaction-checkbox">
+                        </div>
+                        <div class="table-cell">#TXN-2023-0453</div>
+                        <div class="table-cell">رسوم خدمة</div>
+                        <div class="table-cell">
+                            <span class="transaction-expense">-250 دينار</span>
+                        </div>
+                        <div class="table-cell">8 مارس 2023</div>
+                        <div class="table-cell">
+                            <span class="status-badge completed">مكتمل</span>
+                        </div>
+                        <div class="table-cell">
+                            <div class="action-dropdown">
+                                <button class="action-btn view" data-transaction="TXN-2023-0453">عرض</button>
+                                <div class="action-menu">
+                                    <button class="action-menu-item view">عرض التفاصيل</button>
+                                    <button class="action-menu-item download">تحميل الإيصال</button>
+                                    <button class="action-menu-item report">الإبلاغ عن مشكلة</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Transaction Row 5 -->
+                    <div class="table-row">
+                        <div class="table-cell">
+                            <input type="checkbox" class="transaction-checkbox">
+                        </div>
+                        <div class="table-cell">#TXN-2023-0452</div>
+                        <div class="table-cell">إضافة رصيد</div>
+                        <div class="table-cell">
+                            <span class="transaction-income">+10,000 دينار</span>
+                        </div>
+                        <div class="table-cell">5 مارس 2023</div>
+                        <div class="table-cell">
+                            <span class="status-badge completed">مكتمل</span>
+                        </div>
+                        <div class="table-cell">
+                            <div class="action-dropdown">
+                                <button class="action-btn view" data-transaction="TXN-2023-0452">عرض</button>
+                                <div class="action-menu">
+                                    <button class="action-menu-item view">عرض التفاصيل</button>
+                                    <button class="action-menu-item download">تحميل الإيصال</button>
+                                    <button class="action-menu-item report">الإبلاغ عن مشكلة</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="table-footer">
+                    <div class="table-info">
+                        عرض 1-5 من 48 معاملة
+                    </div>
+                    
+                    <div class="pagination">
+                        <button class="pagination-btn">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="15 18 9 12 15 6"></polyline>
+                            </svg>
+                        </button>
+                        <button class="pagination-btn active">1</button>
+                        <button class="pagination-btn">2</button>
+                        <button class="pagination-btn">3</button>
+                        <button class="pagination-btn">4</button>
+                        <button class="pagination-btn">5</button>
+                        <button class="pagination-btn">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="9 18 15 12 9 6"></polyline>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Transaction Details Modal -->
+    <div class="transaction-details-modal" id="transactionDetailsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">تفاصيل المعاملة #TXN-2023-0456</h2>
+                <button class="close-modal" id="closeTransactionModal">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            
+            <div class="modal-body">
+                <div class="transaction-details-grid">
+                    <div class="detail-section">
+                        <h3>معلومات المعاملة</h3>
+                        <div class="detail-item">
+                            <span class="detail-label">رقم المعاملة:</span>
+                            <span class="detail-value">#TXN-2023-0456</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">التاريخ:</span>
+                            <span class="detail-value">15 مارس 2023 - 10:30 ص</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">الحالة:</span>
+                            <span class="detail-value">
+                                <span class="status-badge completed">مكتمل</span>
+                            </span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">نوع المعاملة:</span>
+                            <span class="detail-value">إيداع</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">المبلغ:</span>
+                            <span class="detail-value transaction-income">+5,000 دينار</span>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-section">
+                        <h3>تفاصيل الدفع</h3>
+                        <div class="detail-item">
+                            <span class="detail-label">الوصف:</span>
+                            <span class="detail-value">دفعة طلب #ORD-2023-0156</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">العميل:</span>
+                            <span class="detail-value">أحمد محمد</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">وسيلة الدفع:</span>
+                            <span class="detail-value">بطاقة ائتمان</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">رقم المرجع:</span>
+                            <span class="detail-value">REF-789456123</span>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-section">
+                        <h3>الرصيد</h3>
+                        <div class="detail-item">
+                            <span class="detail-label">الرصيد قبل:</span>
+                            <span class="detail-value">19,580 دينار</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">الرصيد بعد:</span>
+                            <span class="detail-value">24,580 دينار</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="closeTransactionModalBtn">إغلاق</button>
+                <button class="btn btn-primary">تحميل الإيصال</button>
+                <button class="btn btn-primary">مشاركة التفاصيل</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Funds Modal -->
+    <div class="add-funds-modal" id="addFundsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">إضافة رصيد</h2>
+                <button class="close-modal" id="closeAddFundsModal">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            
+            <div class="modal-body">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label">المبلغ</label>
+                        <input type="text" class="form-input amount-input" placeholder="0.00" value="500">
+                        <div class="amount-suggestions">
+                            <button class="btn btn-secondary btn-sm">100 دينار</button>
+                            <button class="btn btn-secondary btn-sm">500 دينار</button>
+                            <button class="btn btn-secondary btn-sm">1000 دينار</button>
+                            <button class="btn btn-secondary btn-sm">5000 دينار</button>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">وسيلة الدفع</label>
+                        <select class="form-select">
+                            <option value="card">بطاقة ائتمان - ****4242</option>
+                            <option value="bank">حساب بنكي - البنك الأهلي</option>
+                            <option value="stc">STC Pay - 05XX XXX XXXX</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">ملاحظات (اختياري)</label>
+                        <textarea class="form-input" rows="3" placeholder="أضف ملاحظات حول هذه العملية..."></textarea>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="closeAddFundsModalBtn">إلغاء</button>
+                <button class="btn btn-primary">إضافة الرصيد</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Withdraw Modal -->
+    <div class="withdraw-modal" id="withdrawModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">سحب أموال</h2>
+                <button class="close-modal" id="closeWithdrawModal">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            
+            <div class="modal-body">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label">المبلغ</label>
+                        <input type="text" class="form-input amount-input" placeholder="0.00" value="1000">
+                        <div class="detail-item">
+                            <span class="detail-label">الرصيد المتاح:</span>
+                            <span class="detail-value">24,580 دينار</span>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">وسيلة السحب</label>
+                        <select class="form-select">
+                            <option value="bank">حساب بنكي - البنك الأهلي</option>
+                            <option value="stc">STC Pay - 05XX XXX XXXX</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">ملاحظات (اختياري)</label>
+                        <textarea class="form-input" rows="3" placeholder="أضف ملاحظات حول عملية السحب..."></textarea>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="closeWithdrawModalBtn">إلغاء</button>
+                <button class="btn btn-primary">طلب السحب</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Section -->
+    <footer class="company-footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="../../img/etqan-logo.png" alt="شعار إتقان">
+                        <span class="footer-logo-text">إتقان</span>
+                    </div>
+                    <p>منصة إتقان تهدف إلى ربط الشركات بمقدمي الخدمات بكل كفاءة واحترافية</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                                <rect x="2" y="9" width="4" height="12"></rect>
+                                <circle cx="4" cy="4" r="2"></circle>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>روابط سريعة</h3>
+                    <ul>
+                        <li><a href="../../index.html">الصفحة الرئيسية</a></li>
+                        <li><a href="#">عن إتقان</a></li>
+                        <li><a href="#">الأسعار</a></li>
+                        <li><a href="#">المدونة</a></li>
+                        <li><a href="#">الشروط والأحكام</a></li>
+                        <li><a href="#">سياسة الخصوصية</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>الخدمات</h3>
+                    <ul>
+                        <li><a href="#">تطوير الويب</a></li>
+                        <li><a href="#">تطبيقات الجوال</a></li>
+                        <li><a href="#">التسويق الإلكتروني</a></li>
+                        <li><a href="#">استشارات تقنية</a></li>
+                        <li><a href="#">تصميم الجرافيك</a></li>
+                        <li><a href="#">خدمات السحابة</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>اتصل بنا</h3>
+                    <ul class="contact-info">
+                        <li>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                            الرياض، المملكة العربية السعودية
+                        </li>
+                        <li>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                <polyline points="22,6 12,13 2,6"></polyline>
+                            </svg>
+                            info@etqan.com
+                        </li>
+                        <li>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                            </svg>
+                            0123456789
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+            <p>جميع الحقوق محفوظة &copy; إتقان 2025</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Files -->
+    <script src="js/company.js"></script>
+    
+    <script>
+        // JavaScript خاص بصفحة المحفظة
+        document.addEventListener('DOMContentLoaded', function() {
+            // إدارة الفلاتر
+            const applyFiltersBtn = document.getElementById('applyFilters');
+            const resetFiltersBtn = document.getElementById('resetFilters');
+            
+            if (applyFiltersBtn) {
+                applyFiltersBtn.addEventListener('click', function() {
+                    const transactionTypeFilter = document.getElementById('transactionTypeFilter').value;
+                    const periodFilter = document.getElementById('periodFilter').value;
+                    const statusFilter = document.getElementById('statusFilter').value;
+                    
+                    // محاكاة تطبيق الفلاتر
+                    console.log('تطبيق الفلاتر:', {
+                        transactionType: transactionTypeFilter,
+                        period: periodFilter,
+                        status: statusFilter
+                    });
+                    
+                    // إظهار رسالة نجاح
+                    alert('تم تطبيق الفلاتر بنجاح');
+                });
+            }
+            
+            if (resetFiltersBtn) {
+                resetFiltersBtn.addEventListener('click', function() {
+                    document.getElementById('transactionTypeFilter').value = '';
+                    document.getElementById('periodFilter').value = '';
+                    document.getElementById('statusFilter').value = '';
+                    
+                    // إظهار رسالة نجاح
+                    alert('تم إعادة تعيين الفلاتر');
+                });
+            }
+            
+            // إدارة تحديد الكل
+            const selectAllCheckbox = document.getElementById('selectAll');
+            const transactionCheckboxes = document.querySelectorAll('.transaction-checkbox');
+            
+            if (selectAllCheckbox) {
+                selectAllCheckbox.addEventListener('change', function() {
+                    transactionCheckboxes.forEach(checkbox => {
+                        checkbox.checked = selectAllCheckbox.checked;
+                    });
+                });
+            }
+            
+            // إدارة القوائم المنسدلة للإجراءات
+            const actionButtons = document.querySelectorAll('.action-btn.view');
+            
+            actionButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const actionMenu = this.nextElementSibling;
+                    
+                    // إغلاق جميع القوائم المنسدلة الأخرى
+                    document.querySelectorAll('.action-menu').forEach(menu => {
+                        if (menu !== actionMenu) {
+                            menu.classList.remove('active');
+                        }
+                    });
+                    
+                    // تبديل القائمة الحالية
+                    actionMenu.classList.toggle('active');
+                });
+            });
+            
+            // إغلاق القوائم المنسدلة عند النقر خارجها
+            document.addEventListener('click', function() {
+                document.querySelectorAll('.action-menu').forEach(menu => {
+                    menu.classList.remove('active');
+                });
+            });
+            
+            // إدارة نموذج تفاصيل المعاملة
+            const transactionDetailsModal = document.getElementById('transactionDetailsModal');
+            const closeTransactionModalBtn = document.getElementById('closeTransactionModal');
+            const closeTransactionModalBtn2 = document.getElementById('closeTransactionModalBtn');
+            const viewTransactionButtons = document.querySelectorAll('.action-menu-item.view');
+            
+            // فتح نموذج تفاصيل المعاملة
+            viewTransactionButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    transactionDetailsModal.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                });
+            });
+            
+            // إغلاق نموذج تفاصيل المعاملة
+            function closeTransactionModal() {
+                transactionDetailsModal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+            
+            if (closeTransactionModalBtn) {
+                closeTransactionModalBtn.addEventListener('click', closeTransactionModal);
+            }
+            
+            if (closeTransactionModalBtn2) {
+                closeTransactionModalBtn2.addEventListener('click', closeTransactionModal);
+            }
+            
+            // إغلاق النموذج عند النقر خارج المحتوى
+            transactionDetailsModal.addEventListener('click', function(e) {
+                if (e.target === transactionDetailsModal) {
+                    closeTransactionModal();
+                }
+            });
+            
+            // إدارة نموذج إضافة الرصيد
+            const addFundsModal = document.getElementById('addFundsModal');
+            const closeAddFundsModalBtn = document.getElementById('closeAddFundsModal');
+            const closeAddFundsModalBtn2 = document.getElementById('closeAddFundsModalBtn');
+            const addFundsBtn = document.getElementById('addFundsBtn');
+            const depositAction = document.getElementById('depositAction');
+            
+            // فتح نموذج إضافة الرصيد
+            function openAddFundsModal() {
+                addFundsModal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+            
+            if (addFundsBtn) {
+                addFundsBtn.addEventListener('click', openAddFundsModal);
+            }
+            
+            if (depositAction) {
+                depositAction.addEventListener('click', openAddFundsModal);
+            }
+            
+            // إغلاق نموذج إضافة الرصيد
+            function closeAddFundsModal() {
+                addFundsModal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+            
+            if (closeAddFundsModalBtn) {
+                closeAddFundsModalBtn.addEventListener('click', closeAddFundsModal);
+            }
+            
+            if (closeAddFundsModalBtn2) {
+                closeAddFundsModalBtn2.addEventListener('click', closeAddFundsModal);
+            }
+            
+            // إغلاق النموذج عند النقر خارج المحتوى
+            addFundsModal.addEventListener('click', function(e) {
+                if (e.target === addFundsModal) {
+                    closeAddFundsModal();
+                }
+            });
+            
+            // إدارة نموذج سحب الأموال
+            const withdrawModal = document.getElementById('withdrawModal');
+            const closeWithdrawModalBtn = document.getElementById('closeWithdrawModal');
+            const closeWithdrawModalBtn2 = document.getElementById('closeWithdrawModalBtn');
+            const withdrawAction = document.getElementById('withdrawAction');
+            
+            // فتح نموذج سحب الأموال
+            function openWithdrawModal() {
+                withdrawModal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+            
+            if (withdrawAction) {
+                withdrawAction.addEventListener('click', openWithdrawModal);
+            }
+            
+            // إغلاق نموذج سحب الأموال
+            function closeWithdrawModal() {
+                withdrawModal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+            
+            if (closeWithdrawModalBtn) {
+                closeWithdrawModalBtn.addEventListener('click', closeWithdrawModal);
+            }
+            
+            if (closeWithdrawModalBtn2) {
+                closeWithdrawModalBtn2.addEventListener('click', closeWithdrawModal);
+            }
+            
+            // إغلاق النموذج عند النقر خارج المحتوى
+            withdrawModal.addEventListener('click', function(e) {
+                if (e.target === withdrawModal) {
+                    closeWithdrawModal();
+                }
+            });
+            
+            // البحث في المعاملات
+            const searchInput = document.querySelector('.search-input');
+            
+            if (searchInput) {
+                searchInput.addEventListener('input', function() {
+                    const searchTerm = this.value.toLowerCase();
+                    const tableRows = document.querySelectorAll('.table-row');
+                    
+                    tableRows.forEach(row => {
+                        const rowText = row.textContent.toLowerCase();
+                        if (rowText.includes(searchTerm)) {
+                            row.style.display = '';
+                        } else {
+                            row.style.display = 'none';
+                        }
+                    });
+                });
+            }
+            
+            // إدارة ترقيم الصفحات
+            const paginationButtons = document.querySelectorAll('.pagination-btn');
+            
+            paginationButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    if (!this.querySelector('svg')) { // تجاهل أزرار السهم
+                        paginationButtons.forEach(btn => {
+                            btn.classList.remove('active');
+                        });
+                        this.classList.add('active');
+                        
+                        // محاكاة تغيير الصفحة
+                        console.log('الانتقال إلى الصفحة:', this.textContent);
+                    }
+                });
+            });
+            
+            // تحديث إحصائيات المحفظة في الوقت الفعلي (محاكاة)
+            function updateWalletStats() {
+                // في التطبيق الحقيقي، سيتم جلب البيانات من API
+                const stats = [
+                    { selector: '.summary-card.balance .summary-value', value: '24,580 دينار' },
+                    { selector: '.summary-card.pending .summary-value', value: '5,430 دينار' },
+                    { selector: '.summary-card.earned .summary-value', value: '156,800 دينار' },
+                    { selector: '.summary-card.withdrawn .summary-value', value: '132,220 دينار' }
+                ];
+                
+                stats.forEach(stat => {
+                    const element = document.querySelector(stat.selector);
+                    if (element) {
+                        // إضافة تأثير التحديث
+                        element.style.transform = 'scale(1.1)';
+                        setTimeout(() => {
+                            element.textContent = stat.value;
+                            element.style.transform = 'scale(1)';
+                        }, 300);
+                    }
+                });
+            }
+            
+            // تحديث الإحصائيات كل 30 ثانية (محاكاة)
+            setInterval(updateWalletStats, 30000);
+        });
+    </script>
+</body>
+</html>

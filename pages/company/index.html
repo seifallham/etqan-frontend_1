@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة تحكم الشركة - إتقان</title>
+    
+    <!-- Company-specific CSS only -->
+    <link rel="stylesheet" href="css/company.css">
+    <link rel="stylesheet" href="css/company-responsive.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="company-header">
+        <div class="header-container">
+            <div class="logo">
+                <a href="../../index.html" class="logo-link">
+                    <img src="../../img/etqan-logo.png" alt="شعار إتقان">
+                    <span class="logo-text">إتقان</span>
+                </a>
+            </div>
+            
+            <nav class="company-nav">
+                <ul class="nav-list">
+                    <li><a href="index.html" class="active">الرئيسية</a></li>
+                    <li><a href="orders.html">الطلبات</a></li>
+                    <li><a href="services.html">الخدمات</a></li>
+                    <li><a href="employees.html">الموظفين</a></li>
+                    <li><a href="reports.html">التقارير</a></li>
+                    <li><a href="wallet.html">المحفظة</a></li>
+                    <li><a href="profile.html">الملف الشخصي</a></li>
+                </ul>
+            </nav>
+            
+            <div class="user-actions">
+                <!-- زر الإشعارات -->
+                <div class="notification-wrapper">
+                    <button class="notification-btn" id="notificationBtn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                        </svg>
+                        <span class="notification-badge">3</span>
+                    </button>
+                    <div class="notification-dropdown" id="notificationDropdown">
+                        <div class="notification-header">
+                            <h3>الإشعارات</h3>
+                            <button class="mark-all-read">تعيين الكل كمقروء</button>
+                        </div>
+                        <div class="notification-list">
+                            <div class="notification-item unread">
+                                <div class="notification-icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                                    </svg>
+                                </div>
+                                <div class="notification-content">
+                                    <p>تم إكمال الطلب #ORD-2023-0152 بنجاح</p>
+                                    <span class="notification-time">منذ 15 دقيقة</span>
+                                </div>
+                            </div>
+                            <div class="notification-item unread">
+                                <div class="notification-icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="12" cy="12" r="10"></circle>
+                                        <line x1="12" y1="8" x2="12" y2="12"></line>
+                                        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                                    </svg>
+                                </div>
+                                <div class="notification-content">
+                                    <p>طلب جديد يحتاج إلى مراجعة #ORD-2023-0156</p>
+                                    <span class="notification-time">منذ ساعة</span>
+                                </div>
+                            </div>
+                            <div class="notification-item">
+                                <div class="notification-icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <line x1="12" y1="1" x2="12" y2="23"></line>
+                                        <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                                    </svg>
+                                </div>
+                                <div class="notification-content">
+                                    <p>تم استلام دفعة بقيمة 1,250 دينار</p>
+                                    <span class="notification-time">منذ 3 ساعات</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="notification-footer">
+                            <a href="#" class="view-all-notifications">عرض جميع الإشعارات</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- زر الوضع الليلي -->
+                <button class="dark-mode-toggle" id="darkModeToggle">
+                    <span class="dark-mode-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                    </span>
+                    <span class="light-mode-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <line x1="12" y1="1" x2="12" y2="3"></line>
+                            <line x1="12" y1="21" x2="12" y2="23"></line>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                            <line x1="1" y1="12" x2="3" y2="12"></line>
+                            <line x1="21" y1="12" x2="23" y2="12"></line>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                        </svg>
+                    </span>
+                </button>
+                
+                <!-- معلومات المستخدم -->
+                <div class="user-info">
+                    <div class="user-details">
+                        <span class="user-name">شركة التقنية المتطورة</span>
+                        <span class="user-role">حساب شركة</span>
+                    </div>
+                    <div class="user-avatar">
+                        <img src="../../img/etqan-logo.png" alt="صورة المستخدم">
+                    </div>
+                </div>
+                
+                <!-- قائمة المستخدم -->
+                <div class="user-menu-wrapper">
+                    <button class="user-menu-toggle" id="userMenuToggle">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                    <div class="user-menu-dropdown" id="userMenuDropdown">
+                        <a href="profile.html" class="user-menu-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                            الملف الشخصي
+                        </a>
+                        <a href="settings.html" class="user-menu-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="3"></circle>
+                                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                            </svg>
+                            الإعدادات
+                        </a>
+                        <div class="user-menu-divider"></div>
+                        <button class="user-menu-item logout-btn">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                                <polyline points="16 17 21 12 16 7"></polyline>
+                                <line x1="21" y1="12" x2="9" y2="12"></line>
+                            </svg>
+                            تسجيل الخروج
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mobile-menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="company-dashboard">
+        <div class="dashboard-container">
+            <!-- Welcome Section -->
+            <section class="welcome-section">
+                <div class="welcome-content">
+                    <h1>مرحباً بك، شركة التقنية المتطورة</h1>
+                    <p>إدارة خدماتك وطلباتك من خلال لوحة التحكم المتكاملة</p>
+                    <div class="welcome-stats">
+                        <div class="welcome-stat">
+                            <span class="stat-value">15</span>
+                            <span class="stat-label">طلب نشط</span>
+                        </div>
+                        <div class="welcome-stat">
+                            <span class="stat-value">8</span>
+                            <span class="stat-label">في الانتظار</span>
+                        </div>
+                        <div class="welcome-stat">
+                            <span class="stat-value">42</span>
+                            <span class="stat-label">مكتمل</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="welcome-actions">
+                    <button class="btn btn-primary">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                        </svg>
+                        طلب جديد
+                    </button>
+                    <button class="btn btn-secondary">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        تصدير تقرير
+                    </button>
+                </div>
+            </section>
+            
+            <!-- Stats Overview -->
+            <section class="stats-overview">
+                <h2>نظرة عامة على الأداء</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon revenue">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="12" y1="1" x2="12" y2="23"></line>
+                                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                            </svg>
+                        </div>
+                        <div class="stat-info">
+                            <h3>الإيرادات الشهرية</h3>
+                            <span class="stat-value">25,430 دينار</span>
+                            <div class="stat-trend positive">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+                                    <polyline points="17 6 23 6 23 12"></polyline>
+                                </svg>
+                                <span>12.5% زيادة</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon orders">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14 2 14 8 20 8"></polyline>
+                                <line x1="16" y1="13" x2="8" y2="13"></line>
+                                <line x1="16" y1="17" x2="8" y2="17"></line>
+                                <polyline points="10 9 9 9 8 9"></polyline>
+                            </svg>
+                        </div>
+                        <div class="stat-info">
+                            <h3>إجمالي الطلبات</h3>
+                            <span class="stat-value">156</span>
+                            <div class="stat-trend positive">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+                                    <polyline points="17 6 23 6 23 12"></polyline>
+                                </svg>
+                                <span>8.2% زيادة</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon customers">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                            </svg>
+                        </div>
+                        <div class="stat-info">
+                            <h3>العملاء النشطين</h3>
+                            <span class="stat-value">84</span>
+                            <div class="stat-trend negative">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="23 18 13.5 8.5 8.5 13.5 1 6"></polyline>
+                                    <polyline points="17 18 23 18 23 12"></polyline>
+                                </svg>
+                                <span>3.1% انخفاض</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon rating">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                            </svg>
+                        </div>
+                        <div class="stat-info">
+                            <h3>التقييم العام</h3>
+                            <span class="stat-value">4.8/5</span>
+                            <div class="stat-trend positive">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+                                    <polyline points="17 6 23 6 23 12"></polyline>
+                                </svg>
+                                <span>0.3 زيادة</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Charts and Analytics -->
+            <section class="analytics-section">
+                <div class="analytics-header">
+                    <h2>التحليلات والإحصائيات</h2>
+                    <div class="analytics-controls">
+                        <select class="time-filter">
+                            <option value="week">آخر أسبوع</option>
+                            <option value="month" selected>آخر شهر</option>
+                            <option value="quarter">آخر ربع سنة</option>
+                            <option value="year">آخر سنة</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>الإيرادات الشهرية</h3>
+                            <span class="chart-value">25,430 دينار</span>
+                        </div>
+                        <div class="chart-container">
+                            <div class="bar-chart">
+                                <div class="bar-chart-item">
+                                    <div class="bar-label">يناير</div>
+                                    <div class="bar-container">
+                                        <div class="bar" style="height: 60%"></div>
+                                    </div>
+                                    <div class="bar-value">15,250 دينار</div>
+                                </div>
+                                <div class="bar-chart-item">
+                                    <div class="bar-label">فبراير</div>
+                                    <div class="bar-container">
+                                        <div class="bar" style="height: 80%"></div>
+                                    </div>
+                                    <div class="bar-value">20,400 دينار</div>
+                                </div>
+                                <div class="bar-chart-item">
+                                    <div class="bar-label">مارس</div>
+                                    <div class="bar-container">
+                                        <div class="bar" style="height: 100%"></div>
+                                    </div>
+                                    <div class="bar-value">25,430 دينار</div>
+                                </div>
+                                <div class="bar-chart-item">
+                                    <div class="bar-label">أبريل</div>
+                                    <div class="bar-container">
+                                        <div class="bar" style="height: 45%"></div>
+                                    </div>
+                                    <div class="bar-value">11,500 دينار</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>توزيع الطلبات</h3>
+                            <span class="chart-value">156 طلب</span>
+                        </div>
+                        <div class="chart-container">
+                            <div class="pie-chart">
+                                <div class="pie-segment" style="--percentage: 40; --color: #4f46e5;"></div>
+                                <div class="pie-segment" style="--percentage: 25; --color: #10b981;"></div>
+                                <div class="bar-segment" style="--percentage: 20; --color: #f59e0b;"></div>
+                                <div class="pie-segment" style="--percentage: 15; --color: #ef4444;"></div>
+                                <div class="pie-center">
+                                    <span class="pie-value">156</span>
+                                    <span class="pie-label">طلب</span>
+                                </div>
+                            </div>
+                            <div class="chart-legend">
+                                <div class="legend-item">
+                                    <div class="legend-color" style="background-color: #4f46e5;"></div>
+                                    <span class="legend-label">مكتمل (40%)</span>
+                                </div>
+                                <div class="legend-item">
+                                    <div class="legend-color" style="background-color: #10b981;"></div>
+                                    <span class="legend-label">قيد التنفيذ (25%)</span>
+                                </div>
+                                <div class="legend-item">
+                                    <div class="legend-color" style="background-color: #f59e0b;"></div>
+                                    <span class="legend-label">في الانتظار (20%)</span>
+                                </div>
+                                <div class="legend-item">
+                                    <div class="legend-color" style="background-color: #ef4444;"></div>
+                                    <span class="legend-label">ملغي (15%)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Recent Orders and Activity -->
+            <div class="content-grid">
+                <section class="recent-orders">
+                    <div class="section-header">
+                        <h2>الطلبات الحديثة</h2>
+                        <a href="orders.html" class="view-all">عرض الكل</a>
+                    </div>
+                    
+                    <div class="orders-table">
+                        <div class="table-header">
+                            <div class="table-cell">رقم الطلب</div>
+                            <div class="table-cell">العميل</div>
+                            <div class="table-cell">الخدمة</div>
+                            <div class="table-cell">القيمة</div>
+                            <div class="table-cell">الحالة</div>
+                            <div class="table-cell">الإجراءات</div>
+                        </div>
+                        
+                        <div class="table-row">
+                            <div class="table-cell">#ORD-2023-0156</div>
+                            <div class="table-cell">
+                                <div class="customer-info">
+                                    <div class="customer-avatar">
+                                        <img src="../../img/etqan-logo.png" alt="صورة العميل">
+                                    </div>
+                                    <span>أحمد محمد</span>
+                                </div>
+                            </div>
+                            <div class="table-cell">تصميم موقع إلكتروني</div>
+                            <div class="table-cell">5,000 دينار</div>
+                            <div class="table-cell">
+                                <span class="status-badge pending">في الانتظار</span>
+                            </div>
+                            <div class="table-cell">
+                                <button class="action-btn view">عرض</button>
+                            </div>
+                        </div>
+                        
+                        <div class="table-row">
+                            <div class="table-cell">#ORD-2023-0155</div>
+                            <div class="table-cell">
+                                <div class="customer-info">
+                                    <div class="customer-avatar">
+                                        <img src="../../img/etqan-logo.png" alt="صورة العميل">
+                                    </div>
+                                    <span>سارة عبدالله</span>
+                                </div>
+                            </div>
+                            <div class="table-cell">تطبيق جوال</div>
+                            <div class="table-cell">12,000 دينار</div>
+                            <div class="table-cell">
+                                <span class="status-badge in-progress">قيد التنفيذ</span>
+                            </div>
+                            <div class="table-cell">
+                                <button class="action-btn view">عرض</button>
+                            </div>
+                        </div>
+                        
+                        <div class="table-row">
+                            <div class="table-cell">#ORD-2023-0154</div>
+                            <div class="table-cell">
+                                <div class="customer-info">
+                                    <div class="customer-avatar">
+                                        <img src="../../img/etqan-logo.png" alt="صورة العميل">
+                                    </div>
+                                    <span>خالد السعدي</span>
+                                </div>
+                            </div>
+                            <div class="table-cell">صيانة نظام</div>
+                            <div class="table-cell">2,500 دينار</div>
+                            <div class="table-cell">
+                                <span class="status-badge completed">مكتمل</span>
+                            </div>
+                            <div class="table-cell">
+                                <button class="action-btn view">عرض</button>
+                            </div>
+                        </div>
+                        
+                        <div class="table-row">
+                            <div class="table-cell">#ORD-2023-0153</div>
+                            <div class="table-cell">
+                                <div class="customer-info">
+                                    <div class="customer-avatar">
+                                        <img src="../../img/etqan-logo.png" alt="صورة العميل">
+                                    </div>
+                                    <span>نورة القحطاني</span>
+                                </div>
+                            </div>
+                            <div class="table-cell">استشارة تقنية</div>
+                            <div class="table-cell">1,200 دينار</div>
+                            <div class="table-cell">
+                                <span class="status-badge completed">مكتمل</span>
+                            </div>
+                            <div class="table-cell">
+                                <button class="action-btn view">عرض</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <section class="recent-activity">
+                    <div class="section-header">
+                        <h2>النشاط الأخير</h2>
+                        <a href="activity.html" class="view-all">عرض الكل</a>
+                    </div>
+                    
+                    <div class="activity-list">
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <line x1="12" y1="8" x2="12" y2="16"></line>
+                                    <line x1="8" y1="12" x2="16" y2="12"></line>
+                                </svg>
+                            </div>
+                            <div class="activity-details">
+                                <p>طلب جديد #ORD-2023-0156</p>
+                                <span class="activity-time">منذ 2 ساعة</span>
+                            </div>
+                            <div class="activity-status pending">قيد الانتظار</div>
+                        </div>
+                        
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                                </svg>
+                            </div>
+                            <div class="activity-details">
+                                <p>تم إكمال الطلب #ORD-2023-0152</p>
+                                <span class="activity-time">منذ 5 ساعات</span>
+                            </div>
+                            <div class="activity-status completed">مكتمل</div>
+                        </div>
+                        
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="12" y1="1" x2="12" y2="23"></line>
+                                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                                </svg>
+                            </div>
+                            <div class="activity-details">
+                                <p>تم استلام دفعة بقيمة 5,000 دينار</p>
+                                <span class="activity-time">منذ يوم</span>
+                            </div>
+                            <div class="activity-status paid">مدفوع</div>
+                        </div>
+                        
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="9" cy="7" r="4"></circle>
+                                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                                </svg>
+                            </div>
+                            <div class="activity-details">
+                                <p>عميل جديد مسجل في النظام</p>
+                                <span class="activity-time">منذ يومين</span>
+                            </div>
+                            <div class="activity-status new">جديد</div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+            
+            <!-- Team Performance -->
+            <section class="team-performance">
+                <div class="section-header">
+                    <h2>أداء الفريق</h2>
+                    <a href="employees.html" class="view-all">عرض الكل</a>
+                </div>
+                
+                <div class="team-grid">
+                    <div class="team-member">
+                        <div class="member-avatar">
+                            <img src="../../img/etqan-logo.png" alt="صورة الموظف">
+                        </div>
+                        <div class="member-info">
+                            <h3>أحمد العلي</h3>
+                            <span class="member-role">مطور ويب</span>
+                        </div>
+                        <div class="member-stats">
+                            <div class="member-stat">
+                                <span class="stat-value">12</span>
+                                <span class="stat-label">مشروع</span>
+                            </div>
+                            <div class="member-stat">
+                                <span class="stat-value">4.7</span>
+                                <span class="stat-label">تقييم</span>
+                            </div>
+                        </div>
+                        <div class="member-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 85%"></div>
+                            </div>
+                            <span class="progress-text">85% إنجاز</span>
+                        </div>
+                    </div>
+                    
+                    <div class="team-member">
+                        <div class="member-avatar">
+                            <img src="../../img/etqan-logo.png" alt="صورة الموظف">
+                        </div>
+                        <div class="member-info">
+                            <h3>سلمى الحربي</h3>
+                            <span class="member-role">مصممة واجهات</span>
+                        </div>
+                        <div class="member-stats">
+                            <div class="member-stat">
+                                <span class="stat-value">8</span>
+                                <span class="stat-label">مشروع</span>
+                            </div>
+                            <div class="member-stat">
+                                <span class="stat-value">4.9</span>
+                                <span class="stat-label">تقييم</span>
+                            </div>
+                        </div>
+                        <div class="member-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 92%"></div>
+                            </div>
+                            <span class="progress-text">92% إنجاز</span>
+                        </div>
+                    </div>
+                    
+                    <div class="team-member">
+                        <div class="member-avatar">
+                            <img src="../../img/etqan-logo.png" alt="صورة الموظف">
+                        </div>
+                        <div class="member-info">
+                            <h3>محمد الشمري</h3>
+                            <span class="member-role">مدير مشاريع</span>
+                        </div>
+                        <div class="member-stats">
+                            <div class="member-stat">
+                                <span class="stat-value">15</span>
+                                <span class="stat-label">مشروع</span>
+                            </div>
+                            <div class="member-stat">
+                                <span class="stat-value">4.8</span>
+                                <span class="stat-label">تقييم</span>
+                            </div>
+                        </div>
+                        <div class="member-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 78%"></div>
+                            </div>
+                            <span class="progress-text">78% إنجاز</span>
+                        </div>
+                    </div>
+                    
+                    <div class="team-member">
+                        <div class="member-avatar">
+                            <img src="../../img/etqan-logo.png" alt="صورة الموظف">
+                        </div>
+                        <div class="member-info">
+                            <h3>فاطمة القاضي</h3>
+                            <span class="member-role">مطورة تطبيقات</span>
+                        </div>
+                        <div class="member-stats">
+                            <div class="member-stat">
+                                <span class="stat-value">10</span>
+                                <span class="stat-label">مشروع</span>
+                            </div>
+                            <div class="member-stat">
+                                <span class="stat-value">4.6</span>
+                                <span class="stat-label">تقييم</span>
+                            </div>
+                        </div>
+                        <div class="member-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 88%"></div>
+                            </div>
+                            <span class="progress-text">88% إنجاز</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Quick Actions -->
+            <section class="quick-actions">
+                <h2>الإجراءات السريعة</h2>
+                <div class="actions-grid">
+                    <a href="orders.html" class="action-card">
+                        <div class="action-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14 2 14 8 20 8"></polyline>
+                                <line x1="16" y1="13" x2="8" y2="13"></line>
+                                <line x1="16" y1="17" x2="8" y2="17"></line>
+                                <polyline points="10 9 9 9 8 9"></polyline>
+                            </svg>
+                        </div>
+                        <h3>إدارة الطلبات</h3>
+                        <p>عرض وتحديث حالة الطلبات</p>
+                    </a>
+                    
+                    <a href="services.html" class="action-card">
+                        <div class="action-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                            </svg>
+                        </div>
+                        <h3>الخدمات</h3>
+                        <p>إدارة الخدمات المقدمة</p>
+                    </a>
+                    
+                    <a href="employees.html" class="action-card">
+                        <div class="action-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                            </svg>
+                        </div>
+                        <h3>الموظفين</h3>
+                        <p>إدارة فريق العمل</p>
+                    </a>
+                    
+                    <a href="reports.html" class="action-card">
+                        <div class="action-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path>
+                                <path d="M22 12A10 10 0 0 0 12 2v10z"></path>
+                            </svg>
+                        </div>
+                        <h3>التقارير</h3>
+                        <p>تقارير الأداء والتحليلات</p>
+                    </a>
+                    
+                    <a href="wallet.html" class="action-card">
+                        <div class="action-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="12" y1="1" x2="12" y2="23"></line>
+                                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                            </svg>
+                        </div>
+                        <h3>المحفظة</h3>
+                        <p>إدارة الأموال والمعاملات</p>
+                    </a>
+                    
+                    <a href="profile.html" class="action-card">
+                        <div class="action-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                        </div>
+                        <h3>الملف الشخصي</h3>
+                        <p>تحديث معلومات الشركة</p>
+                    </a>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="company-footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="../../img/etqan-logo.png" alt="شعار إتقان">
+                        <span class="footer-logo-text">إتقان</span>
+                    </div>
+                    <p>منصة إتقان تهدف إلى ربط الشركات بمقدمي الخدمات بكل كفاءة واحترافية</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                                <rect x="2" y="9" width="4" height="12"></rect>
+                                <circle cx="4" cy="4" r="2"></circle>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>روابط سريعة</h3>
+                    <ul>
+                        <li><a href="../../index.html">الصفحة الرئيسية</a></li>
+                        <li><a href="#">عن إتقان</a></li>
+                        <li><a href="#">الأسعار</a></li>
+                        <li><a href="#">المدونة</a></li>
+                        <li><a href="#">الشروط والأحكام</a></li>
+                        <li><a href="#">سياسة الخصوصية</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>الخدمات</h3>
+                    <ul>
+                        <li><a href="#">تطوير الويب</a></li>
+                        <li><a href="#">تطبيقات الجوال</a></li>
+                        <li><a href="#">التسويق الإلكتروني</a></li>
+                        <li><a href="#">استشارات تقنية</a></li>
+                        <li><a href="#">تصميم الجرافيك</a></li>
+                        <li><a href="#">خدمات السحابة</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>اتصل بنا</h3>
+                    <ul class="contact-info">
+                        <li>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                            الرياض، المملكة العربية السعودية
+                        </li>
+                        <li>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                <polyline points="22,6 12,13 2,6"></polyline>
+                            </svg>
+                            info@etqan.com
+                        </li>
+                        <li>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                            </svg>
+                            0123456789
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>جميع الحقوق محفوظة &copy; إتقان 2025</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Files -->
+    <script src="js/company.js"></script>
+</body>
+</html>

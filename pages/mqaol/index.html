@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اتقان - المقاولين</title>
+    <link rel="stylesheet" href="css/index.css">
+    <script src="js/index.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+</head>
+<body>
+    <!-- الشريط العلوي -->
+    <nav class="top-navbar">
+        <div class="logo">
+            <!-- سيتم استخدام صورة ss.png للشعار -->
+            <img src="../../img/etqan-logo.png" alt="شعار اتقان" >
+            <h1>اتقان</h1>
+        </div>
+        
+        <div class="navbar-menu">
+            <a href="index.html" class="active">لوحة تحكم المقاول</a>
+            <a href="Projects.html">المشاريع</a>
+            <a href="wallet.html">المحفظة</a>
+            <a href="Profile.html">الملف الشخصي</a>
+            
+            <button class="theme-toggle" id="themeToggle">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- المحتوى الرئيسي -->
+    <div class="main-content">
+        <div class="page-header">
+            <h2>لوحة تحكم المقاول</h2>
+            <p>مرحباً بك في نظام إدارة مشاريعك</p>
+        </div>
+
+        <div class="stats-cards">
+            <div class="stat-card">
+                <i class="fas fa-tasks"></i>
+                <h3>المشاريع النشطة</h3>
+                <div class="value">12</div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-check-circle"></i>
+                <h3>المشاريع المكتملة</h3>
+                <div class="value">24</div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-money-bill-wave"></i>
+                <h3>الإيرادات الشهرية</h3>
+                <div class="value">45,000 دينار</div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-users"></i>
+                <h3>العملاء النشطين</h3>
+                <div class="value">8</div>
+            </div>
+        </div>
+
+        <div class="content-sections">
+            <div class="section">
+                <div class="section-header">
+                    <h3>المشاريع الحالية</h3>
+                    <a href="#">عرض الكل</a>
+                </div>
+                <div class="projects-grid">
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="../../img/etqan-logo.png" alt="مشروع فيلا" >
+                        </div>
+                        <div class="project-info">
+                            <h4>بناء فيلا - حي الروضة</h4>
+                            <p>بناء فيلا سكنية بمساحة 400 م² تتكون من دورين</p>
+                            <div class="project-status">
+                                <span class="status active">قيد التنفيذ</span>
+                                <span>65%</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="../../img/etqan-logo.png" alt="تطوير تجاري" >
+                        </div>
+                        <div class="project-info">
+                            <h4>تطوير مركز تجاري</h4>
+                            <p>تطوير مركز تجاري بمساحة 1200 م² في شمال الرياض</p>
+                            <div class="project-status">
+                                <span class="status pending">معلق</span>
+                                <span>30%</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="../../img/etqan-logo.png" alt="توسعة مسجد" >
+                        </div>
+                        <div class="project-info">
+                            <h4>توسعة مسجد الحي</h4>
+                            <p>توسعة مسجد الحي لاستيعاب 500 مصلي</p>
+                            <div class="project-status">
+                                <span class="status active">قيد التنفيذ</span>
+                                <span>80%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-header">
+                    <h3>الفواتير الحديثة</h3>
+                    <a href="#">عرض الكل</a>
+                </div>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>رقم الفاتورة</th>
+                                <th>العميل</th>
+                                <th>التاريخ</th>
+                                <th>المبلغ</th>
+                                <th>الحالة</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>INV-2023-045</td>
+                                <td>أحمد محمد</td>
+                                <td>15/10/2023</td>
+                                <td>85,000 دينار</td>
+                                <td><span class="status completed">مدفوعة</span></td>
+                                <td>
+                                    <button class="btn btn-outline">عرض</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>INV-2023-044</td>
+                                <td>شركة التقنية</td>
+                                <td>12/10/2023</td>
+                                <td>120,000 دينار</td>
+                                <td><span class="status pending">معلقة</span></td>
+                                <td>
+                                    <button class="btn btn-outline">عرض</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>INV-2023-043</td>
+                                <td>سالم الجهني</td>
+                                <td>08/10/2023</td>
+                                <td>45,500 دينار</td>
+                                <td><span class="status completed">مدفوعة</span></td>
+                                <td>
+                                    <button class="btn btn-outline">عرض</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>INV-2023-043</td>
+                                <td>سالم الجهني</td>
+                                <td>08/10/2023</td>
+                                <td>45,500 دينار</td>
+                                <td><span class="status completed">مدفوعة</span></td>
+                                <td>
+                                    <button class="btn btn-outline">عرض</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>INV-2023-043</td>
+                                <td>سالم الجهني</td>
+                                <td>08/10/2023</td>
+                                <td>45,500 دينار</td>
+                                <td><span class="status completed">مدفوعة</span></td>
+                                <td>
+                                    <button class="btn btn-outline">عرض</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>INV-2023-043</td>
+                                <td>سالم الجهني</td>
+                                <td>08/10/2023</td>
+                                <td>45,500 دينار</td>
+                                <td><span class="status completed">مدفوعة</span></td>
+                                <td>
+                                    <button class="btn btn-outline">عرض</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>INV-2023-042</td>
+                                <td>مؤسسة النهضة</td>
+                                <td>02/10/2023</td>
+                                <td>210,000 دينار</td>
+                                <td><span class="status active">جزئي</span></td>
+                                <td>
+                                    <button class="btn btn-outline">عرض</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+        <!-- نافذة الإشعارات (يمكن تطويرها أكثر) -->
+    <div id="notification" class="notification" style="display: none;">
+      <span id="notificationText"></span>
+      <button id="closeNotification">&times;</button>
+    </div>
+
+    <!-- تحميل CSS للخطوط العربية -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- إضافة وصف للوصولية -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "اتقان",
+      "description": "نظام إدارة مشاريع المقاولين",
+      "url": "https://etqan.com"
+    }
+    </script>
+</body>
+</html>

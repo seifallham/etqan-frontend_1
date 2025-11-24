@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المورد - منصة إتقان</title>
+    
+    <!-- ربط ملفات CSS -->
+    <link rel="stylesheet" href="css/supplier.css">
+    <link rel="stylesheet" href="css/supplier-responsive.css">
+    
+    <!-- خطوط Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- أيقونات Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+     <!-- شريط التنقل العلوي -->
+    <header class="supplier-header">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <a href="index.html" class="brand-link">
+                    <img src="../../img/etqan-logo.png" alt="شعار إتقان" class="logo">
+                    <span class="brand-text">إتقان</span>
+                </a>
+            </div>
+            
+            <ul class="nav-links">
+                <li><a href="index.html" class="active"><i class="fas fa-home"></i> الرئيسية</a></li>
+                <li><a href="orders.html"><i class="fas fa-clipboard-list"></i> الطلبات</a></li>
+                <li><a href="wallet.html"><i class="fas fa-wallet"></i> المحفظة</a></li>
+                <li><a href="profile.html"><i class="fas fa-user"></i> الملف الشخصي</a></li>
+            </ul>
+            
+            <div class="nav-actions">
+                <!-- زر وضع الليل -->
+                <button class="dark-mode-toggle" id="darkModeToggle" title="تبديل وضع الليل">
+                    <!-- <i class="fas fa-moon"></i>
+                    <i class="fas fa-sun"></i> -->
+                </button>
+                
+                <button class="notification-btn">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-count">3</span>
+                </button>
+                <div class="user-menu">
+                    <button class="user-btn">
+                        <img src="../../img/etqan-logo.png" alt="صورة المستخدم" class="user-avatar">
+                        <span>المورد أحمد</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="user-dropdown">
+                        <a href="profile.html"><i class="fas fa-user-edit"></i> تعديل الملف الشخصي</a>
+                        <a href="#"><i class="fas fa-cog"></i> الإعدادات</a>
+                        <a href="../login/login.html"><i class="fas fa-sign-out-alt"></i> تسجيل الخروج</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mobile-menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="supplier-main">
+        <div class="container">
+            <!-- قسم الترحيب والإحصائيات -->
+            <section class="welcome-section">
+                <div class="welcome-card">
+                    <h1>مرحباً بك، المورد أحمد</h1>
+                    <p>إليك نظرة عامة على نشاطك في منصة إتقان</p>
+                </div>
+                
+                <div class="stats-cards">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>15</h3>
+                            <p>الطلبات الجديدة</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-truck"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>8</h3>
+                            <p>قيد التجهيز</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>32</h3>
+                            <p>مكتملة هذا الشهر</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>5,740 دينار</h3>
+                            <p>إجمالي الأرباح</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- قسم الطلبات الحديثة -->
+            <section class="recent-orders">
+                <div class="section-header">
+                    <h2>الطلبات الحديثة</h2>
+                    <a href="orders.html" class="view-all">عرض الكل <i class="fas fa-arrow-left"></i></a>
+                </div>
+                
+                <div class="orders-table">
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>رقم الطلب</th>
+                                    <th>العميل</th>
+                                    <th>التاريخ</th>
+                                    <th>المبلغ</th>
+                                    <th>الحالة</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>#ORD-2023-0012</td>
+                                    <td>شركة التقنية المتطورة</td>
+                                    <td>15 نوفمبر 2023</td>
+                                    <td>1,250 دينار</td>
+                                    <td><span class="status pending">قيد الانتظار</span></td>
+                                    <td>
+                                        <button class="btn btn-primary">عرض التفاصيل</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>#ORD-2023-0011</td>
+                                    <td>مؤسسة البناء الحديث</td>
+                                    <td>14 نوفمبر 2023</td>
+                                    <td>3,450 دينار</td>
+                                    <td><span class="status processing">قيد التجهيز</span></td>
+                                    <td>
+                                        <button class="btn btn-primary">عرض التفاصيل</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>#ORD-2023-0010</td>
+                                    <td>أحمد محمد</td>
+                                    <td>13 نوفمبر 2023</td>
+                                    <td>850 دينار</td>
+                                    <td><span class="status completed">مكتمل</span></td>
+                                    <td>
+                                        <button class="btn btn-primary">عرض التفاصيل</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>#ORD-2023-0009</td>
+                                    <td>مكتب المهندس خالد</td>
+                                    <td>12 نوفمبر 2023</td>
+                                    <td>2,100 دينار</td>
+                                    <td><span class="status shipped">تم الشحن</span></td>
+                                    <td>
+                                        <button class="btn btn-primary">عرض التفاصيل</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- قسم المنتجات -->
+            <section class="products-section">
+                <div class="section-header">
+                    <h2>منتجاتي</h2>
+                    <button class="btn btn-success"><i class="fas fa-plus"></i> إضافة منتج جديد</button>
+                </div>
+                
+                <div class="products-grid">
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ7Ok9cA7YZjUjlb3H-TYlhy1vzJgwaHyej7g&s" alt="منتج 1">
+                        </div>
+                        <div class="product-info">
+                            <h3>أسمنت مقاوم للكبريتات</h3>
+                            <p class="product-category">مواد بناء</p>
+                            <div class="product-price">45 دينار / كيس</div>
+                            <div class="product-stock">المخزون: 120 كيس</div>
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn btn-outline"><i class="fas fa-edit"></i> تعديل</button>
+                            <button class="btn btn-outline"><i class="fas fa-chart-line"></i> الإحصائيات</button>
+                        </div>
+                    </div>
+                    
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQOJ1q_29dP-usH3q2MNMYPXMcIDy_Lttd99nw2q3FGyH9M_KS0T1enWJudo5ygDQx6Z5E&usqp=CAU" alt="منتج 2">
+                        </div>
+                        <div class="product-info">
+                            <h3>طوب أحمر عازل</h3>
+                            <p class="product-category">مواد بناء</p>
+                            <div class="product-price">1.2 دينار / قطعة</div>
+                            <div class="product-stock">المخزون: 5,000 قطعة</div>
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn btn-outline"><i class="fas fa-edit"></i> تعديل</button>
+                            <button class="btn btn-outline"><i class="fas fa-chart-line"></i> الإحصائيات</button>
+                        </div>
+                    </div>
+                    
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://www.kharmaco.com/media/5806/catalog/floors-12-1.png" alt="منتج 3">
+                        </div>
+                        <div class="product-info">
+                            <h3>بلاط سيراميك مقاس 60×60</h3>
+                            <p class="product-category">مواد تشطيب</p>
+                            <div class="product-price">85 دينار / المتر</div>
+                            <div class="product-stock">المخزون: 320 متر</div>
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn btn-outline"><i class="fas fa-edit"></i> تعديل</button>
+                            <button class="btn btn-outline"><i class="fas fa-chart-line"></i> الإحصائيات</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- التذييل -->
+    <footer class="supplier-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <img src="../../img/etqan-logo.png" alt="شعار إتقان">
+                    <p>منصة إتقان توفر حلولاً متكاملة لربط الموردين مع العملاء في قطاع البناء والتشييد</p>
+                </div>
+                
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>روابط سريعة</h4>
+                        <ul>
+                            <li><a href="index.html">الرئيسية</a></li>
+                            <li><a href="orders.html">الطلبات</a></li>
+                            <li><a href="wallet.html">المحفظة</a></li>
+                            <li><a href="profile.html">الملف الشخصي</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h4>الدعم</h4>
+                        <ul>
+                            <li><a href="#">الأسئلة الشائعة</a></li>
+                            <li><a href="#">الشروط والأحكام</a></li>
+                            <li><a href="#">سياسة الخصوصية</a></li>
+                            <li><a href="#">اتصل بنا</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h4>تابعنا</h4>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>جميع الحقوق محفوظة &copy; 2025 منصة إتقان</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ربط ملفات JavaScript -->
+    <script src="js/supplier.js"></script>
+</body>
+</html>

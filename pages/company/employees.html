@@ -1,0 +1,2166 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة الموظفين - إتقان</title>
+    
+    <!-- Company-specific CSS -->
+    <link rel="stylesheet" href="css/company.css">
+    <link rel="stylesheet" href="css/company-responsive.css">
+    
+    <style>
+        /* تنسيقات إضافية خاصة بصفحة الموظفين */
+        .employees-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-xl);
+        }
+        
+        .employees-actions {
+            display: flex;
+            gap: var(--spacing-md);
+        }
+        
+        .employees-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-2xl);
+        }
+        
+        .stat-card-employee {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius-lg);
+            padding: var(--spacing-lg);
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            text-align: center;
+            transition: transform 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .stat-card-employee::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 4px;
+            height: 100%;
+        }
+        
+        .stat-card-employee.total::before {
+            background-color: var(--primary-color);
+        }
+        
+        .stat-card-employee.active::before {
+            background-color: var(--success-color);
+        }
+        
+        .stat-card-employee.on-leave::before {
+            background-color: var(--warning-color);
+        }
+        
+        .stat-card-employee.remote::before {
+            background-color: var(--info-color);
+        }
+        
+        .stat-card-employee:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-icon-employee {
+            width: 60px;
+            height: 60px;
+            border-radius: var(--border-radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto var(--spacing-md);
+            color: white;
+        }
+        
+        .stat-icon-employee.total {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+        }
+        
+        .stat-icon-employee.active {
+            background: linear-gradient(135deg, var(--success-color), #059669);
+        }
+        
+        .stat-icon-employee.on-leave {
+            background: linear-gradient(135deg, var(--warning-color), #d97706);
+        }
+        
+        .stat-icon-employee.remote {
+            background: linear-gradient(135deg, var(--info-color), #0891b2);
+        }
+        
+        .stat-value-employee {
+            font-size: var(--font-size-2xl);
+            font-weight: 700;
+            margin-bottom: var(--spacing-sm);
+            color: var(--text-color);
+        }
+        
+        .stat-label-employee {
+            font-size: var(--font-size-lg);
+            color: var(--text-secondary);
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .stat-trend-employee {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--spacing-xs);
+            font-size: var(--font-size-sm);
+            font-weight: 500;
+        }
+        
+        .stat-trend-employee.positive {
+            color: var(--success-color);
+        }
+        
+        .stat-trend-employee.negative {
+            color: var(--error-color);
+        }
+        
+        /* قسم تصفية الموظفين */
+        .employees-filters {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius-lg);
+            padding: var(--spacing-lg);
+            margin-bottom: var(--spacing-xl);
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+        
+        .filter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--spacing-md);
+        }
+        
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-sm);
+        }
+        
+        .filter-label {
+            font-size: var(--font-size-sm);
+            font-weight: 600;
+            color: var(--text-color);
+        }
+        
+        .filter-select, .filter-input {
+            padding: var(--spacing-sm);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-size: var(--font-size-sm);
+        }
+        
+        .filter-actions {
+            display: flex;
+            gap: var(--spacing-sm);
+            align-items: flex-end;
+        }
+        
+        .btn-filter {
+            padding: var(--spacing-sm) var(--spacing-md);
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-size: var(--font-size-sm);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-filter:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        .btn-filter.secondary {
+            background-color: var(--bg-secondary);
+            color: var(--text-color);
+        }
+        
+        /* جدول الموظفين */
+        .employees-table-container {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            margin-bottom: var(--spacing-2xl);
+        }
+        
+        .table-actions {
+            padding: var(--spacing-lg);
+            border-bottom: 1px solid var(--border-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .search-box {
+            position: relative;
+            width: 300px;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: var(--spacing-sm) var(--spacing-md) var(--spacing-sm) 40px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-size: var(--font-size-sm);
+        }
+        
+        .search-icon {
+            position: absolute;
+            right: var(--spacing-md);
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+        }
+        
+        .bulk-actions {
+            display: flex;
+            gap: var(--spacing-sm);
+            align-items: center;
+        }
+        
+        .employees-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .table-header {
+            display: grid;
+            grid-template-columns: 50px 1fr 1.2fr 1fr 1fr 1fr 1fr 120px;
+            background-color: var(--bg-secondary);
+            padding: var(--spacing-md);
+            font-weight: 600;
+            font-size: var(--font-size-sm);
+            border-bottom: 1px solid var(--border-light);
+        }
+        
+        .table-row {
+            display: grid;
+            grid-template-columns: 50px 1fr 1.2fr 1fr 1fr 1fr 1fr 120px;
+            padding: var(--spacing-md);
+            border-bottom: 1px solid var(--border-light);
+            transition: background-color 0.2s ease;
+        }
+        
+        .table-row:hover {
+            background-color: var(--bg-secondary);
+        }
+        
+        .table-row:last-child {
+            border-bottom: none;
+        }
+        
+        .table-cell {
+            display: flex;
+            align-items: center;
+            font-size: var(--font-size-sm);
+        }
+        
+        .employee-info {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+        
+        .employee-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            overflow: hidden;
+        }
+        
+        .employee-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .employee-details {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .employee-name {
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+        
+        .employee-position {
+            font-size: var(--font-size-xs);
+            color: var(--text-secondary);
+        }
+        
+        .department-badge {
+            padding: var(--spacing-xs) var(--spacing-sm);
+            border-radius: 20px;
+            font-size: var(--font-size-xs);
+            font-weight: 500;
+            background-color: var(--bg-secondary);
+            color: var(--text-color);
+        }
+        
+        .department-badge.development {
+            background-color: rgba(37, 99, 235, 0.1);
+            color: var(--primary-color);
+        }
+        
+        .department-badge.design {
+            background-color: rgba(245, 158, 11, 0.1);
+            color: #d97706;
+        }
+        
+        .department-badge.marketing {
+            background-color: rgba(16, 185, 129, 0.1);
+            color: #059669;
+        }
+        
+        .department-badge.management {
+            background-color: rgba(139, 92, 246, 0.1);
+            color: #7c3aed;
+        }
+        
+        .status-badge {
+            padding: var(--spacing-xs) var(--spacing-sm);
+            border-radius: 20px;
+            font-size: var(--font-size-xs);
+            font-weight: 500;
+        }
+        
+        .status-badge.active {
+            background-color: rgba(16, 185, 129, 0.1);
+            color: #059669;
+        }
+        
+        .status-badge.on-leave {
+            background-color: rgba(245, 158, 11, 0.1);
+            color: #d97706;
+        }
+        
+        .status-badge.remote {
+            background-color: rgba(59, 130, 246, 0.1);
+            color: var(--primary-color);
+        }
+        
+        .status-badge.inactive {
+            background-color: rgba(107, 114, 128, 0.1);
+            color: #6b7280;
+        }
+        
+        .rating-stars {
+            display: flex;
+            gap: 2px;
+        }
+        
+        .star {
+            color: var(--text-muted);
+        }
+        
+        .star.filled {
+            color: #f59e0b;
+        }
+        
+        .progress-container {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+        
+        .progress-bar {
+            width: 80px;
+            height: 6px;
+            background-color: var(--bg-tertiary);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(to right, var(--primary-color), var(--primary-light));
+            border-radius: 3px;
+        }
+        
+        .progress-text {
+            font-size: var(--font-size-xs);
+            color: var(--text-secondary);
+            min-width: 30px;
+        }
+        
+        .action-dropdown {
+            position: relative;
+        }
+        
+        .action-btn {
+            padding: var(--spacing-xs) var(--spacing-sm);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-size: var(--font-size-xs);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+        }
+        
+        .action-btn:hover {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+        
+        .action-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-lg);
+            z-index: 10;
+            min-width: 150px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+        }
+        
+        .action-menu.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        .action-menu-item {
+            display: block;
+            width: 100%;
+            padding: var(--spacing-sm) var(--spacing-md);
+            text-align: right;
+            background: none;
+            border: none;
+            color: var(--text-color);
+            cursor: pointer;
+            font-size: var(--font-size-sm);
+            transition: background-color 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+        
+        .action-menu-item:hover {
+            background-color: var(--bg-secondary);
+        }
+        
+        .action-menu-item.view {
+            color: var(--primary-color);
+        }
+        
+        .action-menu-item.edit {
+            color: var(--info-color);
+        }
+        
+        .action-menu-item.delete {
+            color: var(--error-color);
+        }
+        
+        .table-footer {
+            padding: var(--spacing-lg);
+            border-top: 1px solid var(--border-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .pagination {
+            display: flex;
+            gap: var(--spacing-xs);
+        }
+        
+        .pagination-btn {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .pagination-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+        
+        .pagination-btn:hover:not(.active) {
+            background-color: var(--bg-secondary);
+        }
+        
+        .table-info {
+            font-size: var(--font-size-sm);
+            color: var(--text-secondary);
+        }
+        
+        /* قسم إضافة موظف جديد */
+        .add-employee-section {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius-xl);
+            padding: var(--spacing-xl);
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            margin-bottom: var(--spacing-2xl);
+        }
+        
+        .add-employee-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .add-employee-header h2 {
+            font-size: var(--font-size-xl);
+            font-weight: 600;
+            color: var(--text-color);
+        }
+        
+        .add-employee-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-lg);
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-sm);
+        }
+        
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+        
+        .form-label {
+            font-size: var(--font-size-sm);
+            font-weight: 600;
+            color: var(--text-color);
+        }
+        
+        .form-input, .form-select, .form-textarea {
+            padding: var(--spacing-md);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-size: var(--font-size-sm);
+            transition: border-color 0.3s ease;
+        }
+        
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+        
+        .form-textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .form-actions {
+            grid-column: 1 / -1;
+            display: flex;
+            justify-content: flex-end;
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-lg);
+        }
+        
+        /* نافذة تفاصيل الموظف */
+        .employee-modal {
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .employee-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .modal-content {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius-xl);
+            width: 90%;
+            max-width: 900px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .modal-header {
+            padding: var(--spacing-xl);
+            border-bottom: 1px solid var(--border-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-title {
+            font-size: var(--font-size-xl);
+            font-weight: 600;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: var(--font-size-xl);
+            cursor: pointer;
+            color: var(--text-secondary);
+            transition: color 0.3s ease;
+        }
+        
+        .close-modal:hover {
+            color: var(--error-color);
+        }
+        
+        .modal-body {
+            padding: var(--spacing-xl);
+        }
+        
+        .employee-details-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: var(--spacing-xl);
+        }
+        
+        .employee-profile {
+            text-align: center;
+        }
+        
+        .employee-avatar-large {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin: 0 auto var(--spacing-lg);
+            border: 4px solid var(--border-color);
+        }
+        
+        .employee-avatar-large img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .employee-name-large {
+            font-size: var(--font-size-xl);
+            font-weight: 700;
+            margin-bottom: var(--spacing-xs);
+        }
+        
+        .employee-position-large {
+            font-size: var(--font-size-lg);
+            color: var(--text-secondary);
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .employee-status-large {
+            display: inline-block;
+            padding: var(--spacing-xs) var(--spacing-md);
+            border-radius: 20px;
+            font-size: var(--font-size-sm);
+            font-weight: 500;
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .employee-contact {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-md);
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+        
+        .contact-icon {
+            width: 20px;
+            height: 20px;
+            color: var(--text-secondary);
+        }
+        
+        .detail-section {
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .detail-section h3 {
+            font-size: var(--font-size-lg);
+            margin-bottom: var(--spacing-md);
+            color: var(--text-color);
+            font-weight: 600;
+        }
+        
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: var(--spacing-sm);
+            padding-bottom: var(--spacing-sm);
+            border-bottom: 1px solid var(--border-light);
+        }
+        
+        .detail-label {
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+        
+        .detail-value {
+            color: var(--text-color);
+            font-weight: 600;
+        }
+        
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--spacing-sm);
+        }
+        
+        .skill-tag {
+            padding: var(--spacing-xs) var(--spacing-sm);
+            background-color: var(--bg-secondary);
+            border-radius: 20px;
+            font-size: var(--font-size-xs);
+            color: var(--text-color);
+        }
+        
+        .performance-metrics {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-lg);
+        }
+        
+        .metric-card {
+            background-color: var(--bg-secondary);
+            border-radius: var(--border-radius);
+            padding: var(--spacing-md);
+            text-align: center;
+        }
+        
+        .metric-value {
+            font-size: var(--font-size-xl);
+            font-weight: 700;
+            margin-bottom: var(--spacing-xs);
+            color: var(--text-color);
+        }
+        
+        .metric-label {
+            font-size: var(--font-size-sm);
+            color: var(--text-secondary);
+        }
+        
+        .modal-footer {
+            padding: var(--spacing-xl);
+            border-top: 1px solid var(--border-light);
+            display: flex;
+            justify-content: flex-end;
+            gap: var(--spacing-md);
+        }
+        
+        /* التجاوب */
+        @media (max-width: 1024px) {
+            .employee-details-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .table-header,
+            .table-row {
+                grid-template-columns: 50px 1fr 1.2fr 1fr 1fr 120px;
+            }
+            
+            .table-header .table-cell:nth-child(5),
+            .table-header .table-cell:nth-child(6),
+            .table-row .table-cell:nth-child(5),
+            .table-row .table-cell:nth-child(6) {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .employees-header {
+                flex-direction: column;
+                gap: var(--spacing-md);
+                align-items: flex-start;
+            }
+            
+            .employees-actions {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .table-actions {
+                flex-direction: column;
+                gap: var(--spacing-md);
+                align-items: stretch;
+            }
+            
+            .search-box {
+                width: 100%;
+            }
+            
+            .filter-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .add-employee-form {
+                grid-template-columns: 1fr;
+            }
+            
+            .table-header,
+            .table-row {
+                grid-template-columns: 40px 1fr 1fr 80px;
+            }
+            
+            .table-header .table-cell:nth-child(3),
+            .table-header .table-cell:nth-child(4),
+            .table-row .table-cell:nth-child(3),
+            .table-row .table-cell:nth-child(4) {
+                display: none;
+            }
+            
+            .table-footer {
+                flex-direction: column;
+                gap: var(--spacing-md);
+                align-items: center;
+            }
+            
+            .performance-metrics {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .employees-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .table-header,
+            .table-row {
+                grid-template-columns: 30px 1fr 70px;
+            }
+            
+            .table-header .table-cell:nth-child(2),
+            .table-row .table-cell:nth-child(2) {
+                display: none;
+            }
+            
+            .employee-info {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: var(--spacing-xs);
+            }
+            
+            .modal-content {
+                width: 95%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="company-header">
+        <div class="header-container">
+            <div class="logo">
+                <a href="index.html" class="logo-link">
+                    <img src="../../img/etqan-logo.png" alt="شعار إتقان">
+                    <span class="logo-text">إتقان</span>
+                </a>
+            </div>
+            
+            <nav class="company-nav">
+                <ul class="nav-list">
+                    <li><a href="index.html">الرئيسية</a></li>
+                    <li><a href="orders.html">الطلبات</a></li>
+                    <li><a href="services.html">الخدمات</a></li>
+                    <li><a href="employees.html" class="active">الموظفين</a></li>
+                    <li><a href="reports.html">التقارير</a></li>
+                    <li><a href="wallet.html">المحفظة</a></li>
+                    <li><a href="profile.html">الملف الشخصي</a></li>
+                </ul>
+            </nav>
+            
+            <div class="user-actions">
+                <!-- زر الإشعارات -->
+                <div class="notification-wrapper">
+                    <button class="notification-btn" id="notificationBtn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                        </svg>
+                        <span class="notification-badge">3</span>
+                    </button>
+                </div>
+                
+                <!-- زر الوضع الليلي -->
+                <button class="dark-mode-toggle" id="darkModeToggle">
+                    <span class="dark-mode-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                    </span>
+                    <span class="light-mode-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <line x1="12" y1="1" x2="12" y2="3"></line>
+                            <line x1="12" y1="21" x2="12" y2="23"></line>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                            <line x1="1" y1="12" x2="3" y2="12"></line>
+                            <line x1="21" y1="12" x2="23" y2="12"></line>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                        </svg>
+                    </span>
+                </button>
+                
+                <!-- معلومات المستخدم -->
+                <div class="user-info">
+                    <div class="user-details">
+                        <span class="user-name">شركة التقنية المتطورة</span>
+                        <span class="user-role">حساب شركة</span>
+                    </div>
+                    <div class="user-avatar">
+                        <img src="../../img/etqan-logo.png" alt="صورة المستخدم">
+                    </div>
+                </div>
+                
+                <!-- قائمة المستخدم -->
+                <div class="user-menu-wrapper">
+                    <button class="user-menu-toggle" id="userMenuToggle">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="mobile-menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="company-dashboard">
+        <div class="dashboard-container">
+            <!-- Page Header -->
+            <section class="welcome-section">
+                <div class="welcome-content">
+                    <h1>إدارة الموظفين</h1>
+                    <p>عرض وإدارة فريق العمل والموظفين في الشركة</p>
+                </div>
+                <div class="welcome-actions">
+                    <button class="btn btn-primary" id="addEmployeeBtn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                        </svg>
+                        إضافة موظف جديد
+                    </button>
+                    <button class="btn btn-secondary">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        تصدير البيانات
+                    </button>
+                </div>
+            </section>
+            
+            <!-- Employees Statistics -->
+            <section class="employees-stats">
+                <div class="stat-card-employee total">
+                    <div class="stat-icon-employee total">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                    </div>
+                    <div class="stat-value-employee">24</div>
+                    <div class="stat-label-employee">إجمالي الموظفين</div>
+                    <div class="stat-trend-employee positive">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+                            <polyline points="17 6 23 6 23 12"></polyline>
+                        </svg>
+                        <span>8% زيادة</span>
+                    </div>
+                </div>
+                
+                <div class="stat-card-employee active">
+                    <div class="stat-icon-employee active">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                        </svg>
+                    </div>
+                    <div class="stat-value-employee">20</div>
+                    <div class="stat-label-employee">موظفين نشطين</div>
+                    <div class="stat-trend-employee positive">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+                            <polyline points="17 6 23 6 23 12"></polyline>
+                        </svg>
+                        <span>5% زيادة</span>
+                    </div>
+                </div>
+                
+                <div class="stat-card-employee on-leave">
+                    <div class="stat-icon-employee on-leave">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12 6 12 12 16 14"></polyline>
+                        </svg>
+                    </div>
+                    <div class="stat-value-employee">3</div>
+                    <div class="stat-label-employee">في إجازة</div>
+                    <div class="stat-trend-employee negative">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="23 18 13.5 8.5 8.5 13.5 1 6"></polyline>
+                            <polyline points="17 18 23 18 23 12"></polyline>
+                        </svg>
+                        <span>2% انخفاض</span>
+                    </div>
+                </div>
+                
+                <div class="stat-card-employee remote">
+                    <div class="stat-icon-employee remote">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                            <line x1="8" y1="21" x2="16" y2="21"></line>
+                            <line x1="12" y1="17" x2="12" y2="21"></line>
+                        </svg>
+                    </div>
+                    <div class="stat-value-employee">8</div>
+                    <div class="stat-label-employee">يعملون عن بُعد</div>
+                    <div class="stat-trend-employee positive">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+                            <polyline points="17 6 23 6 23 12"></polyline>
+                        </svg>
+                        <span>12% زيادة</span>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Filters Section -->
+            <section class="employees-filters">
+                <div class="filter-grid">
+                    <div class="filter-group">
+                        <label class="filter-label">القسم</label>
+                        <select class="filter-select" id="departmentFilter">
+                            <option value="">جميع الأقسام</option>
+                            <option value="development">التطوير</option>
+                            <option value="design">التصميم</option>
+                            <option value="marketing">التسويق</option>
+                            <option value="management">الإدارة</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label class="filter-label">الحالة</label>
+                        <select class="filter-select" id="statusFilter">
+                            <option value="">جميع الحالات</option>
+                            <option value="active">نشط</option>
+                            <option value="on-leave">في إجازة</option>
+                            <option value="remote">عن بُعد</option>
+                            <option value="inactive">غير نشط</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label class="filter-label">المسمى الوظيفي</label>
+                        <select class="filter-select" id="positionFilter">
+                            <option value="">جميع المسميات</option>
+                            <option value="developer">مطور</option>
+                            <option value="designer">مصمم</option>
+                            <option value="manager">مدير</option>
+                            <option value="marketer">مسوق</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-actions">
+                        <button class="btn-filter" id="applyFilters">تطبيق الفلاتر</button>
+                        <button class="btn-filter secondary" id="resetFilters">إعادة تعيين</button>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Employees Table -->
+            <section class="employees-table-container">
+                <div class="table-actions">
+                    <div class="search-box">
+                        <input type="text" class="search-input" placeholder="ابحث في الموظفين...">
+                        <span class="search-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
+                        </span>
+                    </div>
+                    
+                    <div class="bulk-actions">
+                        <select class="filter-select">
+                            <option value="">إجراء جماعي</option>
+                            <option value="change-department">تغيير القسم</option>
+                            <option value="change-status">تغيير الحالة</option>
+                            <option value="send-email">إرسال بريد إلكتروني</option>
+                        </select>
+                        <button class="btn-filter">تطبيق</button>
+                    </div>
+                </div>
+                
+                <div class="employees-table">
+                    <div class="table-header">
+                        <div class="table-cell">
+                            <input type="checkbox" id="selectAll">
+                        </div>
+                        <div class="table-cell">الموظف</div>
+                        <div class="table-cell">القسم</div>
+                        <div class="table-cell">المسمى الوظيفي</div>
+                        <div class="table-cell">الحالة</div>
+                        <div class="table-cell">التقييم</div>
+                        <div class="table-cell">معدل الإنجاز</div>
+                        <div class="table-cell">الإجراءات</div>
+                    </div>
+                    
+                    <!-- Employee Row 1 -->
+                    <div class="table-row">
+                        <div class="table-cell">
+                            <input type="checkbox" class="employee-checkbox">
+                        </div>
+                        <div class="table-cell">
+                            <div class="employee-info">
+                                <div class="employee-avatar">
+                                    <img src="../../img/etqan-logo.png" alt="صورة الموظف">
+                                </div>
+                                <div class="employee-details">
+                                    <div class="employee-name">أحمد العلي</div>
+                                    <div class="employee-position">مطور ويب أول</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="table-cell">
+                            <span class="department-badge development">التطوير</span>
+                        </div>
+                        <div class="table-cell">مطور ويب</div>
+                        <div class="table-cell">
+                            <span class="status-badge active">نشط</span>
+                        </div>
+                        <div class="table-cell">
+                            <div class="rating-stars">
+                                <span class="star filled">★</span>
+                                <span class="star filled">★</span>
+                                <span class="star filled">★</span>
+                                <span class="star filled">★</span>
+                                <span class="star">★</span>
+                            </div>
+                        </div>
+                        <div class="table-cell">
+                            <div class="progress-container">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 85%"></div>
+                                </div>
+                                <span class="progress-text">85%</span>
+                            </div>
+                        </div>
+                        <div class="table-cell">
+                            <div class="action-dropdown">
+                                <button class="action-btn" data-employee="1">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="12" cy="12" r="1"></circle>
+                                        <circle cx="12" cy="5" r="1"></circle>
+                                        <circle cx="12" cy="19" r="1"></circle>
+                                    </svg>
+                                    إجراءات
+                                </button>
+                                <div class="action-menu">
+                                    <button class="action-menu-item view" data-employee="1">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                            <circle cx="12" cy="12" r="3"></circle>
+                                        </svg>
+                                        عرض التفاصيل
+                                    </button>
+                                    <button class="action-menu-item edit" data-employee="1">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M12 20h9"></path>
+                                            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                                        </svg>
+                                        تعديل البيانات
+                                    </button>
+                                    <button class="action-menu-item delete" data-employee="1">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <polyline points="3 6 5 6 21 6"></polyline>
+                                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                                        </svg>
+                                        حذف الموظف
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Employee Row 2 -->
+                    <div class="table-row">
+                        <div class="table-cell">
+                            <input type="checkbox" class="employee-checkbox">
+                        </div>
+                        <div class="table-cell">
+                            <div class="employee-info">
+                                <div class="employee-avatar">
+                                    <img src="../../img/etqan-logo.png" alt="صورة الموظف">
+                                </div>
+                                <div class="employee-details">
+                                    <div class="employee-name">سلمى الحربي</div>
+                                    <div class="employee-position">مصممة واجهات</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="table-cell">
+                            <span class="department-badge design">التصميم</span>
+                        </div>
+                        <div class="table-cell">مصمم واجهات</div>
+                        <div class="table-cell">
+                            <span class="status-badge remote">عن بُعد</span>
+                        </div>
+                        <div class="table-cell">
+                            <div class="rating-stars">
+                                <span class="star filled">★</span>
+                                <span class="star filled">★</span>
+                                <span class="star filled">★</span>
+                                <span class="star filled">★</span>
+                                <span class="star filled">★</span>
+                            </div>
+                        </div>
+                        <div class="table-cell">
+                            <div class="progress-container">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 92%"></div>
+                                </div>
+                                <span class="progress-text">92%</span>
+                            </div>
+                        </div>
+                        <div class="table-cell">
+                            <div class="action-dropdown">
+                                <button class="action-btn" data-employee="2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="12" cy="12" r="1"></circle>
+                                        <circle cx="12" cy="5" r="1"></circle>
+                                        <circle cx="12" cy="19" r="1"></circle>
+                                    </svg>
+                                    إجراءات
+                                </button>
+                                <div class="action-menu">
+                                    <button class="action-menu-item view" data-employee="2">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                            <circle cx="12" cy="12" r="3"></circle>
+                                        </svg>
+                                        عرض التفاصيل
+                                    </button>
+                                    <button class="action-menu-item edit" data-employee="2">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M12 20h9"></path>
+                                            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                                        </svg>
+                                        تعديل البيانات
+                                    </button>
+                                    <button class="action-menu-item delete" data-employee="2">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <polyline points="3 6 5 6 21 6"></polyline>
+                                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                                        </svg>
+                                        حذف الموظف
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Employee Row 3 -->
+                    <div class="table-row">
+                        <div class="table-cell">
+                            <input type="checkbox" class="employee-checkbox">
+                        </div>
+                        <div class="table-cell">
+                            <div class="employee-info">
+                                <div class="employee-avatar">
+                                    <img src="../../img/etqan-logo.png" alt="صورة الموظف">
+                                </div>
+                                <div class="employee-details">
+                                    <div class="employee-name">محمد الشمري</div>
+                                    <div class="employee-position">مدير مشاريع</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="table-cell">
+                            <span class="department-badge management">الإدارة</span>
+                        </div>
+                        <div class="table-cell">مدير مشاريع</div>
+                        <div class="table-cell">
+                            <span class="status-badge active">نشط</span>
+                        </div>
+                        <div class="table-cell">
+                            <div class="rating-stars">
+                                <span class="star filled">★</span>
+                                <span class="star filled">★</span>
+                                <span class="star filled">★</span>
+                                <span class="star filled">★</span>
+                                <span class="star">★</span>
+                            </div>
+                        </div>
+                        <div class="table-cell">
+                            <div class="progress-container">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 78%"></div>
+                                </div>
+                                <span class="progress-text">78%</span>
+                            </div>
+                        </div>
+                        <div class="table-cell">
+                            <div class="action-dropdown">
+                                <button class="action-btn" data-employee="3">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="12" cy="12" r="1"></circle>
+                                        <circle cx="12" cy="5" r="1"></circle>
+                                        <circle cx="12" cy="19" r="1"></circle>
+                                    </svg>
+                                    إجراءات
+                                </button>
+                                <div class="action-menu">
+                                    <button class="action-menu-item view" data-employee="3">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                            <circle cx="12" cy="12" r="3"></circle>
+                                        </svg>
+                                        عرض التفاصيل
+                                    </button>
+                                    <button class="action-menu-item edit" data-employee="3">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M12 20h9"></path>
+                                            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                                        </svg>
+                                        تعديل البيانات
+                                    </button>
+                                    <button class="action-menu-item delete" data-employee="3">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <polyline points="3 6 5 6 21 6"></polyline>
+                                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                                        </svg>
+                                        حذف الموظف
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Employee Row 4 -->
+                    <div class="table-row">
+                        <div class="table-cell">
+                            <input type="checkbox" class="employee-checkbox">
+                        </div>
+                        <div class="table-cell">
+                            <div class="employee-info">
+                                <div class="employee-avatar">
+                                    <img src="../../img/etqan-logo.png" alt="صورة الموظف">
+                                </div>
+                                <div class="employee-details">
+                                    <div class="employee-name">فاطمة القاضي</div>
+                                    <div class="employee-position">مطورة تطبيقات</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="table-cell">
+                            <span class="department-badge development">التطوير</span>
+                        </div>
+                        <div class="table-cell">مطور تطبيقات</div>
+                        <div class="table-cell">
+                            <span class="status-badge on-leave">في إجازة</span>
+                        </div>
+                        <div class="table-cell">
+                            <div class="rating-stars">
+                                <span class="star filled">★</span>
+                                <span class="star filled">★</span>
+                                <span class="star filled">★</span>
+                                <span class="star filled">★</span>
+                                <span class="star">★</span>
+                            </div>
+                        </div>
+                        <div class="table-cell">
+                            <div class="progress-container">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 88%"></div>
+                                </div>
+                                <span class="progress-text">88%</span>
+                            </div>
+                        </div>
+                        <div class="table-cell">
+                            <div class="action-dropdown">
+                                <button class="action-btn" data-employee="4">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="12" cy="12" r="1"></circle>
+                                        <circle cx="12" cy="5" r="1"></circle>
+                                        <circle cx="12" cy="19" r="1"></circle>
+                                    </svg>
+                                    إجراءات
+                                </button>
+                                <div class="action-menu">
+                                    <button class="action-menu-item view" data-employee="4">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                            <circle cx="12" cy="12" r="3"></circle>
+                                        </svg>
+                                        عرض التفاصيل
+                                    </button>
+                                    <button class="action-menu-item edit" data-employee="4">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M12 20h9"></path>
+                                            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                                        </svg>
+                                        تعديل البيانات
+                                    </button>
+                                    <button class="action-menu-item delete" data-employee="4">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <polyline points="3 6 5 6 21 6"></polyline>
+                                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                                        </svg>
+                                        حذف الموظف
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Employee Row 5 -->
+                    <div class="table-row">
+                        <div class="table-cell">
+                            <input type="checkbox" class="employee-checkbox">
+                        </div>
+                        <div class="table-cell">
+                            <div class="employee-info">
+                                <div class="employee-avatar">
+                                    <img src="../../img/etqan-logo.png" alt="صورة الموظف">
+                                </div>
+                                <div class="employee-details">
+                                    <div class="employee-name">خالد السعدي</div>
+                                    <div class="employee-position">مسوق إلكتروني</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="table-cell">
+                            <span class="department-badge marketing">التسويق</span>
+                        </div>
+                        <div class="table-cell">مسوق إلكتروني</div>
+                        <div class="table-cell">
+                            <span class="status-badge active">نشط</span>
+                        </div>
+                        <div class="table-cell">
+                            <div class="rating-stars">
+                                <span class="star filled">★</span>
+                                <span class="star filled">★</span>
+                                <span class="star filled">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                            </div>
+                        </div>
+                        <div class="table-cell">
+                            <div class="progress-container">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 72%"></div>
+                                </div>
+                                <span class="progress-text">72%</span>
+                            </div>
+                        </div>
+                        <div class="table-cell">
+                            <div class="action-dropdown">
+                                <button class="action-btn" data-employee="5">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="12" cy="12" r="1"></circle>
+                                        <circle cx="12" cy="5" r="1"></circle>
+                                        <circle cx="12" cy="19" r="1"></circle>
+                                    </svg>
+                                    إجراءات
+                                </button>
+                                <div class="action-menu">
+                                    <button class="action-menu-item view" data-employee="5">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                            <circle cx="12" cy="12" r="3"></circle>
+                                        </svg>
+                                        عرض التفاصيل
+                                    </button>
+                                    <button class="action-menu-item edit" data-employee="5">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M12 20h9"></path>
+                                            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                                        </svg>
+                                        تعديل البيانات
+                                    </button>
+                                    <button class="action-menu-item delete" data-employee="5">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <polyline points="3 6 5 6 21 6"></polyline>
+                                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                                        </svg>
+                                        حذف الموظف
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="table-footer">
+                    <div class="table-info">
+                        عرض 1-5 من 24 موظف
+                    </div>
+                    
+                    <div class="pagination">
+                        <button class="pagination-btn">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="15 18 9 12 15 6"></polyline>
+                            </svg>
+                        </button>
+                        <button class="pagination-btn active">1</button>
+                        <button class="pagination-btn">2</button>
+                        <button class="pagination-btn">3</button>
+                        <button class="pagination-btn">4</button>
+                        <button class="pagination-btn">5</button>
+                        <button class="pagination-btn">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="9 18 15 12 9 6"></polyline>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Add Employee Section -->
+            <section class="add-employee-section" id="addEmployeeSection" style="display: none;">
+                <div class="add-employee-header">
+                    <h2>إضافة موظف جديد</h2>
+                    <button class="close-modal" id="closeAddEmployee">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+                
+                <form class="add-employee-form" id="addEmployeeForm">
+                    <div class="form-group">
+                        <label class="form-label">الاسم الكامل</label>
+                        <input type="text" class="form-input" placeholder="أدخل الاسم الكامل" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">البريد الإلكتروني</label>
+                        <input type="email" class="form-input" placeholder="أدخل البريد الإلكتروني" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">رقم الهاتف</label>
+                        <input type="tel" class="form-input" placeholder="أدخل رقم الهاتف" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">القسم</label>
+                        <select class="form-select" required>
+                            <option value="">اختر القسم</option>
+                            <option value="development">التطوير</option>
+                            <option value="design">التصميم</option>
+                            <option value="marketing">التسويق</option>
+                            <option value="management">الإدارة</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">المسمى الوظيفي</label>
+                        <input type="text" class="form-input" placeholder="أدخل المسمى الوظيفي" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">الحالة</label>
+                        <select class="form-select" required>
+                            <option value="">اختر الحالة</option>
+                            <option value="active">نشط</option>
+                            <option value="on-leave">في إجازة</option>
+                            <option value="remote">عن بُعد</option>
+                            <option value="inactive">غير نشط</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group full-width">
+                        <label class="form-label">المهارات</label>
+                        <textarea class="form-textarea" placeholder="أدخل المهارات (كل مهارة في سطر)" required></textarea>
+                    </div>
+                    
+                    <div class="form-group full-width">
+                        <label class="form-label">ملاحظات</label>
+                        <textarea class="form-textarea" placeholder="أدخل أي ملاحظات إضافية"></textarea>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" id="cancelAddEmployee">إلغاء</button>
+                        <button type="submit" class="btn btn-primary">إضافة الموظف</button>
+                    </div>
+                </form>
+            </section>
+        </div>
+    </main>
+
+    <!-- Employee Details Modal -->
+    <div class="employee-modal" id="employeeModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">تفاصيل الموظف</h2>
+                <button class="close-modal" id="closeEmployeeModal">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            
+            <div class="modal-body">
+                <div class="employee-details-content">
+                    <!-- سيتم تعبئة المحتوى ديناميكيًا بواسطة JavaScript -->
+                </div>
+            </div>
+            
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="closeEmployeeModalBtn">إغلاق</button>
+                <button class="btn btn-primary">تعديل البيانات</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Section -->
+    <footer class="company-footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="../../img/etqan-logo.png" alt="شعار إتقان">
+                        <span class="footer-logo-text">إتقان</span>
+                    </div>
+                    <p>منصة إتقان تهدف إلى ربط الشركات بمقدمي الخدمات بكل كفاءة واحترافية</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                                <rect x="2" y="9" width="4" height="12"></rect>
+                                <circle cx="4" cy="4" r="2"></circle>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>روابط سريعة</h3>
+                    <ul>
+                        <li><a href="../../index.html">الصفحة الرئيسية</a></li>
+                        <li><a href="#">عن إتقان</a></li>
+                        <li><a href="#">الأسعار</a></li>
+                        <li><a href="#">المدونة</a></li>
+                        <li><a href="#">الشروط والأحكام</a></li>
+                        <li><a href="#">سياسة الخصوصية</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>الخدمات</h3>
+                    <ul>
+                        <li><a href="#">تطوير الويب</a></li>
+                        <li><a href="#">تطبيقات الجوال</a></li>
+                        <li><a href="#">التسويق الإلكتروني</a></li>
+                        <li><a href="#">استشارات تقنية</a></li>
+                        <li><a href="#">تصميم الجرافيك</a></li>
+                        <li><a href="#">خدمات السحابة</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>اتصل بنا</h3>
+                    <ul class="contact-info">
+                        <li>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                            الرياض، المملكة العربية السعودية
+                        </li>
+                        <li>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                <polyline points="22,6 12,13 2,6"></polyline>
+                            </svg>
+                            info@etqan.com
+                        </li>
+                        <li>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                            </svg>
+                            0123456789
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+           <p>جميع الحقوق محفوظة &copy; إتقان 2025</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Files -->
+    <script src="js/company.js"></script>
+    
+    <script>
+        // JavaScript خاص بصفحة الموظفين
+        document.addEventListener('DOMContentLoaded', function() {
+            // إظهار/إخفاء قسم إضافة موظف جديد
+            const addEmployeeBtn = document.getElementById('addEmployeeBtn');
+            const addEmployeeSection = document.getElementById('addEmployeeSection');
+            const closeAddEmployee = document.getElementById('closeAddEmployee');
+            const cancelAddEmployee = document.getElementById('cancelAddEmployee');
+            const addEmployeeForm = document.getElementById('addEmployeeForm');
+            
+            if (addEmployeeBtn) {
+                addEmployeeBtn.addEventListener('click', function() {
+                    addEmployeeSection.style.display = 'block';
+                    addEmployeeSection.scrollIntoView({ behavior: 'smooth' });
+                });
+            }
+            
+            if (closeAddEmployee) {
+                closeAddEmployee.addEventListener('click', function() {
+                    addEmployeeSection.style.display = 'none';
+                });
+            }
+            
+            if (cancelAddEmployee) {
+                cancelAddEmployee.addEventListener('click', function() {
+                    addEmployeeSection.style.display = 'none';
+                });
+            }
+            
+            if (addEmployeeForm) {
+                addEmployeeForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    // محاكاة إضافة الموظف
+                    alert('تم إضافة الموظف بنجاح!');
+                    addEmployeeSection.style.display = 'none';
+                    addEmployeeForm.reset();
+                    
+                    // في التطبيق الحقيقي، سيتم إرسال البيانات إلى الخادم
+                });
+            }
+            
+            // إدارة الفلاتر
+            const applyFiltersBtn = document.getElementById('applyFilters');
+            const resetFiltersBtn = document.getElementById('resetFilters');
+            
+            if (applyFiltersBtn) {
+                applyFiltersBtn.addEventListener('click', function() {
+                    const departmentFilter = document.getElementById('departmentFilter').value;
+                    const statusFilter = document.getElementById('statusFilter').value;
+                    const positionFilter = document.getElementById('positionFilter').value;
+                    
+                    // محاكاة تطبيق الفلاتر
+                    console.log('تطبيق الفلاتر:', {
+                        department: departmentFilter,
+                        status: statusFilter,
+                        position: positionFilter
+                    });
+                    
+                    // إظهار رسالة نجاح
+                    alert('تم تطبيق الفلاتر بنجاح');
+                });
+            }
+            
+            if (resetFiltersBtn) {
+                resetFiltersBtn.addEventListener('click', function() {
+                    document.getElementById('departmentFilter').value = '';
+                    document.getElementById('statusFilter').value = '';
+                    document.getElementById('positionFilter').value = '';
+                    
+                    // إظهار رسالة نجاح
+                    alert('تم إعادة تعيين الفلاتر');
+                });
+            }
+            
+            // إدارة تحديد الكل
+            const selectAllCheckbox = document.getElementById('selectAll');
+            const employeeCheckboxes = document.querySelectorAll('.employee-checkbox');
+            
+            if (selectAllCheckbox) {
+                selectAllCheckbox.addEventListener('change', function() {
+                    employeeCheckboxes.forEach(checkbox => {
+                        checkbox.checked = selectAllCheckbox.checked;
+                    });
+                });
+            }
+            
+            // إدارة القوائم المنسدلة للإجراءات
+            const actionButtons = document.querySelectorAll('.action-btn');
+            
+            actionButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const actionMenu = this.nextElementSibling;
+                    
+                    // إغلاق جميع القوائم المنسدلة الأخرى
+                    document.querySelectorAll('.action-menu').forEach(menu => {
+                        if (menu !== actionMenu) {
+                            menu.classList.remove('active');
+                        }
+                    });
+                    
+                    // تبديل القائمة الحالية
+                    actionMenu.classList.toggle('active');
+                });
+            });
+            
+            // إغلاق القوائم المنسدلة عند النقر خارجها
+            document.addEventListener('click', function() {
+                document.querySelectorAll('.action-menu').forEach(menu => {
+                    menu.classList.remove('active');
+                });
+            });
+            
+            // إدارة نافذة تفاصيل الموظف
+            const employeeModal = document.getElementById('employeeModal');
+            const closeEmployeeModal = document.getElementById('closeEmployeeModal');
+            const closeEmployeeModalBtn = document.getElementById('closeEmployeeModalBtn');
+            const viewEmployeeButtons = document.querySelectorAll('.action-menu-item.view');
+            const employeeDetailsContent = document.querySelector('.employee-details-content');
+            
+            // فتح نافذة تفاصيل الموظف
+            viewEmployeeButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const employeeId = this.getAttribute('data-employee');
+                    loadEmployeeDetails(employeeId);
+                    employeeModal.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                });
+            });
+            
+            // إغلاق نافذة تفاصيل الموظف
+            function closeEmployeeModalFunc() {
+                employeeModal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+            
+            if (closeEmployeeModal) {
+                closeEmployeeModal.addEventListener('click', closeEmployeeModalFunc);
+            }
+            
+            if (closeEmployeeModalBtn) {
+                closeEmployeeModalBtn.addEventListener('click', closeEmployeeModalFunc);
+            }
+            
+            // إغلاق النموذج عند النقر خارج المحتوى
+            employeeModal.addEventListener('click', function(e) {
+                if (e.target === employeeModal) {
+                    closeEmployeeModalFunc();
+                }
+            });
+            
+            // تحميل تفاصيل الموظف (محاكاة)
+            function loadEmployeeDetails(employeeId) {
+                // في التطبيق الحقيقي، سيتم جلب البيانات من API
+                const employeeData = {
+                    '1': {
+                        name: 'أحمد العلي',
+                        position: 'مطور ويب أول',
+                        department: 'التطوير',
+                        status: 'نشط',
+                        email: 'ahmed.ali@etqan.com',
+                        phone: '+966 50 123 4567',
+                        joinDate: '15 مارس 2022',
+                        projects: '12',
+                        rating: '4.2',
+                        completionRate: '85%',
+                        skills: ['HTML/CSS', 'JavaScript', 'React', 'Node.js', 'MongoDB', 'Git'],
+                        bio: 'مطور ويب متمرس مع أكثر من 5 سنوات من الخبرة في تطوير تطبيقات الويب الحديثة باستخدام أحدث التقنيات.'
+                    },
+                    '2': {
+                        name: 'سلمى الحربي',
+                        position: 'مصممة واجهات',
+                        department: 'التصميم',
+                        status: 'عن بُعد',
+                        email: 'salma.alharbi@etqan.com',
+                        phone: '+966 55 987 6543',
+                        joinDate: '10 يناير 2023',
+                        projects: '8',
+                        rating: '4.9',
+                        completionRate: '92%',
+                        skills: ['UI/UX Design', 'Figma', 'Adobe XD', 'Photoshop', 'Illustrator', 'Prototyping'],
+                        bio: 'مصممة واجهات مستخدم مبدعة مع خبرة في تصميم تجارب مستخدم متميزة وتصميم واجهات سهلة الاستخدام وجذابة.'
+                    },
+                    '3': {
+                        name: 'محمد الشمري',
+                        position: 'مدير مشاريع',
+                        department: 'الإدارة',
+                        status: 'نشط',
+                        email: 'mohammed.alshammari@etqan.com',
+                        phone: '+966 54 111 2222',
+                        joinDate: '05 مايو 2021',
+                        projects: '15',
+                        rating: '4.4',
+                        completionRate: '78%',
+                        skills: ['Project Management', 'Agile Methodology', 'Team Leadership', 'Risk Management', 'Budgeting', 'Stakeholder Communication'],
+                        bio: 'مدير مشاريع محترف مع خبرة واسعة في إدارة فرق العمل وتنفيذ المشاريع التقنية ضمن الميزانية والجدول الزمني المحدد.'
+                    },
+                    '4': {
+                        name: 'فاطمة القاضي',
+                        position: 'مطورة تطبيقات',
+                        department: 'التطوير',
+                        status: 'في إجازة',
+                        email: 'fatima.algadi@etqan.com',
+                        phone: '+966 53 444 5555',
+                        joinDate: '20 أغسطس 2022',
+                        projects: '10',
+                        rating: '4.3',
+                        completionRate: '88%',
+                        skills: ['Java', 'Kotlin', 'Android Development', 'REST APIs', 'Firebase', 'SQLite'],
+                        bio: 'مطورة تطبيقات جوال متخصصة في تطوير تطبيقات Android باستخدام أحدث التقنيات وأفضل الممارسات في مجال التطوير.'
+                    },
+                    '5': {
+                        name: 'خالد السعدي',
+                        position: 'مسوق إلكتروني',
+                        department: 'التسويق',
+                        status: 'نشط',
+                        email: 'khalid.alsaudi@etqan.com',
+                        phone: '+966 56 777 8888',
+                        joinDate: '12 نوفمبر 2022',
+                        projects: '7',
+                        rating: '3.8',
+                        completionRate: '72%',
+                        skills: ['Digital Marketing', 'SEO', 'Social Media Marketing', 'Content Creation', 'Google Analytics', 'Email Marketing'],
+                        bio: 'مسوق إلكتروني مبدع مع خبرة في تطوير وتنفيذ استراتيجيات التسويق الرقمي لزيادة الوعي بالعلامة التجارية وجذب العملاء.'
+                    }
+                };
+                
+                const employee = employeeData[employeeId];
+                if (employee) {
+                    employeeDetailsContent.innerHTML = `
+                        <div class="employee-details-grid">
+                            <div class="employee-profile">
+                                <div class="employee-avatar-large">
+                                    <img src="../../img/default-avatar.png" alt="صورة الموظف">
+                                </div>
+                                <h2 class="employee-name-large">${employee.name}</h2>
+                                <div class="employee-position-large">${employee.position}</div>
+                                <span class="employee-status-large status-badge ${employee.status === 'نشط' ? 'active' : employee.status === 'في إجازة' ? 'on-leave' : 'remote'}">${employee.status}</span>
+                                
+                                <div class="employee-contact">
+                                    <div class="contact-item">
+                                        <svg class="contact-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                            <polyline points="22,6 12,13 2,6"></polyline>
+                                        </svg>
+                                        <span>${employee.email}</span>
+                                    </div>
+                                    <div class="contact-item">
+                                        <svg class="contact-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                                        </svg>
+                                        <span>${employee.phone}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="employee-info-details">
+                                <div class="detail-section">
+                                    <h3>المعلومات الأساسية</h3>
+                                    <div class="detail-item">
+                                        <span class="detail-label">القسم:</span>
+                                        <span class="detail-value">${employee.department}</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <span class="detail-label">المسمى الوظيفي:</span>
+                                        <span class="detail-value">${employee.position}</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <span class="detail-label">تاريخ الانضمام:</span>
+                                        <span class="detail-value">${employee.joinDate}</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <span class="detail-label">الحالة:</span>
+                                        <span class="detail-value">
+                                            <span class="status-badge ${employee.status === 'نشط' ? 'active' : employee.status === 'في إجازة' ? 'on-leave' : 'remote'}">${employee.status}</span>
+                                        </span>
+                                    </div>
+                                </div>
+                                
+                                <div class="detail-section">
+                                    <h3>مقاييس الأداء</h3>
+                                    <div class="performance-metrics">
+                                        <div class="metric-card">
+                                            <div class="metric-value">${employee.projects}</div>
+                                            <div class="metric-label">المشاريع</div>
+                                        </div>
+                                        <div class="metric-card">
+                                            <div class="metric-value">${employee.rating}/5</div>
+                                            <div class="metric-label">التقييم</div>
+                                        </div>
+                                        <div class="metric-card">
+                                            <div class="metric-value">${employee.completionRate}</div>
+                                            <div class="metric-label">معدل الإنجاز</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="detail-section">
+                                    <h3>المهارات</h3>
+                                    <div class="skills-list">
+                                        ${employee.skills.map(skill => `
+                                            <span class="skill-tag">${skill}</span>
+                                        `).join('')}
+                                    </div>
+                                </div>
+                                
+                                <div class="detail-section">
+                                    <h3>السيرة الذاتية</h3>
+                                    <p>${employee.bio}</p>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+            }
+            
+            // البحث في الموظفين
+            const searchInput = document.querySelector('.search-input');
+            
+            if (searchInput) {
+                searchInput.addEventListener('input', function() {
+                    const searchTerm = this.value.toLowerCase();
+                    const tableRows = document.querySelectorAll('.table-row');
+                    
+                    tableRows.forEach(row => {
+                        const rowText = row.textContent.toLowerCase();
+                        if (rowText.includes(searchTerm)) {
+                            row.style.display = '';
+                        } else {
+                            row.style.display = 'none';
+                        }
+                    });
+                });
+            }
+            
+            // إدارة ترقيم الصفحات
+            const paginationButtons = document.querySelectorAll('.pagination-btn');
+            
+            paginationButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    if (!this.querySelector('svg')) { // تجاهل أزرار السهم
+                        paginationButtons.forEach(btn => {
+                            btn.classList.remove('active');
+                        });
+                        this.classList.add('active');
+                        
+                        // محاكاة تغيير الصفحة
+                        console.log('الانتقال إلى الصفحة:', this.textContent);
+                    }
+                });
+            });
+            
+            // تحديث إحصائيات الموظفين في الوقت الفعلي (محاكاة)
+            function updateEmployeeStats() {
+                // في التطبيق الحقيقي، سيتم جلب البيانات من API
+                const stats = [
+                    { selector: '.stat-card-employee.total .stat-value-employee', value: '24' },
+                    { selector: '.stat-card-employee.active .stat-value-employee', value: '20' },
+                    { selector: '.stat-card-employee.on-leave .stat-value-employee', value: '3' },
+                    { selector: '.stat-card-employee.remote .stat-value-employee', value: '8' }
+                ];
+                
+                stats.forEach(stat => {
+                    const element = document.querySelector(stat.selector);
+                    if (element) {
+                        // إضافة تأثير التحديث
+                        element.style.transform = 'scale(1.1)';
+                        setTimeout(() => {
+                            element.textContent = stat.value;
+                            element.style.transform = 'scale(1)';
+                        }, 300);
+                    }
+                });
+            }
+            
+            // تحديث الإحصائيات كل 30 ثانية (محاكاة)
+            setInterval(updateEmployeeStats, 30000);
+        });
+    </script>
+</body>
+</html>

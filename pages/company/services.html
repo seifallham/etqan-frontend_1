@@ -1,0 +1,1741 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة الخدمات - إتقان</title>
+    
+    <!-- Company-specific CSS -->
+    <link rel="stylesheet" href="css/company.css">
+    <link rel="stylesheet" href="css/company-responsive.css">
+    
+    <style>
+        /* تنسيقات إضافية خاصة بصفحة الخدمات */
+        .services-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-xl);
+        }
+        
+        .services-actions {
+            display: flex;
+            gap: var(--spacing-md);
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: var(--spacing-xl);
+            margin-bottom: var(--spacing-2xl);
+        }
+        
+        .service-card {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .service-card.featured {
+            border: 2px solid var(--primary-color);
+        }
+        
+        .service-card.featured::before {
+            content: 'مميز';
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+            color: white;
+            padding: var(--spacing-xs) var(--spacing-sm);
+            border-radius: 20px;
+            font-size: var(--font-size-xs);
+            font-weight: 600;
+            z-index: 2;
+        }
+        
+        .service-header {
+            padding: var(--spacing-lg);
+            border-bottom: 1px solid var(--border-light);
+            display: flex;
+            justify-content: between;
+            align-items: flex-start;
+            gap: var(--spacing-md);
+        }
+        
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: var(--border-radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            flex-shrink: 0;
+        }
+        
+        .service-icon.web {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+        }
+        
+        .service-icon.mobile {
+            background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+        }
+        
+        .service-icon.design {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+        }
+        
+        .service-icon.marketing {
+            background: linear-gradient(135deg, #10b981, #059669);
+        }
+        
+        .service-icon.cloud {
+            background: linear-gradient(135deg, #06b6d4, #0891b2);
+        }
+        
+        .service-icon.consulting {
+            background: linear-gradient(135deg, #f97316, #ea580c);
+        }
+        
+        .service-info {
+            flex: 1;
+        }
+        
+        .service-title {
+            font-size: var(--font-size-lg);
+            font-weight: 700;
+            margin-bottom: var(--spacing-xs);
+            color: var(--text-color);
+        }
+        
+        .service-description {
+            font-size: var(--font-size-sm);
+            color: var(--text-secondary);
+            line-height: 1.5;
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .service-meta {
+            display: flex;
+            gap: var(--spacing-lg);
+        }
+        
+        .service-stat {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .service-stat-value {
+            font-size: var(--font-size-lg);
+            font-weight: 700;
+            color: var(--text-color);
+        }
+        
+        .service-stat-label {
+            font-size: var(--font-size-xs);
+            color: var(--text-secondary);
+        }
+        
+        .service-body {
+            padding: var(--spacing-lg);
+        }
+        
+        .service-features {
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .service-features h4 {
+            font-size: var(--font-size-sm);
+            font-weight: 600;
+            margin-bottom: var(--spacing-sm);
+            color: var(--text-color);
+        }
+        
+        .features-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-sm);
+        }
+        
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            font-size: var(--font-size-sm);
+            color: var(--text-color);
+        }
+        
+        .feature-icon {
+            width: 16px;
+            height: 16px;
+            color: var(--success-color);
+            flex-shrink: 0;
+        }
+        
+        .service-pricing {
+            background-color: var(--bg-secondary);
+            border-radius: var(--border-radius);
+            padding: var(--spacing-md);
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .price-range {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .price-from {
+            font-size: var(--font-size-sm);
+            color: var(--text-secondary);
+        }
+        
+        .price-amount {
+            font-size: var(--font-size-xl);
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+        
+        .price-note {
+            font-size: var(--font-size-xs);
+            color: var(--text-secondary);
+            text-align: center;
+        }
+        
+        .service-footer {
+            padding: var(--spacing-lg);
+            border-top: 1px solid var(--border-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .service-status {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+        
+        .status-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+        
+        .status-indicator.active {
+            background-color: var(--success-color);
+        }
+        
+        .status-indicator.inactive {
+            background-color: var(--error-color);
+        }
+        
+        .status-text {
+            font-size: var(--font-size-sm);
+            font-weight: 500;
+        }
+        
+        .service-actions {
+            display: flex;
+            gap: var(--spacing-sm);
+        }
+        
+        .btn-service {
+            padding: var(--spacing-xs) var(--spacing-sm);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-size: var(--font-size-xs);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+        }
+        
+        .btn-service:hover {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+        
+        .btn-service.primary {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+        
+        .btn-service.primary:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        /* قسم الإحصائيات */
+        .services-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-2xl);
+        }
+        
+        .stat-card-large {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius-lg);
+            padding: var(--spacing-xl);
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .stat-card-large:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-icon-large {
+            width: 70px;
+            height: 70px;
+            border-radius: var(--border-radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto var(--spacing-lg);
+            color: white;
+        }
+        
+        .stat-value-large {
+            font-size: var(--font-size-3xl);
+            font-weight: 700;
+            margin-bottom: var(--spacing-sm);
+            color: var(--text-color);
+        }
+        
+        .stat-label-large {
+            font-size: var(--font-size-lg);
+            color: var(--text-secondary);
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .stat-trend-large {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--spacing-xs);
+            font-size: var(--font-size-sm);
+            font-weight: 500;
+        }
+        
+        .stat-trend-large.positive {
+            color: var(--success-color);
+        }
+        
+        .stat-trend-large.negative {
+            color: var(--error-color);
+        }
+        
+        /* قسم إضافة خدمة جديدة */
+        .add-service-section {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius-xl);
+            padding: var(--spacing-xl);
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            margin-bottom: var(--spacing-2xl);
+        }
+        
+        .add-service-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .add-service-header h2 {
+            font-size: var(--font-size-xl);
+            font-weight: 600;
+            color: var(--text-color);
+        }
+        
+        .add-service-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-lg);
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-sm);
+        }
+        
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+        
+        .form-label {
+            font-size: var(--font-size-sm);
+            font-weight: 600;
+            color: var(--text-color);
+        }
+        
+        .form-input, .form-select, .form-textarea {
+            padding: var(--spacing-md);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-size: var(--font-size-sm);
+            transition: border-color 0.3s ease;
+        }
+        
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+        
+        .form-textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .form-actions {
+            grid-column: 1 / -1;
+            display: flex;
+            justify-content: flex-end;
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-lg);
+        }
+        
+        /* قسم التصنيفات */
+        .categories-section {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius-xl);
+            padding: var(--spacing-xl);
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+        
+        .categories-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .categories-header h2 {
+            font-size: var(--font-size-xl);
+            font-weight: 600;
+            color: var(--text-color);
+        }
+        
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: var(--spacing-lg);
+        }
+        
+        .category-card {
+            background-color: var(--bg-secondary);
+            border-radius: var(--border-radius-lg);
+            padding: var(--spacing-lg);
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+        
+        .category-card:hover {
+            background-color: var(--primary-color);
+            color: white;
+            transform: translateY(-5px);
+        }
+        
+        .category-card.active {
+            border-color: var(--primary-color);
+            background-color: rgba(37, 99, 235, 0.1);
+        }
+        
+        .category-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: var(--border-radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto var(--spacing-md);
+            color: white;
+        }
+        
+        .category-name {
+            font-size: var(--font-size-lg);
+            font-weight: 600;
+            margin-bottom: var(--spacing-xs);
+        }
+        
+        .category-count {
+            font-size: var(--font-size-sm);
+            color: var(--text-secondary);
+        }
+        
+        .category-card:hover .category-count {
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        /* نافذة تعديل الخدمة */
+        .service-modal {
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .service-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .modal-content {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius-xl);
+            width: 90%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .modal-header {
+            padding: var(--spacing-xl);
+            border-bottom: 1px solid var(--border-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-title {
+            font-size: var(--font-size-xl);
+            font-weight: 600;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: var(--font-size-xl);
+            cursor: pointer;
+            color: var(--text-secondary);
+            transition: color 0.3s ease;
+        }
+        
+        .close-modal:hover {
+            color: var(--error-color);
+        }
+        
+        .modal-body {
+            padding: var(--spacing-xl);
+        }
+        
+        .modal-footer {
+            padding: var(--spacing-xl);
+            border-top: 1px solid var(--border-light);
+            display: flex;
+            justify-content: flex-end;
+            gap: var(--spacing-md);
+        }
+        
+        /* التجاوب */
+        @media (max-width: 768px) {
+            .services-header {
+                flex-direction: column;
+                gap: var(--spacing-md);
+                align-items: flex-start;
+            }
+            
+            .services-actions {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .add-service-form {
+                grid-template-columns: 1fr;
+            }
+            
+            .categories-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .service-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .service-meta {
+                width: 100%;
+                justify-content: space-between;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .categories-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .services-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .service-footer {
+                flex-direction: column;
+                gap: var(--spacing-md);
+                align-items: flex-start;
+            }
+            
+            .service-actions {
+                width: 100%;
+                justify-content: space-between;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="company-header">
+        <div class="header-container">
+            <div class="logo">
+                <a href="index.html" class="logo-link">
+                    <img src="../../img/etqan-logo.png" alt="شعار إتقان">
+                    <span class="logo-text">إتقان</span>
+                </a>
+            </div>
+            
+            <nav class="company-nav">
+                <ul class="nav-list">
+                    <li><a href="index.html">الرئيسية</a></li>
+                    <li><a href="orders.html">الطلبات</a></li>
+                    <li><a href="services.html" class="active">الخدمات</a></li>
+                    <li><a href="employees.html">الموظفين</a></li>
+                    <li><a href="reports.html">التقارير</a></li>
+                    <li><a href="wallet.html">المحفظة</a></li>
+                    <li><a href="profile.html">الملف الشخصي</a></li>
+                </ul>
+            </nav>
+            
+            <div class="user-actions">
+                <!-- زر الإشعارات -->
+                <div class="notification-wrapper">
+                    <button class="notification-btn" id="notificationBtn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                        </svg>
+                        <span class="notification-badge">3</span>
+                    </button>
+                </div>
+                
+                <!-- زر الوضع الليلي -->
+                <button class="dark-mode-toggle" id="darkModeToggle">
+                    <span class="dark-mode-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                    </span>
+                    <span class="light-mode-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <line x1="12" y1="1" x2="12" y2="3"></line>
+                            <line x1="12" y1="21" x2="12" y2="23"></line>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                            <line x1="1" y1="12" x2="3" y2="12"></line>
+                            <line x1="21" y1="12" x2="23" y2="12"></line>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                        </svg>
+                    </span>
+                </button>
+                
+                <!-- معلومات المستخدم -->
+                <div class="user-info">
+                    <div class="user-details">
+                        <span class="user-name">شركة التقنية المتطورة</span>
+                        <span class="user-role">حساب شركة</span>
+                    </div>
+                    <div class="user-avatar">
+                        <img src="../../img/default-avatar.png" alt="صورة المستخدم">
+                    </div>
+                </div>
+                
+                <!-- قائمة المستخدم -->
+                <div class="user-menu-wrapper">
+                    <button class="user-menu-toggle" id="userMenuToggle">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="mobile-menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="company-dashboard">
+        <div class="dashboard-container">
+            <!-- Page Header -->
+            <section class="welcome-section">
+                <div class="welcome-content">
+                    <h1>إدارة الخدمات</h1>
+                    <p>عرض وإدارة جميع الخدمات التي تقدمها الشركة</p>
+                </div>
+                <div class="welcome-actions">
+                    <button class="btn btn-primary" id="addServiceBtn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                        </svg>
+                        إضافة خدمة جديدة
+                    </button>
+                </div>
+            </section>
+            
+            <!-- Services Statistics -->
+            <section class="services-stats">
+                <div class="stat-card-large">
+                    <div class="stat-icon-large" style="background: linear-gradient(135deg, #3b82f6, #1d4ed8);">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                        </svg>
+                    </div>
+                    <div class="stat-value-large">24</div>
+                    <div class="stat-label-large">خدمة نشطة</div>
+                    <div class="stat-trend-large positive">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+                            <polyline points="17 6 23 6 23 12"></polyline>
+                        </svg>
+                        <span>12% زيادة</span>
+                    </div>
+                </div>
+                
+                <div class="stat-card-large">
+                    <div class="stat-icon-large" style="background: linear-gradient(135deg, #10b981, #059669);">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                        </svg>
+                    </div>
+                    <div class="stat-value-large">156</div>
+                    <div class="stat-label-large">طلب نشط</div>
+                    <div class="stat-trend-large positive">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+                            <polyline points="17 6 23 6 23 12"></polyline>
+                        </svg>
+                        <span>8% زيادة</span>
+                    </div>
+                </div>
+                
+                <div class="stat-card-large">
+                    <div class="stat-icon-large" style="background: linear-gradient(135deg, #f59e0b, #d97706);">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                        </svg>
+                    </div>
+                    <div class="stat-value-large">4.8</div>
+                    <div class="stat-label-large">متوسط التقييم</div>
+                    <div class="stat-trend-large positive">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+                            <polyline points="17 6 23 6 23 12"></polyline>
+                        </svg>
+                        <span>0.2 زيادة</span>
+                    </div>
+                </div>
+                
+                <div class="stat-card-large">
+                    <div class="stat-icon-large" style="background: linear-gradient(135deg, #8b5cf6, #7c3aed);">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="12" y1="1" x2="12" y2="23"></line>
+                            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                        </svg>
+                    </div>
+                    <div class="stat-value-large">125,430 دينار</div>
+                    <div class="stat-label-large">إيرادات الخدمات</div>
+                    <div class="stat-trend-large positive">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+                            <polyline points="17 6 23 6 23 12"></polyline>
+                        </svg>
+                        <span>15% زيادة</span>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Categories Section -->
+            <section class="categories-section">
+                <div class="categories-header">
+                    <h2>التصنيفات</h2>
+                    <button class="btn btn-secondary">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                        </svg>
+                        إضافة تصنيف
+                    </button>
+                </div>
+                
+                <div class="categories-grid">
+                    <div class="category-card active">
+                        <div class="category-icon" style="background: linear-gradient(135deg, #3b82f6, #1d4ed8);">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                                <line x1="8" y1="21" x2="16" y2="21"></line>
+                                <line x1="12" y1="17" x2="12" y2="21"></line>
+                            </svg>
+                        </div>
+                        <div class="category-name">تطوير الويب</div>
+                        <div class="category-count">8 خدمات</div>
+                    </div>
+                    
+                    <div class="category-card">
+                        <div class="category-icon" style="background: linear-gradient(135deg, #8b5cf6, #7c3aed);">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                                <line x1="12" y1="18" x2="12" y2="18"></line>
+                            </svg>
+                        </div>
+                        <div class="category-name">تطبيقات الجوال</div>
+                        <div class="category-count">5 خدمات</div>
+                    </div>
+                    
+                    <div class="category-card">
+                        <div class="category-icon" style="background: linear-gradient(135deg, #f59e0b, #d97706);">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                            </svg>
+                        </div>
+                        <div class="category-name">تصميم الجرافيك</div>
+                        <div class="category-count">6 خدمات</div>
+                    </div>
+                    
+                    <div class="category-card">
+                        <div class="category-icon" style="background: linear-gradient(135deg, #10b981, #059669);">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                            </svg>
+                        </div>
+                        <div class="category-name">التسويق الإلكتروني</div>
+                        <div class="category-count">4 خدمات</div>
+                    </div>
+                    
+                    <div class="category-card">
+                        <div class="category-icon" style="background: linear-gradient(135deg, #06b6d4, #0891b2);">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 8h1a4 4 0 0 1 0 8h-1"></path>
+                                <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path>
+                                <line x1="6" y1="1" x2="6" y2="4"></line>
+                                <line x1="10" y1="1" x2="10" y2="4"></line>
+                                <line x1="14" y1="1" x2="14" y2="4"></line>
+                            </svg>
+                        </div>
+                        <div class="category-name">خدمات السحابة</div>
+                        <div class="category-count">3 خدمات</div>
+                    </div>
+                    
+                    <div class="category-card">
+                        <div class="category-icon" style="background: linear-gradient(135deg, #f97316, #ea580c);">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 20h9"></path>
+                                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                            </svg>
+                        </div>
+                        <div class="category-name">استشارات تقنية</div>
+                        <div class="category-count">3 خدمات</div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Services Grid -->
+            <section class="services-header">
+                <h2>الخدمات المتاحة</h2>
+                <div class="services-actions">
+                    <div class="search-box">
+                        <input type="text" class="search-input" placeholder="ابحث في الخدمات...">
+                        <span class="search-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
+                        </span>
+                    </div>
+                    
+                    <select class="filter-select">
+                        <option value="">جميع التصنيفات</option>
+                        <option value="web">تطوير الويب</option>
+                        <option value="mobile">تطبيقات الجوال</option>
+                        <option value="design">تصميم الجرافيك</option>
+                        <option value="marketing">التسويق الإلكتروني</option>
+                    </select>
+                    
+                    <select class="filter-select">
+                        <option value="">جميع الحالات</option>
+                        <option value="active">نشط</option>
+                        <option value="inactive">غير نشط</option>
+                    </select>
+                </div>
+            </section>
+            
+            <section class="services-grid">
+                <!-- Service Card 1 -->
+                <div class="service-card featured">
+                    <div class="service-header">
+                        <div class="service-icon web">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                                <line x1="8" y1="21" x2="16" y2="21"></line>
+                                <line x1="12" y1="17" x2="12" y2="21"></line>
+                            </svg>
+                        </div>
+                        <div class="service-info">
+                            <h3 class="service-title">تصميم مواقع إلكترونية متكاملة</h3>
+                            <p class="service-description">تصميم وتطوير مواقع إلكترونية احترافية متكاملة مع أنظمة إدارة المحتوى والمدفوعات الإلكترونية</p>
+                            <div class="service-meta">
+                                <div class="service-stat">
+                                    <span class="service-stat-value">42</span>
+                                    <span class="service-stat-label">طلب نشط</span>
+                                </div>
+                                <div class="service-stat">
+                                    <span class="service-stat-value">4.9</span>
+                                    <span class="service-stat-label">تقييم</span>
+                                </div>
+                                <div class="service-stat">
+                                    <span class="service-stat-value">15</span>
+                                    <span class="service-stat-label">يوم</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="service-body">
+                        <div class="service-features">
+                            <h4>المميزات الرئيسية</h4>
+                            <ul class="features-list">
+                                <li class="feature-item">
+                                    <svg class="feature-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                    <span>تصميم متجاوب لجميع الأجهزة</span>
+                                </li>
+                                <li class="feature-item">
+                                    <svg class="feature-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                    <span>نظام إدارة محتوى متكامل</span>
+                                </li>
+                                <li class="feature-item">
+                                    <svg class="feature-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                    <span>تحسين محركات البحث (SEO)</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="service-pricing">
+                            <div class="price-range">
+                                <span class="price-from">تبدأ من</span>
+                                <span class="price-amount">5,000 دينار</span>
+                            </div>
+                            <div class="price-note">السعر يختلف حسب المتطلبات والتعقيد</div>
+                        </div>
+                    </div>
+                    
+                    <div class="service-footer">
+                        <div class="service-status">
+                            <span class="status-indicator active"></span>
+                            <span class="status-text">نشط</span>
+                        </div>
+                        <div class="service-actions">
+                            <button class="btn-service" data-service="1">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                                عرض
+                            </button>
+                            <button class="btn-service primary" data-service="1">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 20h9"></path>
+                                    <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                                </svg>
+                                تعديل
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Service Card 2 -->
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="service-icon mobile">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                                <line x1="12" y1="18" x2="12" y2="18"></line>
+                            </svg>
+                        </div>
+                        <div class="service-info">
+                            <h3 class="service-title">تطوير تطبيقات الجوال</h3>
+                            <p class="service-description">تصميم وتطوير تطبيقات جوال احترافية لأنظمة iOS و Android باستخدام أحدث التقنيات</p>
+                            <div class="service-meta">
+                                <div class="service-stat">
+                                    <span class="service-stat-value">28</span>
+                                    <span class="service-stat-label">طلب نشط</span>
+                                </div>
+                                <div class="service-stat">
+                                    <span class="service-stat-value">4.8</span>
+                                    <span class="service-stat-label">تقييم</span>
+                                </div>
+                                <div class="service-stat">
+                                    <span class="service-stat-value">45</span>
+                                    <span class="service-stat-label">يوم</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="service-body">
+                        <div class="service-features">
+                            <h4>المميزات الرئيسية</h4>
+                            <ul class="features-list">
+                                <li class="feature-item">
+                                    <svg class="feature-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                    <span>تطوير لأنظمة iOS و Android</span>
+                                </li>
+                                <li class="feature-item">
+                                    <svg class="feature-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                    <span>واجهة مستخدم متطورة وسهلة الاستخدام</span>
+                                </li>
+                                <li class="feature-item">
+                                    <svg class="feature-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                    <span>تكامل مع أنظمة الدفع والشحن</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="service-pricing">
+                            <div class="price-range">
+                                <span class="price-from">تبدأ من</span>
+                                <span class="price-amount">12,000 دينار</span>
+                            </div>
+                            <div class="price-note">السعر يختلف حسب النظام والوظائف</div>
+                        </div>
+                    </div>
+                    
+                    <div class="service-footer">
+                        <div class="service-status">
+                            <span class="status-indicator active"></span>
+                            <span class="status-text">نشط</span>
+                        </div>
+                        <div class="service-actions">
+                            <button class="btn-service" data-service="2">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                                عرض
+                            </button>
+                            <button class="btn-service primary" data-service="2">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 20h9"></path>
+                                    <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                                </svg>
+                                تعديل
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Service Card 3 -->
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="service-icon design">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                            </svg>
+                        </div>
+                        <div class="service-info">
+                            <h3 class="service-title">تصميم هوية بصرية متكاملة</h3>
+                            <p class="service-description">تصميم هوية بصرية احترافية للشركات تشمل الشعار والألوان والخطوط والمواد الترويجية</p>
+                            <div class="service-meta">
+                                <div class="service-stat">
+                                    <span class="service-stat-value">15</span>
+                                    <span class="service-stat-label">طلب نشط</span>
+                                </div>
+                                <div class="service-stat">
+                                    <span class="service-stat-value">4.7</span>
+                                    <span class="service-stat-label">تقييم</span>
+                                </div>
+                                <div class="service-stat">
+                                    <span class="service-stat-value">10</span>
+                                    <span class="service-stat-label">يوم</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="service-body">
+                        <div class="service-features">
+                            <h4>المميزات الرئيسية</h4>
+                            <ul class="features-list">
+                                <li class="feature-item">
+                                    <svg class="feature-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                    <span>تصميم شعار احترافي ومميز</span>
+                                </li>
+                                <li class="feature-item">
+                                    <svg class="feature-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                    <span>دليل الهوية البصرية الكامل</span>
+                                </li>
+                                <li class="feature-item">
+                                    <svg class="feature-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                    <span>تصميم مواد ترويجية متنوعة</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="service-pricing">
+                            <div class="price-range">
+                                <span class="price-from">تبدأ من</span>
+                                <span class="price-amount">3,500 دينار</span>
+                            </div>
+                            <div class="price-note">السعر يختلف حسب حجم العمل والمتطلبات</div>
+                        </div>
+                    </div>
+                    
+                    <div class="service-footer">
+                        <div class="service-status">
+                            <span class="status-indicator active"></span>
+                            <span class="status-text">نشط</span>
+                        </div>
+                        <div class="service-actions">
+                            <button class="btn-service" data-service="3">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                                عرض
+                            </button>
+                            <button class="btn-service primary" data-service="3">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 20h9"></path>
+                                    <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                                </svg>
+                                تعديل
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Service Card 4 -->
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="service-icon marketing">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                            </svg>
+                        </div>
+                        <div class="service-info">
+                            <h3 class="service-title">حملات تسويق إلكتروني</h3>
+                            <p class="service-description">إدارة وتنفيذ حملات تسويق إلكتروني متكاملة لزيادة الوعي بالعلامة التجارية وجذب العملاء</p>
+                            <div class="service-meta">
+                                <div class="service-stat">
+                                    <span class="service-stat-value">22</span>
+                                    <span class="service-stat-label">طلب نشط</span>
+                                </div>
+                                <div class="service-stat">
+                                    <span class="service-stat-value">4.6</span>
+                                    <span class="service-stat-label">تقييم</span>
+                                </div>
+                                <div class="service-stat">
+                                    <span class="service-stat-value">30</span>
+                                    <span class="service-stat-label">يوم</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="service-body">
+                        <div class="service-features">
+                            <h4>المميزات الرئيسية</h4>
+                            <ul class="features-list">
+                                <li class="feature-item">
+                                    <svg class="feature-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                    <span>حملات إعلانية على وسائل التواصل</span>
+                                </li>
+                                <li class="feature-item">
+                                    <svg class="feature-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                    <span>تحليل أداء الحملات وتحسينها</span>
+                                </li>
+                                <li class="feature-item">
+                                    <svg class="feature-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                    <span>تقارير أداء مفصلة وشهرية</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="service-pricing">
+                            <div class="price-range">
+                                <span class="price-from">تبدأ من</span>
+                                <span class="price-amount">2,500 دينار</span>
+                            </div>
+                            <div class="price-note">السعر يختلف حسب مدة الحملة ونطاقها</div>
+                        </div>
+                    </div>
+                    
+                    <div class="service-footer">
+                        <div class="service-status">
+                            <span class="status-indicator active"></span>
+                            <span class="status-text">نشط</span>
+                        </div>
+                        <div class="service-actions">
+                            <button class="btn-service" data-service="4">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                                عرض
+                            </button>
+                            <button class="btn-service primary" data-service="4">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 20h9"></path>
+                                    <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                                </svg>
+                                تعديل
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Add Service Section -->
+            <section class="add-service-section" id="addServiceSection" style="display: none;">
+                <div class="add-service-header">
+                    <h2>إضافة خدمة جديدة</h2>
+                    <button class="close-modal" id="closeAddService">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+                
+                <form class="add-service-form" id="addServiceForm">
+                    <div class="form-group">
+                        <label class="form-label">اسم الخدمة</label>
+                        <input type="text" class="form-input" placeholder="أدخل اسم الخدمة" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">التصنيف</label>
+                        <select class="form-select" required>
+                            <option value="">اختر التصنيف</option>
+                            <option value="web">تطوير الويب</option>
+                            <option value="mobile">تطبيقات الجوال</option>
+                            <option value="design">تصميم الجرافيك</option>
+                            <option value="marketing">التسويق الإلكتروني</option>
+                            <option value="cloud">خدمات السحابة</option>
+                            <option value="consulting">استشارات تقنية</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">السعر (ريال سعودي)</label>
+                        <input type="number" class="form-input" placeholder="أدخل السعر" min="0" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">المدة المتوقعة (أيام)</label>
+                        <input type="number" class="form-input" placeholder="أدخل المدة" min="1" required>
+                    </div>
+                    
+                    <div class="form-group full-width">
+                        <label class="form-label">وصف الخدمة</label>
+                        <textarea class="form-textarea" placeholder="أدخل وصفًا مفصلًا للخدمة" required></textarea>
+                    </div>
+                    
+                    <div class="form-group full-width">
+                        <label class="form-label">المميزات الرئيسية</label>
+                        <textarea class="form-textarea" placeholder="أدخل المميزات الرئيسية للخدمة (كل ميزة في سطر)" required></textarea>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" id="cancelAddService">إلغاء</button>
+                        <button type="submit" class="btn btn-primary">إضافة الخدمة</button>
+                    </div>
+                </form>
+            </section>
+        </div>
+    </main>
+
+    <!-- Service Details Modal -->
+    <div class="service-modal" id="serviceModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">تفاصيل الخدمة</h2>
+                <button class="close-modal" id="closeServiceModal">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            
+            <div class="modal-body">
+                <div class="service-details-content">
+                    <!-- سيتم تعبئة المحتوى ديناميكيًا بواسطة JavaScript -->
+                </div>
+            </div>
+            
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="closeServiceModalBtn">إغلاق</button>
+                <button class="btn btn-primary">تعديل الخدمة</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Section -->
+    <footer class="company-footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="../../img/etqan-logo.png" alt="شعار إتقان">
+                        <span class="footer-logo-text">إتقان</span>
+                    </div>
+                    <p>منصة إتقان تهدف إلى ربط الشركات بمقدمي الخدمات بكل كفاءة واحترافية</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                                <rect x="2" y="9" width="4" height="12"></rect>
+                                <circle cx="4" cy="4" r="2"></circle>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>روابط سريعة</h3>
+                    <ul>
+                        <li><a href="../../index.html">الصفحة الرئيسية</a></li>
+                        <li><a href="#">عن إتقان</a></li>
+                        <li><a href="#">الأسعار</a></li>
+                        <li><a href="#">المدونة</a></li>
+                        <li><a href="#">الشروط والأحكام</a></li>
+                        <li><a href="#">سياسة الخصوصية</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>الخدمات</h3>
+                    <ul>
+                        <li><a href="#">تطوير الويب</a></li>
+                        <li><a href="#">تطبيقات الجوال</a></li>
+                        <li><a href="#">التسويق الإلكتروني</a></li>
+                        <li><a href="#">استشارات تقنية</a></li>
+                        <li><a href="#">تصميم الجرافيك</a></li>
+                        <li><a href="#">خدمات السحابة</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>اتصل بنا</h3>
+                    <ul class="contact-info">
+                        <li>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                            الرياض، المملكة العربية السعودية
+                        </li>
+                        <li>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                <polyline points="22,6 12,13 2,6"></polyline>
+                            </svg>
+                            info@etqan.com
+                        </li>
+                        <li>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                            </svg>
+                            0123456789
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>جميع الحقوق محفوظة &copy; إتقان 2025</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Files -->
+    <script src="js/company.js"></script>
+    
+    <script>
+        // JavaScript خاص بصفحة الخدمات
+        document.addEventListener('DOMContentLoaded', function() {
+            // إظهار/إخفاء قسم إضافة خدمة جديدة
+            const addServiceBtn = document.getElementById('addServiceBtn');
+            const addServiceSection = document.getElementById('addServiceSection');
+            const closeAddService = document.getElementById('closeAddService');
+            const cancelAddService = document.getElementById('cancelAddService');
+            const addServiceForm = document.getElementById('addServiceForm');
+            
+            if (addServiceBtn) {
+                addServiceBtn.addEventListener('click', function() {
+                    addServiceSection.style.display = 'block';
+                    addServiceSection.scrollIntoView({ behavior: 'smooth' });
+                });
+            }
+            
+            if (closeAddService) {
+                closeAddService.addEventListener('click', function() {
+                    addServiceSection.style.display = 'none';
+                });
+            }
+            
+            if (cancelAddService) {
+                cancelAddService.addEventListener('click', function() {
+                    addServiceSection.style.display = 'none';
+                });
+            }
+            
+            if (addServiceForm) {
+                addServiceForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    // محاكاة إضافة الخدمة
+                    alert('تم إضافة الخدمة بنجاح!');
+                    addServiceSection.style.display = 'none';
+                    addServiceForm.reset();
+                    
+                    // في التطبيق الحقيقي، سيتم إرسال البيانات إلى الخادم
+                });
+            }
+            
+            // إدارة التصنيفات
+            const categoryCards = document.querySelectorAll('.category-card');
+            
+            categoryCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    categoryCards.forEach(c => c.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // محاكاة تصفية الخدمات حسب التصنيف
+                    const categoryName = this.querySelector('.category-name').textContent;
+                    console.log('تم اختيار التصنيف:', categoryName);
+                });
+            });
+            
+            // إدارة أزرار الخدمات
+            const viewServiceButtons = document.querySelectorAll('.btn-service[data-service]');
+            const serviceModal = document.getElementById('serviceModal');
+            const closeServiceModal = document.getElementById('closeServiceModal');
+            const closeServiceModalBtn = document.getElementById('closeServiceModalBtn');
+            const serviceDetailsContent = document.querySelector('.service-details-content');
+            
+            // فتح نافذة تفاصيل الخدمة
+            viewServiceButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const serviceId = this.getAttribute('data-service');
+                    loadServiceDetails(serviceId);
+                    serviceModal.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                });
+            });
+            
+            // إغلاق نافذة تفاصيل الخدمة
+            function closeServiceModalFunc() {
+                serviceModal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+            
+            if (closeServiceModal) {
+                closeServiceModal.addEventListener('click', closeServiceModalFunc);
+            }
+            
+            if (closeServiceModalBtn) {
+                closeServiceModalBtn.addEventListener('click', closeServiceModalFunc);
+            }
+            
+            // إغلاق النموذج عند النقر خارج المحتوى
+            serviceModal.addEventListener('click', function(e) {
+                if (e.target === serviceModal) {
+                    closeServiceModalFunc();
+                }
+            });
+            
+            // تحميل تفاصيل الخدمة (محاكاة)
+            function loadServiceDetails(serviceId) {
+                // في التطبيق الحقيقي، سيتم جلب البيانات من API
+                const serviceData = {
+                    '1': {
+                        title: 'تصميم مواقع إلكترونية متكاملة',
+                        description: 'تصميم وتطوير مواقع إلكترونية احترافية متكاملة مع أنظمة إدارة المحتوى والمدفوعات الإلكترونية',
+                        category: 'تطوير الويب',
+                        price: '5,000 دينار',
+                        duration: '15 يوم',
+                        status: 'نشط',
+                        orders: '42',
+                        rating: '4.9',
+                        features: [
+                            'تصميم متجاوب لجميع الأجهزة',
+                            'نظام إدارة محتوى متكامل',
+                            'تحسين محركات البحث (SEO)',
+                            'تكامل مع أنظمة الدفع الإلكتروني',
+                            'شهادة SSL مجانية',
+                            'استضافة مجانية لمدة سنة'
+                        ]
+                    },
+                    '2': {
+                        title: 'تطوير تطبيقات الجوال',
+                        description: 'تصميم وتطوير تطبيقات جوال احترافية لأنظمة iOS و Android باستخدام أحدث التقنيات',
+                        category: 'تطبيقات الجوال',
+                        price: '12,000 دينار',
+                        duration: '45 يوم',
+                        status: 'نشط',
+                        orders: '28',
+                        rating: '4.8',
+                        features: [
+                            'تطوير لأنظمة iOS و Android',
+                            'واجهة مستخدم متطورة وسهلة الاستخدام',
+                            'تكامل مع أنظمة الدفع والشحن',
+                            'اختبارات الجودة والتوافق',
+                            'نشر التطبيق في المتاجر الرسمية',
+                            'دعم فني لمدة 6 أشهر'
+                        ]
+                    },
+                    '3': {
+                        title: 'تصميم هوية بصرية متكاملة',
+                        description: 'تصميم هوية بصرية احترافية للشركات تشمل الشعار والألوان والخطوط والمواد الترويجية',
+                        category: 'تصميم الجرافيك',
+                        price: '3,500 دينار',
+                        duration: '10 يوم',
+                        status: 'نشط',
+                        orders: '15',
+                        rating: '4.7',
+                        features: [
+                            'تصميم شعار احترافي ومميز',
+                            'دليل الهوية البصرية الكامل',
+                            'تصميم مواد ترويجية متنوعة',
+                            '3 عروض تصميمية للاختيار منها',
+                            'ملفات بصيغ متعددة (AI, PSD, PDF)',
+                            'حقوق الملكية الفكرية الكاملة'
+                        ]
+                    },
+                    '4': {
+                        title: 'حملات تسويق إلكتروني',
+                        description: 'إدارة وتنفيذ حملات تسويق إلكتروني متكاملة لزيادة الوعي بالعلامة التجارية وجذب العملاء',
+                        category: 'التسويق الإلكتروني',
+                        price: '2,500 دينار',
+                        duration: '30 يوم',
+                        status: 'نشط',
+                        orders: '22',
+                        rating: '4.6',
+                        features: [
+                            'حملات إعلانية على وسائل التواصل',
+                            'تحليل أداء الحملات وتحسينها',
+                            'تقارير أداء مفصلة وشهرية',
+                            'إدارة محتوى وسائل التواصل',
+                            'تحليل المنافسين واستراتيجياتهم',
+                            'استهداف دقيق للجمهور'
+                        ]
+                    }
+                };
+                
+                const service = serviceData[serviceId];
+                if (service) {
+                    serviceDetailsContent.innerHTML = `
+                        <div class="service-details-grid">
+                            <div class="detail-section">
+                                <h3>معلومات الخدمة</h3>
+                                <div class="detail-item">
+                                    <span class="detail-label">اسم الخدمة:</span>
+                                    <span class="detail-value">${service.title}</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">التصنيف:</span>
+                                    <span class="detail-value">${service.category}</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">السعر:</span>
+                                    <span class="detail-value">${service.price}</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">المدة المتوقعة:</span>
+                                    <span class="detail-value">${service.duration}</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">الحالة:</span>
+                                    <span class="detail-value">
+                                        <span class="status-badge completed">${service.status}</span>
+                                    </span>
+                                </div>
+                            </div>
+                            
+                            <div class="detail-section">
+                                <h3>إحصائيات الخدمة</h3>
+                                <div class="detail-item">
+                                    <span class="detail-label">الطلبات النشطة:</span>
+                                    <span class="detail-value">${service.orders}</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">التقييم:</span>
+                                    <span class="detail-value">${service.rating}/5</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">الإيرادات:</span>
+                                    <span class="detail-value">${parseInt(service.price.replace(/,/g, '')) * parseInt(service.orders)} دينار</span>
+                                </div>
+                            </div>
+                            
+                            <div class="detail-section full-width">
+                                <h3>وصف الخدمة</h3>
+                                <p>${service.description}</p>
+                            </div>
+                            
+                            <div class="detail-section full-width">
+                                <h3>المميزات الرئيسية</h3>
+                                <ul class="features-list">
+                                    ${service.features.map(feature => `
+                                        <li class="feature-item">
+                                            <svg class="feature-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                <polyline points="20 6 9 17 4 12"></polyline>
+                                            </svg>
+                                            <span>${feature}</span>
+                                        </li>
+                                    `).join('')}
+                                </ul>
+                            </div>
+                        </div>
+                    `;
+                }
+            }
+            
+            // البحث في الخدمات
+            const searchInput = document.querySelector('.search-input');
+            
+            if (searchInput) {
+                searchInput.addEventListener('input', function() {
+                    const searchTerm = this.value.toLowerCase();
+                    const serviceCards = document.querySelectorAll('.service-card');
+                    
+                    serviceCards.forEach(card => {
+                        const cardText = card.textContent.toLowerCase();
+                        if (cardText.includes(searchTerm)) {
+                            card.style.display = 'block';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            }
+            
+            // تحديث إحصائيات الخدمات في الوقت الفعلي (محاكاة)
+            function updateServiceStats() {
+                // في التطبيق الحقيقي، سيتم جلب البيانات من API
+                const stats = [
+                    { selector: '.stat-card-large:nth-child(1) .stat-value-large', value: '24' },
+                    { selector: '.stat-card-large:nth-child(2) .stat-value-large', value: '156' },
+                    { selector: '.stat-card-large:nth-child(3) .stat-value-large', value: '4.8' },
+                    { selector: '.stat-card-large:nth-child(4) .stat-value-large', value: '125,430 دينار' }
+                ];
+                
+                stats.forEach(stat => {
+                    const element = document.querySelector(stat.selector);
+                    if (element) {
+                        // إضافة تأثير التحديث
+                        element.style.transform = 'scale(1.1)';
+                        setTimeout(() => {
+                            element.textContent = stat.value;
+                            element.style.transform = 'scale(1)';
+                        }, 300);
+                    }
+                });
+            }
+            
+            // تحديث الإحصائيات كل 30 ثانية (محاكاة)
+            setInterval(updateServiceStats, 30000);
+        });
+    </script>
+</body>
+</html>
